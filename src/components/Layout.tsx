@@ -1,148 +1,106 @@
-import React from 'react'
-import { useLocation, Link } from 'react-router-dom'
-import { ThemeProvider } from './ThemeProvider'
-import { HomeNavBar } from './Navbar'
-import { HomeSidebar } from './Sidebar'
-import { SidebarProvider, SidebarTrigger, SidebarInset } from './ui/sidebar'
-import { Mail, Github, Linkedin, Twitter, ArrowUpRight } from 'lucide-react'
-import { Separator } from './ui/separator'
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
+import { Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react-router-dom'
+import { navigation } from '@/data/navbar'
+import { profile } from '@/data/profile'
+import { projects } from '@/data/projects'
+import { Footer } from './Footer'
+import { Navbar } from './Navbar'
+import { SectionLink } from './SectionLink'
 
-interface LayoutProps {
-  children: React.ReactNode
+function pageTitle(pathname: string) {
+  const path = pathname.toLowerCase().replace(/\/+$/, '')
+  if (!path) return profile.name + ' — AI and data systems for payments'
+  const page = navigation.find(link => link.to === path)
+  const work = projects.find(project => '/projects/' + project.slug === path)
+  const title = work?.title ?? page?.label ?? 'Page not found'
+  return title + ' — ' + profile.name
 }
 
-function Footer() {
-  const year = new Date().getFullYear()
-  return (
-    <footer className="border-t border-border bg-gradient-to-b from-background to-secondary/40 mt-auto">
-      <div className="container mx-auto px-5 sm:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-10">
-          <div className="sm:col-span-5">
-            <Link to="/" className="inline-flex items-center gap-2 group">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-brand-foreground font-semibold tracking-tight">
-                B
-              </span>
-              <span className="font-semibold text-base tracking-tight">Bryan Cheng Hengze</span>
-            </Link>
-            <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-sm">
-              Data Analyst · DevSecOps · AI Engineer. Transforming complex challenges into scalable, intelligent software.
-            </p>
-            <div className="mt-5 flex items-center gap-3">
-              {[
-                { href: 'mailto:bryan.chengze@gmail.com', icon: Mail, label: 'Email' },
-                { href: 'https://github.com/bryan-cheng-hengze', icon: Github, label: 'GitHub' },
-                { href: 'https://linkedin.com/in/bryan-cheng-hengze', icon: Linkedin, label: 'LinkedIn' },
-                { href: 'https://x.com/bryanchengze', icon: Twitter, label: 'X' },
-              ].map(({ href, icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith('http') ? '_blank' : undefined}
-                  rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  aria-label={label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:text-foreground hover:border-brand/40 hover:bg-brand-soft transition-colors"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="sm:col-span-3">
-            <h3 className="font-semibold text-xs tracking-[0.12em] uppercase text-foreground mb-4">Explore</h3>
-            <nav className="flex flex-col gap-2.5">
-              {[
-                { label: 'About', href: '/about' },
-                { label: 'Projects', href: '/projects' },
-                { label: 'Journey', href: '/journey' },
-                { label: 'Roadmap', href: '/roadmap' },
-                { label: 'Skills', href: '/skills' },
-                { label: 'Tools', href: '/tools' },
-              ].map((link) => (
-                <Link
-                  key={link.href}
-                  to={link.href}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-
-          <div className="sm:col-span-4">
-            <h3 className="font-semibold text-xs tracking-[0.12em] uppercase text-foreground mb-4">Get in touch</h3>
-            <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-              Open to select freelance work and interesting collaborations.
-            </p>
-            <a
-              href="mailto:bryan.chengze@gmail.com"
-              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-brand transition-colors"
-            >
-              bryan.chengze@gmail.com
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-
-        <Separator className="my-8" />
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-muted-foreground">
-            &copy; {year} Bryan Cheng Hengze. All rights reserved.
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Built with React, TypeScript & Tailwind CSS.
-          </p>
-        </div>
-      </div>
-    </footer>
-  )
+interface ReturnPoint {
+  selector: string
+  disclosures: boolean[]
 }
 
-export const Layout: React.FC<LayoutProps> = ({ children }) => {
-  const location = useLocation()
+function returnSelector(link: HTMLAnchorElement) {
+  // A closed menu can't receive focus. Return to the button that opened it.
+  if (link.closest('dialog')) return '.menu-open'
+  if (link.closest('[role="menu"]')) return '.more-toggle'
+  if (link.matches('.skip-link')) return '.skip-link'
+  if (link.id) return '#' + CSS.escape(link.id)
+  const region = link.closest('main') ? 'main' : link.closest('footer') ? 'footer' : '.masthead'
+  return region + ' a[href="' + CSS.escape(link.getAttribute('href')!) + '"]'
+}
 
-  if (location.pathname === '/') {
-    return (
-      <ThemeProvider>
-        {children}
-      </ThemeProvider>
-    )
+function menuButton() {
+  const mobile = document.querySelector<HTMLElement>('.menu-open')
+  return mobile?.offsetWidth ? mobile : document.querySelector<HTMLElement>('.more-toggle')
+}
+
+export function Layout() {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
+  const { hash, pathname, key } = useLocation()
+  const action = useNavigationType()
+  const returnTargets = useRef(new Map<string, ReturnPoint>())
+
+  function toggleAppearance() {
+    const theme = dark ? 'light' : 'dark'
+    document.documentElement.classList.replace(dark ? 'dark' : 'light', theme)
+    const ground = getComputedStyle(document.documentElement).getPropertyValue('--ground').trim()
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ground)
+    setDark(!dark)
+    try {
+      localStorage.setItem('vite-ui-theme', theme)
+    } catch {
+      // Appearance changes still work when storage is disabled.
+    }
   }
 
+  function rememberLink(event: MouseEvent) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (!(event.target instanceof Element)) return
+    const link = event.target.closest<HTMLAnchorElement>('a[href]')
+    if (!link || link.hasAttribute('download') || link.target || link.origin !== location.origin) return
+    returnTargets.current.set(key, {
+      selector: returnSelector(link),
+      disclosures: Array.from(document.querySelectorAll<HTMLDetailsElement>('main details'), item => item.open),
+    })
+  }
+
+  useEffect(() => {
+    document.title = pageTitle(pathname)
+  }, [pathname])
+
+  useLayoutEffect(() => {
+    // Filter changes keep typing focus. Activating the same hash again also
+    // replaces the URL, but still needs to focus the destination.
+    if (action === 'REPLACE' && !hash) return
+    const previous = action === 'POP' && returnTargets.current.get(key)
+    if (previous) {
+      // This entry's URL also restores the active filter and therefore the same rows.
+      document.querySelectorAll<HTMLDetailsElement>('main details').forEach((item, index) => {
+        if (index < previous.disclosures.length) item.open = previous.disclosures[index]
+      })
+      const link = document.querySelector<HTMLElement>(previous.selector)
+      const origin = link && !link.offsetWidth ? menuButton() : link
+      if (origin) {
+        origin.focus({ preventScroll: true })
+        if (!origin.closest('.masthead')) origin.scrollIntoView({ block: 'nearest' })
+        return
+      }
+    }
+    const target = hash.slice(1) || (action === 'PUSH' && 'content')
+    if (target) document.getElementById(target)?.focus({ preventScroll: true })
+  }, [action, hash, key])
+
   return (
-    <ThemeProvider>
-      <SidebarProvider>
-        <div className="min-h-screen bg-background text-foreground flex w-full">
-          <div className="max-[720px]:block hidden">
-            <HomeSidebar />
-          </div>
-
-          <SidebarInset className="flex-1 flex flex-col min-h-screen">
-            <div className="max-[720px]:flex hidden sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border items-center justify-between px-4 h-14">
-              <SidebarTrigger />
-              <Link to="/" className="flex items-center">
-                <span className="text-sm font-semibold tracking-tight">Bryan Cheng Hengze</span>
-              </Link>
-              <div className="w-9" />
-            </div>
-
-            <div className="min-[721px]:block hidden sticky top-0 z-50 bg-background/75 backdrop-blur-md border-b border-border">
-              <div className="w-full">
-                <HomeNavBar />
-              </div>
-            </div>
-
-            <main className="flex-1 w-full">
-              <div className="container mx-auto px-5 sm:px-8 py-10 sm:py-16">
-                {children}
-              </div>
-            </main>
-
-            <Footer />
-          </SidebarInset>
-        </div>
-      </SidebarProvider>
-    </ThemeProvider>
+    <div id="top" tabIndex={-1} onClickCapture={rememberLink}>
+      <SectionLink className="skip-link" to="#content">Skip to content</SectionLink>
+      <Navbar dark={dark} onToggle={toggleAppearance} />
+      <main id="content" tabIndex={-1}>
+        <Outlet />
+      </main>
+      <Footer />
+      <ScrollRestoration />
+    </div>
   )
 }

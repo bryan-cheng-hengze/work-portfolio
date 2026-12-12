@@ -1,40 +1,18 @@
-export interface NavComponent {
-  title: string;
-  href: string;
-  description: string;
-}
+export const primaryLinks = [
+  { label: 'Projects', to: '/projects' },
+  { label: 'Experience', to: '/journey' },
+  { label: 'About', to: '/about' },
+]
 
-export interface NavItem {
-  title: string;
-  href: string;
-  description?: string;
-}
+export const moreLinks = [
+  { label: 'Skills', to: '/skills' },
+  { label: 'Tools', to: '/tools' },
+  { label: 'Roadmap', to: '/roadmap' },
+]
 
-export interface NavSection {
-  title: string;
-  items: NavItem[];
-}
+export const mainLinks = [
+  { label: 'Home', to: '/' },
+  ...primaryLinks,
+]
 
-
-export const listNavItems: NavItem[] = [
-  {
-    title: "Journey",
-    href: "/journey",
-    description: "Development journey, achievements and milestones",
-  },
-  {
-    title: "Roadmap",
-    href: "/roadmap",
-    description: "Future goals, learning plans and career roadmap",
-  },
-  {
-    title: "Programming Languages and Tools",
-    href: "/skills",
-    description: "Languages and tools that I've worked with",
-  },
-  {
-    title: "Framework, Infrastructure and Operations",
-    href: "/tools",
-    description: "Framework, infrastructure and operation tools that I've worked with",
-  },
-];
+export const navigation = [...mainLinks, ...moreLinks]

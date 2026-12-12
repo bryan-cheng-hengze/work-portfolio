@@ -1,0 +1,71 @@
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
+import { profile } from '@/data/profile'
+import { ResumeLink } from './ProfileLinks'
+import { SectionLink } from './SectionLink'
+
+const channels = [
+  { name: 'GitHub', href: profile.github },
+  { name: 'LinkedIn', href: profile.linkedin },
+  { name: 'X', href: profile.x },
+]
+
+function EmailLink() {
+  const [name, domain] = profile.email.split('@')
+  const address = useRef<HTMLSpanElement>(null)
+  const [message, setMessage] = useState('')
+
+  useEffect(() => {
+    if (!message) return
+    const timer = window.setTimeout(() => setMessage(''), 3500)
+    return () => window.clearTimeout(timer)
+  }, [message])
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setMessage('Email copied')
+    } catch {
+      if (address.current) window.getSelection()?.selectAllChildren(address.current)
+      setMessage('Copy the selected email address')
+    }
+  }
+
+  return (
+    <div className="email">
+      <a href={'mailto:' + profile.email}><span ref={address}>{name}<wbr />@{domain}</span></a>
+      <button className="icon-link" aria-label="Copy email address" title="Copy email address" onClick={copyEmail}>
+        {message === 'Email copied' ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+      </button>
+      <span className="copy-feedback" role="status">{message}</span>
+    </div>
+  )
+}
+
+export function Footer() {
+  return (
+    <footer id="contact" className="wrap site-footer" tabIndex={-1} aria-labelledby="contact-title">
+      <div className="contact">
+        <div>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>I’m open to select freelance projects, engineering roles and collaborations.</p>
+        </div>
+        <div className="contact-options">
+          <EmailLink />
+          <div className="contact-links">
+            {channels.map(({ name, href }) => (
+              <a className="text-link" href={href} key={href} target="_blank" rel="noopener noreferrer">
+                {name} <ArrowUpRight aria-hidden="true" />
+              </a>
+            ))}
+            <ResumeLink />
+          </div>
+        </div>
+      </div>
+      <div className="signature">
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <SectionLink to="#top" className="text-link">Back to top <ArrowUp aria-hidden="true" /></SectionLink>
+      </div>
+    </footer>
+  )
+}

@@ -1,121 +1,139 @@
-"use client"
+import { useEffect, useRef, useState } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
+import * as Menu from '@radix-ui/react-dropdown-menu'
+import { ArrowDown, ChevronDown, Mail, Menu as MenuIcon, Moon, Sun, X } from 'lucide-react'
+import { mainLinks, moreLinks, primaryLinks } from '@/data/navbar'
+import { Brand, ResumeLink } from './ProfileLinks'
+import { SectionLink } from './SectionLink'
 
-import { Link, useLocation } from "react-router-dom"
-import { Mail, Github, Linkedin, Twitter } from "lucide-react"
-
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "./ui/navigation-menu"
-import { ModeToggle } from "./ModeToggle"
-import { listNavItems } from "@/data/navbar"
-import { cn } from "@/lib/utils"
-
-const primaryLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Projects", href: "/projects" },
-]
-
-const contactLinks = [
-  { label: "Email", href: "mailto:bryan.cheng.hengze@gmail.com", icon: Mail, external: true },
-  { label: "GitHub", href: "https://github.com/bryan-cheng-hengze", icon: Github, external: true },
-  { label: "LinkedIn", href: "https://linkedin.com/in/bryan-cheng-hengze", icon: Linkedin, external: true },
-  { label: "X", href: "https://x.com/bryanchengze", icon: Twitter, external: true },
-]
-
-export function HomeNavBar() {
+function DesktopMenu() {
   const { pathname } = useLocation()
+  const [open, setOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const active = moreLinks.find(({ to }) => pathname.toLowerCase().replace(/\/+$/, '') === to)
 
-  const navLinkStyle = (active: boolean) =>
-    cn(
-      "inline-flex items-center rounded-md px-3 py-2 text-sm font-medium transition-colors",
-      "text-muted-foreground hover:text-foreground hover:bg-accent",
-      active && "text-foreground bg-accent"
-    )
+  useEffect(() => {
+    const button = trigger.current
+    if (!open || !button) return
+    const observer = new ResizeObserver(() => {
+      if (!button.offsetWidth) setOpen(false)
+    })
+    observer.observe(button)
+    return () => observer.disconnect()
+  }, [open])
 
   return (
-    <div className="flex items-center justify-between w-full px-5 lg:px-8 h-16">
-      <div className="w-9" />
-
-      <NavigationMenu viewport={false} className="mx-auto">
-        <NavigationMenuList className="gap-1">
-          {primaryLinks.map((link) => (
-            <NavigationMenuItem key={link.href}>
-              <NavigationMenuLink asChild>
-                <Link to={link.href} className={navLinkStyle(pathname === link.href)}>
-                  {link.label}
-                </Link>
-              </NavigationMenuLink>
-            </NavigationMenuItem>
+    <nav className="primary-nav" aria-label="Main">
+      {primaryLinks.map(({ label, to }) => <NavLink key={to} to={to}>{label}</NavLink>)}
+      <Menu.Root modal={false} open={open} onOpenChange={setOpen}>
+        <Menu.Trigger ref={trigger} className="more-toggle" data-active={!!active}
+          aria-label={active ? active.label + ', more pages' : undefined}>
+          {active?.label ?? 'More'} <ChevronDown size={15} aria-hidden="true" />
+        </Menu.Trigger>
+        <Menu.Content className="more-menu" sideOffset={10} align="start" collisionPadding={12}
+          onCloseAutoFocus={event => {
+            if (!trigger.current?.offsetWidth) {
+              event.preventDefault()
+              document.querySelector<HTMLButtonElement>('.menu-open')?.focus()
+            } else if (document.activeElement?.closest('main, footer')) {
+              // Route navigation has already moved focus to the new content.
+              event.preventDefault()
+            }
+          }}>
+          {moreLinks.map(({ label, to }) => (
+            <Menu.Item key={to} asChild>
+              <NavLink to={to}>{label}</NavLink>
+            </Menu.Item>
           ))}
+        </Menu.Content>
+      </Menu.Root>
+    </nav>
+  )
+}
 
-          <NavigationMenuItem>
-            <NavigationMenuTrigger className="bg-transparent text-muted-foreground hover:text-foreground hover:bg-accent focus:bg-transparent focus:text-muted-foreground focus-visible:bg-transparent data-[state=open]:bg-accent data-[state=open]:text-foreground data-[state=closed]:bg-transparent data-[state=closed]:text-muted-foreground">
-              Profile
-            </NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <ul className="grid w-[340px] gap-1 p-2">
-                {listNavItems.map((item) => (
-                  <li key={item.title}>
-                    <NavigationMenuLink asChild>
-                      <Link
-                        to={item.href}
-                        className="block rounded-md p-3 hover:bg-accent transition-colors"
-                      >
-                        <div className="font-medium text-sm">{item.title}</div>
-                        <div className="text-xs text-muted-foreground mt-1 leading-snug">
-                          {item.description}
-                        </div>
-                      </Link>
-                    </NavigationMenuLink>
-                  </li>
-                ))}
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
+function MobileMenu() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const { key } = useLocation()
 
-          <NavigationMenuItem>
-            <NavigationMenuTrigger className="bg-transparent text-muted-foreground hover:text-foreground hover:bg-accent focus:bg-transparent focus:text-muted-foreground focus-visible:bg-transparent data-[state=open]:bg-accent data-[state=open]:text-foreground data-[state=closed]:bg-transparent data-[state=closed]:text-muted-foreground">
-              Contact
-            </NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <div className="w-[240px] p-2">
-                <p className="px-2 pt-1 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                  Get in touch
-                </p>
-                <ul className="flex flex-col gap-0.5">
-                  {contactLinks.map((item) => (
-                    <li key={item.label}>
-                      <NavigationMenuLink asChild>
-                        <a
-                          href={item.href}
-                          target={item.external ? "_blank" : undefined}
-                          rel={item.external ? "noopener noreferrer" : undefined}
-                          className="!flex-row !items-center !gap-3 rounded-md !p-2 text-sm font-medium text-foreground hover:bg-accent transition-colors"
-                        >
-                          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-muted/40 text-muted-foreground">
-                            <item.icon className="h-4 w-4" />
-                          </span>
-                          <span className="flex-1 truncate">{item.label}</span>
-                        </a>
-                      </NavigationMenuLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
+  useEffect(() => {
+    dialog.current?.close()
+  }, [key])
 
-      <div className="flex items-center">
-        <ModeToggle />
+  useEffect(() => {
+    // Follow the CSS breakpoint, including changes in the user's text size.
+    const button = trigger.current
+    if (!button) return
+    const observer = new ResizeObserver(() => {
+      if (!button.offsetWidth && dialog.current?.open) {
+        dialog.current.close()
+        document.querySelector<HTMLButtonElement>('.more-toggle')?.focus()
+      }
+    })
+    observer.observe(button)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <>
+      <button ref={trigger} className="icon-link menu-open" aria-label="Open navigation" aria-haspopup="dialog"
+        onClick={() => dialog.current?.showModal()}>
+        <MenuIcon aria-hidden="true" />
+      </button>
+      <dialog className="nav-sheet" ref={dialog} aria-label="Site navigation"
+        onClick={event => {
+          const target = event.target as Element
+          if (target === dialog.current || target.closest('a')) dialog.current?.close()
+        }}>
+        <div className="sheet-inner">
+          <div className="sheet-top">
+            <Brand />
+            <button className="icon-link" aria-label="Close navigation" onClick={() => dialog.current?.close()}>
+              <X aria-hidden="true" />
+            </button>
+          </div>
+          <nav aria-label="Mobile">
+            <div>
+              {mainLinks.map(({ label, to }) => <NavLink key={to} to={to}>{label}</NavLink>)}
+            </div>
+            <div className="sheet-secondary">
+              {moreLinks.map(({ label, to }) => <NavLink key={to} to={to}>{label}</NavLink>)}
+            </div>
+          </nav>
+          <div className="sheet-actions">
+            <SectionLink className="button" to="#contact">Get in touch <ArrowDown aria-hidden="true" /></SectionLink>
+            <ResumeLink />
+          </div>
+        </div>
+      </dialog>
+    </>
+  )
+}
+
+interface NavbarProps {
+  dark: boolean
+  onToggle: () => void
+}
+
+export function Navbar({ dark, onToggle }: NavbarProps) {
+  return (
+    <header className="masthead">
+      <div className="wrap masthead-inner">
+        <Brand />
+        <DesktopMenu />
+        <div className="header-actions">
+          <button className="icon-link" onClick={onToggle}
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
+            {dark ? <Sun strokeWidth={1.6} aria-hidden="true" /> : <Moon strokeWidth={1.7} aria-hidden="true" />}
+          </button>
+          <SectionLink className="text-link contact-jump" to="#contact" aria-label="Get in touch">
+            <span>Get in touch</span>
+            <ArrowDown aria-hidden="true" />
+            <Mail className="mail-icon" aria-hidden="true" />
+          </SectionLink>
+          <MobileMenu />
+        </div>
       </div>
-    </div>
+    </header>
   )
 }

@@ -1,23 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/logo.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Bryan Cheng Hengze - Data Analyst, DevSecOps Engineer, and AI Engineer building intelligent, scalable software solutions." />
-    <meta name="theme-color" content="#0b0b12" />
+    <meta name="theme-color" content="#131416" />
+    <script>
+      // Apply the saved appearance before the browser paints the first frame.
+      try {
+        if (localStorage.getItem('vite-ui-theme') === 'light') {
+          document.documentElement.className = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#faf9f6'
+        }
+      } catch { /* Keep dark mode when storage is unavailable. */ }
+    </script>
+    <link rel="icon" href="/monogram.svg" type="image/svg+xml" />
+    <link rel="preload" href="/node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="description" content="Bryan Cheng Hengze, AIOps Associate Manager at Fiuu. Selected projects in AI, data engineering, and automation for payment systems." />
     <meta property="og:title" content="Bryan Cheng Hengze" />
-    <meta property="og:description" content="Data Analyst · DevSecOps · AI Engineer - building intelligent, scalable software solutions." />
+    <meta property="og:description" content="AI and data systems for payments. Projects and experience from Bryan Cheng Hengze." />
     <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <title>Bryan Cheng Hengze - Data · DevSecOps · AI</title>
+    <title>Bryan Cheng Hengze — AI and data systems for payments</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="wrap page missing" id="startup">
+        <h1>Bryan Cheng Hengze</h1>
+        <p>The portfolio couldn’t load. Check that JavaScript is enabled and reload, or email me directly.</p>
+        <a class="text-link" href="mailto:bryan.chengze@gmail.com">bryan.chengze@gmail.com</a>
+      </main>
+    </div>
+    <script>
+      // Keep a way to reach Bryan if the application bundle fails to load.
+      document.getElementById('startup').hidden = true
+      window.addEventListener('load', () => {
+        const fallback = document.getElementById('startup')
+        if (fallback) fallback.hidden = false
+      }, { once: true })
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

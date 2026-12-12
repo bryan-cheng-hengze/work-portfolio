@@ -1,32 +1,31 @@
 import './App.css'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { Layout } from "./components/Layout"
-import { ScrollToTop } from "./components/ScrollToTop"
-import HomePage from "./pages/Home"
-import { AboutPage } from "./pages/About"
-import { ProjectsPage } from "./pages/Projects"
-import { JourneyPage } from "./pages/Journey"
-import { RoadmapPage } from "./pages/Roadmap"
-import { SkillsPage } from "./pages/Skills"
-import { ToolsPage } from "./pages/Tools"
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { Layout } from './components/Layout'
+import HomePage from './pages/Home'
+import { AboutPage } from './pages/About'
+import { ProjectsPage } from './pages/Projects'
+import { ProjectPage } from './pages/Project'
+import { NotFoundPage } from './pages/NotFound'
+import { JourneyPage } from './pages/Journey'
+import { RoadmapPage } from './pages/Roadmap'
+import { SkillsPage } from './pages/Skills'
+import { ToolsPage } from './pages/Tools'
 
-function App() {
-  return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Layout>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/journey" element={<JourneyPage />} />
-          <Route path="/roadmap" element={<RoadmapPage />} />
-          <Route path="/skills" element={<SkillsPage />} />
-          <Route path="/tools" element={<ToolsPage />} />
-        </Routes>
-      </Layout>
-    </BrowserRouter>
-  )
+const router = createBrowserRouter([{
+  element: <Layout />,
+  children: [
+    { index: true, element: <HomePage /> },
+    { path: 'about', element: <AboutPage /> },
+    { path: 'projects', element: <ProjectsPage /> },
+    { path: 'projects/:slug', element: <ProjectPage /> },
+    { path: 'journey', element: <JourneyPage /> },
+    { path: 'roadmap', element: <RoadmapPage /> },
+    { path: 'skills', element: <SkillsPage /> },
+    { path: 'tools', element: <ToolsPage /> },
+    { path: '*', element: <NotFoundPage /> },
+  ],
+}])
+
+export default function App() {
+  return <RouterProvider router={router} />
 }
-
-export default App

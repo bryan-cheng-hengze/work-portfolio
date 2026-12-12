@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>Payment events on parallel streams</title>
+<style>
+  .grid{stroke:#a35537;stroke-width:1.7}
+  .ink{stroke:#f3a269;stroke-width:2.6}
+  .bead{stroke:#ffe0a7;stroke-width:8.5}
+  @media (max-width: 255px){
+    .ink{stroke-width:3.6}
+    .bead{stroke-width:10}
+    .grid{display:none}
+  }
+  @media (max-width: 145px){
+    .fine,.grid{display:none}
+    .ink{stroke-width:5}
+    .bead{stroke-width:12}
+  }
+</style>
+<path fill="#38241d" d="M0 0h800v440H0z"/>
+  <path d="M-25 139H110C270 139 271 391 403 391S532 63 705 63H825" class="ink"/>
+  <path d="M-25 150.7H110C266.7 150.7 278.5 380.3 403 380.3S530.3 74 705 74H825" class="ink fine"/>
+  <path d="M-25 162.3H110C263.3 162.3 286.1 369.7 403 369.7S528.7 85 705 85H825" class="ink"/>
+  <path d="M-25 174H110C260 174 293.6 359 403 359S527 96 705 96H825" class="ink fine"/>
+  <path d="M-25 185.7H110C256.7 185.7 301.1 348.3 403 348.3S525.3 107 705 107H825" class="ink"/>
+  <path d="M-25 197.3H110C253.3 197.3 308.7 337.7 403 337.7S523.7 118 705 118H825" class="ink fine"/>
+  <path d="M-25 209H110C250 209 316.2 327 403 327S522 129 705 129H825" class="ink"/>
+  <path d="M-25 220.7H110C246.7 220.7 323.7 316.3 403 316.3S520.3 140 705 140H825" class="ink fine"/>
+  <path d="M-25 232.3H110C243.3 232.3 331.3 305.7 403 305.7S518.7 151 705 151H825" class="ink"/>
+  <path d="M-25 244H110C240 244 338.8 295 403 295S517 162 705 162H825" class="ink fine"/>
+  <path d="M-25 255.7H110C236.7 255.7 346.3 284.3 403 284.3S515.3 173 705 173H825" class="ink"/>
+  <path d="M-25 267.3H110C233.3 267.3 353.9 273.7 403 273.7S513.7 184 705 184H825" class="ink fine"/>
+  <path d="M-25 279H110C230 279 361.4 263 403 263S512 195 705 195H825" class="ink"/>
+  <path d="M-25 290.7H110C226.7 290.7 368.9 252.3 403 252.3S510.3 206 705 206H825" class="ink fine"/>
+  <path d="M-25 302.3H110C223.3 302.3 376.5 241.7 403 241.7S508.7 217 705 217H825" class="ink"/>
+  <path d="M-25 314H110C220 314 384 231 403 231S507 228 705 228H825" class="ink fine"/>
+  <path d="M-25 139H110C270 139 271 391 403 391S532 63 705 63H825" class="bead" pathLength="1000" stroke-dasharray="0 108 16 335 16 130 16 1000"/>
+  <path d="M-25 162.3H110C263.3 162.3 286.1 369.7 403 369.7S528.7 85 705 85H825" class="bead fine" pathLength="1000" stroke-dasharray="0 154 16 381 16 130 16 1000"/>
+  <path d="M-25 185.7H110C256.7 185.7 301.1 348.3 403 348.3S525.3 107 705 107H825" class="bead" pathLength="1000" stroke-dasharray="0 200 16 339 16 130 16 1000"/>
+  <path d="M-25 209H110C250 209 316.2 327 403 327S522 129 705 129H825" class="bead fine" pathLength="1000" stroke-dasharray="0 131 16 378 16 130 16 1000"/>
+  <path d="M-25 232.3H110C243.3 232.3 331.3 305.7 403 305.7S518.7 151 705 151H825" class="bead" pathLength="1000" stroke-dasharray="0 177 16 342 16 130 16 1000"/>
+  <path d="M-25 255.7H110C236.7 255.7 346.3 284.3 403 284.3S515.3 173 705 173H825" class="bead fine" pathLength="1000" stroke-dasharray="0 108 16 374 16 130 16 1000"/>
+  <path d="M-25 279H110C230 279 361.4 263 403 263S512 195 705 195H825" class="bead" pathLength="1000" stroke-dasharray="0 154 16 346 16 130 16 1000"/>
+  <path d="M-25 290.7H110C226.7 290.7 368.9 252.3 403 252.3S510.3 206 705 206H825" class="bead fine" pathLength="1000" stroke-dasharray="0 177 16 388 16 130 16 1000"/>
+  <path d="M-25 302.3H110C223.3 302.3 376.5 241.7 403 241.7S508.7 217 705 217H825" class="bead" pathLength="1000" stroke-dasharray="0 200 16 371 16 130 16 1000"/>
+<g class="grid" opacity=".65">
+  <path d="M24 30h12m-6-6v12"/>
+  <path d="M764 30h12m-6-6v12"/>
+  <path d="M24 410h12m-6-6v12"/>
+  <path d="M764 410h12m-6-6v12"/>
+</g>
+</svg>

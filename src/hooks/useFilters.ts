@@ -1,0 +1,17 @@
+import { useSearchParams } from 'react-router-dom'
+
+// Keep filters shareable without creating a history entry for every keystroke.
+export function useFilters() {
+  const [params, setParams] = useSearchParams()
+
+  function updateFilters(values: Record<string, string>) {
+    const next = new URLSearchParams(params)
+    for (const [key, value] of Object.entries(values)) {
+      if (value) next.set(key, value)
+      else next.delete(key)
+    }
+    setParams(next, { replace: true, preventScrollReset: true, flushSync: true })
+  }
+
+  return { params, updateFilters }
+}

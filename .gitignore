@@ -13,6 +13,13 @@ dist
 dist-ssr
 *.local
 
+# Local design studies and reviews
+.impeccable/mocks/
+.impeccable/build/
+.impeccable/review/
+.impeccable/critique/
+.impeccable/live/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

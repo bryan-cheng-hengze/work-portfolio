@@ -1,163 +1,80 @@
-import automationanywhere from '../assets/aa.png';
-import docker from '../assets/docker.png';
-import gitlab from '../assets/gitlab.png';
-import azure from '../assets/azure.png';
-import streamlit from '../assets/streamlit.png';
-import confluent from '../assets/confluent.png';
-import aws from '../assets/aws.png';
-import selenium from '../assets/selenium.png';
-import langchain from '../assets/langchain.png';
-import cloudflare from '../assets/cloudflare.png';
-import openai from '../assets/openai.png';
-import claude from '../assets/claude.png';
-import codex from '../assets/codex.png';
-import langfuse from '../assets/langfuse.png';
-import gcp from '../assets/gcp.png';
-import huaweicloud from '../assets/huaweicloud.png';
-import flink from '../assets/flink.png';
-import lakehouse from '../assets/lakehouse.png';
-import mongodb from '../assets/mongodb.png';
-
 export interface Tool {
-  name: string;
-  category: string;
-  url: string;
-  image: string;
-  isInversed?: boolean;
+  name: string
+  description: string
+  url?: string
+  level?: 'Proficient' | 'Intermediate'
 }
 
-export const tools: Tool[] = [
+export const toolCategories: { category: string, items: Tool[] }[] = [
   {
-    name: "Automation Anywhere",
-    category: "Proficient",
-    url: "https://www.automationanywhere.com/",
-    image: automationanywhere,
-    isInversed: false
+    category: 'Development environment',
+    items: [
+      { name: 'Cursor', description: 'My main code editor, with AI assistance and extensions.' },
+      { name: 'Git', description: 'Version control across projects.' },
+      { name: 'GitLab', description: 'Source control and team code reviews.', url: 'https://www.gitlab.com/', level: 'Proficient' },
+      { name: 'Terminal', description: 'Shell scripts and quick automation.' },
+      { name: 'Postman', description: 'API development and testing with collections.' },
+      { name: 'Codex', description: 'AI assistance for coding tasks.', url: 'https://openai.com/codex/', level: 'Proficient' },
+    ],
   },
   {
-    name: "Azure",
-    category: "Proficient",
-    url: "https://www.azure.com/",
-    image: azure,
-    isInversed: true
+    category: 'Cloud & AI',
+    items: [
+      { name: 'Microsoft Azure', description: 'Cognitive Services, Azure ML, AI Search and the Graph API.', url: 'https://www.azure.com/', level: 'Proficient' },
+      { name: 'Microsoft Copilot Studio', description: 'Building generative AI agents.' },
+      { name: 'LangChain', description: 'Connecting language models to tools and data.', url: 'https://www.langchain.com/', level: 'Proficient' },
+      { name: 'AI Models / Agents', description: 'OpenAI, Anthropic, DeepSeek and Llama models.' },
+      { name: 'OpenAI', description: 'Language models and agent development.', url: 'https://openai.com/', level: 'Proficient' },
+      { name: 'Claude', description: 'AI assistance for analysis and development.', url: 'https://claude.com/', level: 'Proficient' },
+      { name: 'Langfuse', description: 'Tracing and evaluating language model applications.', url: 'https://langfuse.com/', level: 'Proficient' },
+    ],
   },
   {
-    name: "GitLab",
-    category: "Proficient",
-    url: "https://www.gitlab.com/",
-    image: gitlab,
-    isInversed: true
+    category: 'Backend & database',
+    items: [
+      { name: 'Docker', description: 'Consistent environments for application containers.', url: 'https://www.docker.com/', level: 'Proficient' },
+      { name: 'AWS Console', description: 'Provisioning and managing cloud services.', url: 'https://aws.amazon.com/', level: 'Intermediate' },
+      { name: 'phpMyAdmin', description: 'MySQL administration and exploratory queries.' },
+      { name: 'Cloudflare', description: 'DNS, content delivery and edge configuration.', url: 'https://www.cloudflare.com/', level: 'Intermediate' },
+      { name: 'Google Cloud', description: 'Cloud infrastructure and services.', url: 'https://cloud.google.com/', level: 'Intermediate' },
+      { name: 'Huawei Cloud', description: 'Cloud resources and infrastructure.', url: 'https://www.huaweicloud.com/intl/en-us/', level: 'Intermediate' },
+      { name: 'MongoDB', description: 'Document-oriented data storage.', url: 'https://www.mongodb.com/', level: 'Intermediate' },
+    ],
   },
   {
-    name: "Docker",
-    category: "Proficient", 
-    url: "https://www.docker.com/",
-    image: docker,
-    isInversed: false
+    category: 'Data engineering',
+    items: [
+      { name: 'Confluent', description: 'Kafka event streaming.', url: 'https://www.confluent.io/', level: 'Intermediate' },
+      { name: 'Apache Flink', description: 'Processing streams of events.', url: 'https://flink.apache.org/', level: 'Intermediate' },
+      { name: 'Lakehouse', description: 'Combining data lake storage with warehouse analytics.', url: 'https://www.databricks.com/glossary/data-lakehouse', level: 'Intermediate' },
+      { name: 'Streamlit', description: 'Interactive data apps built with Python.', url: 'https://www.streamlit.io/', level: 'Proficient' },
+    ],
   },
   {
-    name: "Streamlit",
-    category: "Proficient",
-    url: "https://www.streamlit.io/",
-    image: streamlit,
-    isInversed: true
+    category: 'Automation & workflow',
+    items: [
+      { name: 'Automation Anywhere', description: 'Robotic process automation for repetitive tasks.', url: 'https://www.automationanywhere.com/', level: 'Proficient' },
+      { name: 'Selenium', description: 'Browser automation and end-to-end tests.', url: 'https://www.selenium.dev/', level: 'Intermediate' },
+      { name: 'Cron', description: 'Scheduled jobs across services.' },
+      { name: 'Gearman Worker', description: 'Background work distributed across machines.' },
+    ],
   },
   {
-    name: "LangChain",
-    category: "Proficient",
-    url: "https://www.langchain.com/",
-    image: langchain,
-    isInversed: true
+    category: 'Frontend tooling',
+    items: [
+      { name: 'MCP Frontend Tools', description: 'Model Context Protocol tools for frontend work.' },
+      { name: 'Figma', description: 'Collaborative design and interface components.' },
+      { name: 'DevTools', description: 'Browser debugging and performance profiling.' },
+      { name: 'Excalidraw', description: 'Whiteboarding and quick diagrams.' },
+    ],
   },
   {
-    name: "OpenAI",
-    category: "Proficient",
-    url: "https://openai.com/",
-    image: openai,
-    isInversed: true
+    category: 'Productivity',
+    items: [
+      { name: 'Google NotebookLM', description: 'Taking notes and summarizing research.' },
+      { name: 'Slack / Telegram / Teams', description: 'Daily communication with teammates.' },
+      { name: 'Trello', description: 'Planning projects and tracking tasks.' },
+      { name: 'Miro', description: 'Shared whiteboards for planning and design.' },
+    ],
   },
-  {
-    name: "Claude",
-    category: "Proficient",
-    url: "https://claude.com/",
-    image: claude,
-    isInversed: false
-  },
-  {
-    name: "Codex",
-    category: "Proficient",
-    url: "https://openai.com/codex/",
-    image: codex,
-    isInversed: true
-  },
-  {
-    name: "Langfuse",
-    category: "Proficient",
-    url: "https://langfuse.com/",
-    image: langfuse,
-    isInversed: false
-  },
-  {
-    name: "Confluent",
-    category: "Intermediate",
-    url: "https://www.confluent.io/",
-    image: confluent,
-    isInversed: false
-  },
-  {
-    name: "AWS",
-    category: "Intermediate",
-    url: "https://aws.amazon.com/",
-    image: aws,
-    isInversed: false
-  },
-  {
-    name: "Selenium",
-    category: "Intermediate",
-    url: "https://www.selenium.dev/",
-    image: selenium,
-    isInversed: true
-  },
-  {
-    name: "Cloudflare",
-    category: "Intermediate",
-    url: "https://www.cloudflare.com/",
-    image: cloudflare,
-    isInversed: false
-  },
-  {
-    name: "Google Cloud",
-    category: "Intermediate",
-    url: "https://cloud.google.com/",
-    image: gcp,
-    isInversed: false
-  },
-  {
-    name: "Huawei Cloud",
-    category: "Intermediate",
-    url: "https://www.huaweicloud.com/intl/en-us/",
-    image: huaweicloud,
-    isInversed: false
-  },
-  {
-    name: "Apache Flink",
-    category: "Intermediate",
-    url: "https://flink.apache.org/",
-    image: flink,
-    isInversed: false
-  },
-  {
-    name: "Lakehouse",
-    category: "Intermediate",
-    url: "https://www.databricks.com/glossary/data-lakehouse",
-    image: lakehouse,
-    isInversed: false
-  },
-  {
-    name: "MongoDB",
-    category: "Intermediate",
-    url: "https://www.mongodb.com/",
-    image: mongodb,
-    isInversed: false
-  }
-];
+]
