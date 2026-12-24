@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
 import { profile } from '@/data/profile'
+import { reveal } from '@/lib/motion'
+import { SectionLink } from './PageLink'
 import { ResumeLink } from './ProfileLinks'
-import { SectionLink } from './SectionLink'
 
 const channels = [
   { name: 'GitHub', href: profile.github },
@@ -44,27 +45,29 @@ function EmailLink() {
 
 export function Footer() {
   return (
-    <footer id="contact" className="wrap site-footer" tabIndex={-1} aria-labelledby="contact-title">
-      <div className="contact">
-        <div>
-          <h2 id="contact-title">Get in touch</h2>
-          <p>I’m open to select freelance projects, engineering roles and collaborations.</p>
-        </div>
-        <div className="contact-options">
-          <EmailLink />
-          <div className="contact-links">
-            {channels.map(({ name, href }) => (
-              <a className="text-link" href={href} key={href} target="_blank" rel="noopener noreferrer">
-                {name} <ArrowUpRight aria-hidden="true" />
-              </a>
-            ))}
-            <ResumeLink />
+    <footer id="contact" className="site-footer" tabIndex={-1} aria-labelledby="contact-title">
+      <div className="wrap">
+        <div className="contact" {...reveal()}>
+          <div>
+            <h2 id="contact-title">Get in touch</h2>
+            <p>I’m open to select freelance projects, engineering roles and collaborations.</p>
+          </div>
+          <div>
+            <EmailLink />
+            <div className="contact-links">
+              {channels.map(({ name, href }) => (
+                <a className="text-link" href={href} key={href} target="_blank" rel="noopener noreferrer">
+                  {name} <ArrowUpRight aria-hidden="true" />
+                </a>
+              ))}
+              <ResumeLink />
+            </div>
           </div>
         </div>
-      </div>
-      <div className="signature">
-        <span>© {new Date().getFullYear()} {profile.name}</span>
-        <SectionLink to="#top" className="text-link">Back to top <ArrowUp aria-hidden="true" /></SectionLink>
+        <div className="signature">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <SectionLink to="#top" className="text-link">Back to top <ArrowUp aria-hidden="true" /></SectionLink>
+        </div>
       </div>
     </footer>
   )

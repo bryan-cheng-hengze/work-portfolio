@@ -1,6 +1,6 @@
 # Bryan Cheng Hengze’s portfolio
 
-A React and TypeScript portfolio built with Vite. It opens in dark mode and remembers a visitor’s manual theme choice. The [design guide](DESIGN.md) documents the typography, illustrations and interactions. Newsreader sets Bryan’s name and section headings. Figtree sets project titles, body copy and controls. The [Impeccable component examples](.impeccable/design.json) use the same tokens.
+A React and TypeScript portfolio built with Vite. It opens in dark mode and remembers a visitor’s manual theme choice. The [design guide](DESIGN.md) documents the colors, typography, motion and components. The [Impeccable component examples](.impeccable/design.json) use the same tokens.
 
 ## Local development
 
@@ -10,6 +10,10 @@ Run `npm ci` to install the locked dependencies, then `npm run dev` to start Vit
 - `npm run build` checks TypeScript and creates the production site in `dist/`.
 - `npm run preview` serves an existing production build locally.
 
+## Motion
+
+The moving field on the homepage is a canvas drawn by [signal.ts](src/lib/signal.ts). It stops off screen, when a visitor pauses it, and when the system asks for less motion. Everything else uses CSS and the browser’s view transitions, with the helpers in [motion.ts](src/lib/motion.ts). Browsers without a feature show the finished state.
+
 ## Search and filters
 
 Search and filters live in the URL. For example, `/skills?q=backend` matches a whole category, `/skills?q=R` finds the language and `/journey?type=awards` opens the filtered timeline. Escape clears the search and keeps the selected category. Switching Experience filters preserves the rows the reader opened or closed.
@@ -18,14 +22,18 @@ The directories link to relevant projects for an exact name or a single result. 
 
 ## Editing the portfolio
 
-The files in [src/data](src/data/) hold project summaries, contact links, career milestones, skills, tools, learning goals and navigation. The homepage and Experience page both read [events.ts](src/data/events.ts). Keep its entries in reverse chronological order.
+The files in [src/data](src/data/) hold project summaries, contact links, career milestones, skills, tools, learning goals and navigation. The homepage and Experience page both read [events.ts](src/data/events.ts). Keep its entries in reverse chronological order. A role’s `grade` sets its height on the career staircase.
 
-The first three entries in [projects.ts](src/data/projects.ts) appear on the homepage. Write one short, verified result in `outcomes[0]`. The homepage, project index and article all use it. The article pairs `summary` with the remaining outcomes under “My contribution”. Use `shortTitle` for the compact title. Keep existing slugs stable so bookmarked links still work.
+The first three entries in [projects.ts](src/data/projects.ts) appear on the homepage. Write one short, verified result in `outcomes[0]`. The homepage, project index and article all use it. The article pairs `summary` with the remaining outcomes under “My contribution”. Keep existing slugs stable so bookmarked links still work.
 
 The Public websites link on Home jumps to `/projects#websites`. Keep the existing names, industries, logos and links for Kyra Technologies and Aurora Legacy. The Security & RBAC Modernization article displays “Confidential” under “Disclosure”. Keep its delivery stage private.
 
-Each [project illustration](src/assets/diagrams/) is an SVG with an 800 × 440 viewBox. Use the same drawing on the homepage, project index and article. Keep it legible at thumbnail size and omit private product data. [ProjectCover](src/components/ProjectCover.tsx) gives each project a single link with the result as its accessible description. Visitors who prefer reduced motion skip the page transition.
+The project drawings are inline SVGs in [ProjectArt.tsx](src/components/ProjectArt.tsx), each with an 800 × 440 viewBox and one entry per slug. A new project needs a drawing there and a set of panel colors in [App.css](src/App.css). Omit private product data. [ProjectCard](src/components/ProjectCard.tsx) gives each project a single link with the result as its accessible description.
 
-The homepage and About page share [the approved portrait](src/assets/cinema/portrait.webp) with its natural charcoal background. Both pages crop the image in CSS without recoloring it. The [portrait edit history](src/assets/cinema/portrait.webp.json) sits beside the image. The original photo remains at `src/assets/profile.jpg`.
+The About page shows [the approved portrait](src/assets/cinema/portrait.webp) with its charcoal background. The homepage uses the `portrait-cutout` files in [src/assets](src/assets/), which are the same photo with the background removed. The [portrait edit history](src/assets/cinema/portrait.webp.json) sits beside the image. The original photo remains at `src/assets/profile.jpg`.
+
+## Hosting
 
 The app uses browser history. Configure static hosting to serve `index.html` for application routes such as `/projects/aiops`, while allowing asset and PDF requests to resolve directly.
+
+Link previews use [social-card.jpg](public/social-card.jpg), which needs a full address. Vercel, Netlify and Cloudflare Pages supply it during the build. On any other host, build with `SITE_URL=https://your-domain npm run build`.

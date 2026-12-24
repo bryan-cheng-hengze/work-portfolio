@@ -4,13 +4,19 @@ export interface CareerEvent {
   kind: 'Roles' | 'Awards' | 'Education'
   detail: string
   highlights: string[]
+  /** Position on the career chart. Two roles can share a grade. */
+  grade?: (typeof grades)[number]
 }
+
+/** Fiuu grades in ascending order. */
+export const grades = ['Intern', 'E1', 'E2', 'E3', 'M2'] as const
 
 export const events: CareerEvent[] = [
   {
     title: 'AIOps Associate Manager (M2)',
     date: 'Now',
     kind: 'Roles',
+    grade: 'M2',
     detail: 'Fiuu',
     highlights: [
       'Own the AIOps product roadmap.',
@@ -33,6 +39,7 @@ export const events: CareerEvent[] = [
     title: 'Senior AIOps Engineer (E3)',
     date: 'April 2026',
     kind: 'Roles',
+    grade: 'E3',
     detail: 'Promotion at Fiuu',
     highlights: [
       'Led AI and machine learning projects across teams and guided technical decisions.',
@@ -43,6 +50,7 @@ export const events: CareerEvent[] = [
     title: 'AIOps Engineer (E2)',
     date: 'April 2025',
     kind: 'Roles',
+    grade: 'E2',
     detail: 'Promotion at Fiuu',
     highlights: ['Promoted to a mid-level role in recognition of my contributions and broader responsibilities.'],
   },
@@ -57,6 +65,7 @@ export const events: CareerEvent[] = [
     title: 'AIOps Engineer (E1)',
     date: 'September 2023',
     kind: 'Roles',
+    grade: 'E1',
     detail: 'Role change at Fiuu',
     highlights: [
       'Helped establish and grow the AIOps department.',
@@ -67,6 +76,7 @@ export const events: CareerEvent[] = [
     title: 'DevSecOps Engineer (E1)',
     date: 'September 2022',
     kind: 'Roles',
+    grade: 'E1',
     detail: 'Full-time at Fiuu',
     highlights: [
       'Developed business intelligence tools and automated recurring work.',
@@ -87,6 +97,7 @@ export const events: CareerEvent[] = [
     title: 'Data Analyst',
     date: 'December 2021',
     kind: 'Roles',
+    grade: 'Intern',
     detail: 'Internship at Fiuu',
     highlights: ['Worked with data analytics and visualization tools to build automated reports and interactive dashboards.'],
   },

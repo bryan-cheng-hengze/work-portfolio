@@ -1,7 +1,3 @@
-import aiops from '@/assets/diagrams/aiops.svg?no-inline'
-import streaming from '@/assets/diagrams/streaming.svg?no-inline'
-import reporting from '@/assets/diagrams/reporting.svg?no-inline'
-import access from '@/assets/diagrams/access.svg?no-inline'
 import auroraLegacy from '@/assets/cinema/aurora-legacy.png'
 import kyraTechnologies from '@/assets/cinema/kyra-technologies.png'
 
@@ -9,7 +5,6 @@ export const projects = [
   {
     slug: 'aiops',
     title: 'Enterprise AIOps Platform',
-    cover: aiops,
     status: 'Ongoing',
     summary: 'I helped form Fiuu’s AI operations team. We use AI to detect unusual activity across payment services and automate incident response.',
     outcomes: [
@@ -22,8 +17,6 @@ export const projects = [
   {
     slug: 'data-streaming',
     title: 'Real-time Data Streaming Pipeline',
-    shortTitle: 'Data Streaming Pipeline',
-    cover: streaming,
     status: 'Shipped',
     summary: 'I designed a platform that streams payment events to fraud monitoring systems, analytics tools and live dashboards.',
     outcomes: [
@@ -36,8 +29,6 @@ export const projects = [
   {
     slug: 'reporting',
     title: 'Automated BI & Reporting Suite',
-    shortTitle: 'Automated BI & Reporting',
-    cover: reporting,
     status: 'Shipped',
     summary: 'I replaced spreadsheets with interactive business intelligence dashboards for product, finance and compliance teams.',
     outcomes: [
@@ -50,7 +41,6 @@ export const projects = [
   {
     slug: 'access-management',
     title: 'Security & RBAC Modernization',
-    cover: access,
     status: 'Confidential',
     summary: 'I led the move to role-based access control for legacy systems and automated how teams grant and revoke access.',
     outcomes: [

@@ -1,19 +1,21 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react-router-dom'
 import { navigation } from '@/data/navbar'
 import { profile } from '@/data/profile'
 import { projects } from '@/data/projects'
+import { useMotionAllowed } from '@/lib/motion'
 import { Footer } from './Footer'
 import { Navbar } from './Navbar'
-import { SectionLink } from './SectionLink'
+import { SectionLink } from './PageLink'
 
 function pageTitle(pathname: string) {
   const path = pathname.toLowerCase().replace(/\/+$/, '')
-  if (!path) return profile.name + ' — AI and data systems for payments'
+  if (!path) return profile.name + ' | AI and data systems for payments'
   const page = navigation.find(link => link.to === path)
   const work = projects.find(project => '/projects/' + project.slug === path)
   const title = work?.title ?? page?.label ?? 'Page not found'
-  return title + ' — ' + profile.name
+  return title + ' | ' + profile.name
 }
 
 interface ReturnPoint {
@@ -42,17 +44,36 @@ export function Layout() {
   const action = useNavigationType()
   const returnTargets = useRef(new Map<string, ReturnPoint>())
 
-  function toggleAppearance() {
+  const animate = useMotionAllowed()
+  const shownPath = useRef(pathname)
+
+  function toggleAppearance({ currentTarget }: MouseEvent) {
+    const root = document.documentElement
     const theme = dark ? 'light' : 'dark'
-    document.documentElement.classList.replace(dark ? 'dark' : 'light', theme)
-    const ground = getComputedStyle(document.documentElement).getPropertyValue('--ground').trim()
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ground)
-    setDark(!dark)
+    const apply = () => {
+      root.classList.replace(dark ? 'dark' : 'light', theme)
+      const ground = getComputedStyle(root).getPropertyValue('--ground').trim()
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ground)
+      flushSync(() => setDark(!dark))
+    }
     try {
       localStorage.setItem('vite-ui-theme', theme)
     } catch {
       // Appearance changes still work when storage is disabled.
     }
+    if (!animate || !document.startViewTransition) return apply()
+
+    // Spread the new colors out from the button.
+    const { left, top, width, height } = currentTarget.getBoundingClientRect()
+    const [x, y] = [left + width / 2, top + height / 2]
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    root.dataset.themeChange = ''
+    const change = document.startViewTransition(apply)
+    change.ready.then(() => root.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' },
+    )).catch(() => { /* The browser skipped the transition. The theme still changed. */ })
+    change.finished.finally(() => delete root.dataset.themeChange)
   }
 
   function rememberLink(event: MouseEvent) {
@@ -69,6 +90,13 @@ export function Layout() {
   useEffect(() => {
     document.title = pageTitle(pathname)
   }, [pathname])
+
+  useLayoutEffect(() => {
+    if (shownPath.current === pathname) return
+    shownPath.current = pathname
+    // Going Back returns to a page the visitor has already seen arrive.
+    document.documentElement.dataset.arrival = action === 'POP' ? 'back' : 'new'
+  }, [action, pathname])
 
   useLayoutEffect(() => {
     // Filter changes keep typing focus. Activating the same hash again also
@@ -94,7 +122,7 @@ export function Layout() {
 
   return (
     <div id="top" tabIndex={-1} onClickCapture={rememberLink}>
-      <SectionLink className="skip-link" to="#content">Skip to content</SectionLink>
+      <SectionLink className="button skip-link" to="#content">Skip to content</SectionLink>
       <Navbar dark={dark} onToggle={toggleAppearance} />
       <main id="content" tabIndex={-1}>
         <Outlet />

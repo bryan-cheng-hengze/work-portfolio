@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useLocation } from 'react-router-dom'
 import * as Menu from '@radix-ui/react-dropdown-menu'
 import { ArrowDown, ChevronDown, Mail, Menu as MenuIcon, Moon, Sun, X } from 'lucide-react'
 import { mainLinks, moreLinks, primaryLinks } from '@/data/navbar'
+import { step } from '@/lib/motion'
+import { PageNavLink, SectionLink } from './PageLink'
 import { Brand, ResumeLink } from './ProfileLinks'
-import { SectionLink } from './SectionLink'
 
 function DesktopMenu() {
   const { pathname } = useLocation()
@@ -24,11 +25,12 @@ function DesktopMenu() {
 
   return (
     <nav className="primary-nav" aria-label="Main">
-      {primaryLinks.map(({ label, to }) => <NavLink key={to} to={to}>{label}</NavLink>)}
+      {primaryLinks.map(({ label, to }) => <PageNavLink key={to} to={to}>{label}</PageNavLink>)}
       <Menu.Root modal={false} open={open} onOpenChange={setOpen}>
         <Menu.Trigger ref={trigger} className="more-toggle" data-active={!!active}
           aria-label={active ? active.label + ', more pages' : undefined}>
-          {active?.label ?? 'More'} <ChevronDown size={15} aria-hidden="true" />
+          {active?.label ?? 'More'} <ChevronDown aria-hidden="true" />
+          {active && <span className="nav-marker" aria-hidden="true" />}
         </Menu.Trigger>
         <Menu.Content className="more-menu" sideOffset={10} align="start" collisionPadding={12}
           onCloseAutoFocus={event => {
@@ -42,7 +44,7 @@ function DesktopMenu() {
           }}>
           {moreLinks.map(({ label, to }) => (
             <Menu.Item key={to} asChild>
-              <NavLink to={to}>{label}</NavLink>
+              <PageNavLink to={to}>{label}</PageNavLink>
             </Menu.Item>
           ))}
         </Menu.Content>
@@ -94,15 +96,15 @@ function MobileMenu() {
           </div>
           <nav aria-label="Mobile">
             <div>
-              {mainLinks.map(({ label, to }) => <NavLink key={to} to={to}>{label}</NavLink>)}
+              {mainLinks.map(({ label, to }, index) => <PageNavLink key={to} to={to} style={step(index)}>{label}</PageNavLink>)}
             </div>
             <div className="sheet-secondary">
-              {moreLinks.map(({ label, to }) => <NavLink key={to} to={to}>{label}</NavLink>)}
+              {moreLinks.map(({ label, to }, index) => <PageNavLink key={to} to={to} style={step(index + mainLinks.length)}>{label}</PageNavLink>)}
             </div>
           </nav>
           <div className="sheet-actions">
-            <SectionLink className="button" to="#contact">Get in touch <ArrowDown aria-hidden="true" /></SectionLink>
-            <ResumeLink />
+            <SectionLink className="button button-accent" to="#contact">Get in touch <ArrowDown aria-hidden="true" /></SectionLink>
+            <ResumeLink className="button button-quiet" />
           </div>
         </div>
       </dialog>
@@ -112,28 +114,39 @@ function MobileMenu() {
 
 interface NavbarProps {
   dark: boolean
-  onToggle: () => void
+  onToggle: (event: MouseEvent) => void
 }
 
 export function Navbar({ dark, onToggle }: NavbarProps) {
+  const start = useRef<HTMLSpanElement>(null)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting))
+    observer.observe(start.current!)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <header className="masthead">
-      <div className="wrap masthead-inner">
-        <Brand />
-        <DesktopMenu />
-        <div className="header-actions">
-          <button className="icon-link" onClick={onToggle}
-            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
-            {dark ? <Sun strokeWidth={1.6} aria-hidden="true" /> : <Moon strokeWidth={1.7} aria-hidden="true" />}
-          </button>
-          <SectionLink className="text-link contact-jump" to="#contact" aria-label="Get in touch">
-            <span>Get in touch</span>
-            <ArrowDown aria-hidden="true" />
-            <Mail className="mail-icon" aria-hidden="true" />
-          </SectionLink>
-          <MobileMenu />
+    <>
+      <span ref={start} className="page-start" aria-hidden="true" />
+      <header className="masthead" data-scrolled={scrolled}>
+        <div className="wrap masthead-inner">
+          <Brand />
+          <DesktopMenu />
+          <div className="header-actions">
+            <button className="icon-link theme-toggle" onClick={onToggle}
+              aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
+              {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+            </button>
+            <SectionLink className="button contact-jump" to="#contact" aria-label="Get in touch">
+              <span>Get in touch</span>
+              <Mail aria-hidden="true" />
+            </SectionLink>
+            <MobileMenu />
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   )
 }

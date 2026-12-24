@@ -1,40 +1,45 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { ProjectLink } from '@/components/ProjectCover'
 import { Artwork } from '@/components/Artwork'
+import { PageIntro } from '@/components/PageIntro'
+import { PageLink, SectionLink } from '@/components/PageLink'
+import { ProjectCard } from '@/components/ProjectCard'
 import { Walkthrough } from '@/components/Walkthrough'
 import { projects, publicProjects } from '@/data/projects'
+import { reveal } from '@/lib/motion'
 
 export function ProjectsPage() {
   return (
-    <div className="wrap page projects">
-      <div className="page-intro">
-        <h1>Projects</h1>
+    <div className="wrap page">
+      <PageIntro title="Projects">
         <p>I build systems for payment teams, from live fraud monitoring to monthly reporting.</p>
-        <Link className="text-link" to="#websites">Public websites <ArrowDown aria-hidden="true" /></Link>
-      </div>
-      <section aria-label="Payment systems" className="project-index">
-        {projects.map((project, index) => <ProjectLink key={project.slug} project={project} eager={index < 2} />)}
+        <SectionLink className="text-link" to="#websites">Public websites <ArrowDown aria-hidden="true" /></SectionLink>
+      </PageIntro>
+      <section aria-label="Payment systems" className="cards cards-index">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.slug} project={project} heading="h2" order={index % 2} />
+        ))}
       </section>
       <Walkthrough />
-      <section id="websites" className="websites" tabIndex={-1} aria-labelledby="websites-title">
-        <h2 id="websites-title">Public websites</h2>
+      <section id="websites" className="section websites" tabIndex={-1} aria-labelledby="websites-title">
+        <h2 id="websites-title" {...reveal()}>Public websites</h2>
         <ul>
-          {publicProjects.map(project => (
-            <li key={project.url}>
-              <a href={project.url} target="_blank" rel="noopener noreferrer">
+          {publicProjects.map((project, index) => (
+            <li key={project.url} {...reveal(index)}>
+              <a className="website" href={project.url} target="_blank" rel="noopener noreferrer">
                 <Artwork src={project.image} width="82" height="82" alt="" loading="lazy" />
-                <h3>{project.name}</h3>
-                <span>{project.category}</span>
+                <div>
+                  <h3>{project.name}</h3>
+                  <p>{project.category}</p>
+                </div>
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </li>
           ))}
         </ul>
       </section>
-      <div className="actions">
-        <Link className="text-link" to="/tools">Tools I use <ArrowRight aria-hidden="true" /></Link>
-        <Link className="text-link" to="/journey">Experience <ArrowRight aria-hidden="true" /></Link>
+      <div className="actions page-links">
+        <PageLink className="text-link" to="/tools">Tools I use <ArrowRight aria-hidden="true" /></PageLink>
+        <PageLink className="text-link" to="/journey">Experience <ArrowRight aria-hidden="true" /></PageLink>
       </div>
     </div>
   )

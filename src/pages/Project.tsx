@@ -1,8 +1,10 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { useParams } from 'react-router-dom'
-import { ProjectAnchor, ProjectCover } from '@/components/ProjectCover'
+import { PageLink } from '@/components/PageLink'
+import { ProjectPanel, Technologies } from '@/components/ProjectCard'
 import { Walkthrough } from '@/components/Walkthrough'
 import { projects } from '@/data/projects'
+import { reveal } from '@/lib/motion'
 import { NotFoundPage } from './NotFound'
 
 export function ProjectPage() {
@@ -14,39 +16,42 @@ export function ProjectPage() {
   const [result, ...details] = project.outcomes
 
   return (
-    <article className="wrap page project-detail">
-      <ProjectAnchor id="all-projects" className="text-link all-work" to="/projects">
+    // The key replays the entrances when the reader moves to the next project.
+    <article className="wrap page project" key={project.slug}>
+      <PageLink id="all-projects" className="text-link back-link" to="/projects">
         <ArrowLeft aria-hidden="true" /> All projects
-      </ProjectAnchor>
-      <header className="project-lead">
-        <div>
+      </PageLink>
+      <header>
+        <ProjectPanel project={project} className="panel-lead">
           <h1>{project.title}</h1>
           <p>{result}</p>
-        </div>
-        <ProjectCover project={project} eager />
+        </ProjectPanel>
       </header>
-      <section className="split outcomes">
-        <h2>My contribution</h2>
-        <div className="project-story">
-          <p>{project.summary}</p>
+      <section className="section contribution" aria-labelledby="contribution-title">
+        <dl {...reveal()}>
+          <div><dt>{project.status === 'Confidential' ? 'Disclosure' : 'Status'}</dt><dd>{project.status}</dd></div>
+          <div><dt>Built with</dt><dd><Technologies project={project} /></dd></div>
+        </dl>
+        <div className="story">
+          <h2 id="contribution-title" {...reveal()}>My contribution</h2>
+          <p className="story-lead" {...reveal(1)}>{project.summary}</p>
           <ul>
-            {details.map(detail => <li key={detail}>{detail}</li>)}
+            {details.map((detail, order) => (
+              <li key={detail} {...reveal(order)}><Check aria-hidden="true" /> {detail}</li>
+            ))}
           </ul>
         </div>
-        <dl>
-          <div><dt>{project.status === 'Confidential' ? 'Disclosure' : 'Status'}</dt><dd>{project.status}</dd></div>
-          <div><dt>Built with</dt><dd>{project.technologies.join(', ')}</dd></div>
-        </dl>
       </section>
       <Walkthrough title={project.title} />
-      <ProjectAnchor id="next-project" to={'/projects/' + next.slug} className="next-project">
-        <ProjectCover project={next} />
-        <span>
-          <span className="next-label">Next project</span>
-          <span className="next-title">{next.shortTitle ?? next.title}</span>
-        </span>
-        <ArrowRight aria-hidden="true" />
-      </ProjectAnchor>
+      <section className="next-project" aria-labelledby="next-title" {...reveal()}>
+        <h2 id="next-title">Next project</h2>
+        <ProjectPanel project={next} className="panel-next">
+          <h3>
+            <PageLink id="next-project" className="panel-link" to={'/projects/' + next.slug}>{next.title}</PageLink>
+          </h3>
+          <span className="panel-arrow" aria-hidden="true"><ArrowRight /></span>
+        </ProjectPanel>
+      </section>
     </article>
   )
 }

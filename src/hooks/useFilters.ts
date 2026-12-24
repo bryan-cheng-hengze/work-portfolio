@@ -4,13 +4,13 @@ import { useSearchParams } from 'react-router-dom'
 export function useFilters() {
   const [params, setParams] = useSearchParams()
 
-  function updateFilters(values: Record<string, string>) {
+  function updateFilters(values: Record<string, string>, { viewTransition = false } = {}) {
     const next = new URLSearchParams(params)
     for (const [key, value] of Object.entries(values)) {
       if (value) next.set(key, value)
       else next.delete(key)
     }
-    setParams(next, { replace: true, preventScrollReset: true, flushSync: true })
+    setParams(next, { replace: true, preventScrollReset: true, flushSync: true, viewTransition })
   }
 
   return { params, updateFilters }

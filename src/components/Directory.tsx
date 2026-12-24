@@ -1,8 +1,10 @@
-import { useRef, type ReactNode } from 'react'
+import { useRef, type CSSProperties, type ReactNode } from 'react'
 import { ArrowRight, ArrowUpRight, ChevronDown, Search, X } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { projects } from '@/data/projects'
 import { useFilters } from '@/hooks/useFilters'
+import { reveal } from '@/lib/motion'
+import { BrandIcon } from './BrandIcon'
+import { PageLink } from './PageLink'
 
 interface Entry {
   name: string
@@ -91,18 +93,19 @@ export function Directory<T extends Entry>({ kind, groups, renderDetails }: Dire
           <ChevronDown aria-hidden="true" />
         </div>
         {category && count > 0 && <button className="text-link" onClick={resetFilters}>Reset filters <X aria-hidden="true" /></button>}
-        <span role="status">{count} {kind}{count === 1 ? '' : 's'}</span>
+        <span className="count" role="status">{count} {kind}{count === 1 ? '' : 's'}</span>
       </div>
 
       {matches.map(group => (
-        <section className="split directory-group" key={group.category}>
-          <div>
+        <section className="directory-group" key={group.category} {...reveal()}>
+          <div className="group-intro">
             <h2>{group.category}</h2>
             {group.description && <p>{group.description}</p>}
           </div>
-          <ul>
-            {group.items.map(item => (
-              <li className={kind + '-row'} key={item.name}>
+          <ul className={kind + '-list'}>
+            {group.items.map((item, index) => (
+              <li className={kind} key={item.name} style={{ '--order': index } as CSSProperties}>
+                <BrandIcon name={item.name} />
                 <EntryName item={item} />
                 {renderDetails(item)}
               </li>
@@ -111,14 +114,14 @@ export function Directory<T extends Entry>({ kind, groups, renderDetails }: Dire
         </section>
       ))}
       {related.length > 0 && (
-        <section className="split related-work">
+        <section className="directory-group related-work">
           <h2>Projects using {technology}</h2>
           <ul>
             {related.map(project => (
               <li key={project.slug}>
-                <Link className="text-link" to={'/projects/' + project.slug}>
+                <PageLink className="text-link" to={'/projects/' + project.slug}>
                   {project.title} <ArrowRight aria-hidden="true" />
-                </Link>
+                </PageLink>
               </li>
             ))}
           </ul>
@@ -128,7 +131,7 @@ export function Directory<T extends Entry>({ kind, groups, renderDetails }: Dire
         <div className="empty-search">
           <h2>No matching {kind}s</h2>
           <p>{category ? 'Try another search or choose All categories.' : 'Try a shorter name or search by category.'}</p>
-          <button className="text-link" onClick={resetFilters}>
+          <button className="button" onClick={resetFilters}>
             Reset filters <X aria-hidden="true" />
           </button>
         </div>

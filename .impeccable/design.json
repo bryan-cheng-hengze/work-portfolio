@@ -1,555 +1,598 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T17:48:06.706Z",
+  "generatedAt": "2026-12-24T12:00:00.000Z",
   "title": "Design System: Bryan Cheng Hengze",
   "extensions": {
     "colorMeta": {
+      "deep": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#0a0d11",
+        "tonalRamp": [
+          "oklch(15% 0.0099 255.7)",
+          "oklch(26% 0.0099 255.7)",
+          "oklch(38% 0.0099 255.7)",
+          "oklch(49% 0.0099 255.7)",
+          "oklch(61% 0.0099 255.7)",
+          "oklch(72% 0.0099 255.7)",
+          "oklch(84% 0.0099 255.7)",
+          "oklch(95% 0.0099 255.7)"
+        ]
+      },
       "ground": {
         "role": "neutral",
-        "displayName": "Charcoal",
-        "canonical": "#131416",
+        "displayName": "Slate black",
+        "canonical": "#0f1317",
         "tonalRamp": [
-          "oklch(15% 0.0043 264.5)",
-          "oklch(26% 0.0043 264.5)",
-          "oklch(38% 0.0043 264.5)",
-          "oklch(49% 0.0043 264.5)",
-          "oklch(61% 0.0043 264.5)",
-          "oklch(72% 0.0043 264.5)",
-          "oklch(84% 0.0043 264.5)",
-          "oklch(95% 0.0043 264.5)"
+          "oklch(15% 0.0103 248.4)",
+          "oklch(26% 0.0103 248.4)",
+          "oklch(38% 0.0103 248.4)",
+          "oklch(49% 0.0103 248.4)",
+          "oklch(61% 0.0103 248.4)",
+          "oklch(72% 0.0103 248.4)",
+          "oklch(84% 0.0103 248.4)",
+          "oklch(95% 0.0103 248.4)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#171c21",
+        "tonalRamp": [
+          "oklch(15% 0.0123 248.4)",
+          "oklch(26% 0.0123 248.4)",
+          "oklch(38% 0.0123 248.4)",
+          "oklch(49% 0.0123 248.4)",
+          "oklch(61% 0.0123 248.4)",
+          "oklch(72% 0.0123 248.4)",
+          "oklch(84% 0.0123 248.4)",
+          "oklch(95% 0.0123 248.4)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised graphite",
+        "canonical": "#20272d",
+        "tonalRamp": [
+          "oklch(15% 0.0150 244.2)",
+          "oklch(26% 0.0150 244.2)",
+          "oklch(38% 0.0150 244.2)",
+          "oklch(49% 0.0150 244.2)",
+          "oklch(61% 0.0150 244.2)",
+          "oklch(72% 0.0150 244.2)",
+          "oklch(84% 0.0150 244.2)",
+          "oklch(95% 0.0150 244.2)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#242b32",
+        "tonalRamp": [
+          "oklch(15% 0.0162 248.4)",
+          "oklch(26% 0.0162 248.4)",
+          "oklch(38% 0.0162 248.4)",
+          "oklch(49% 0.0162 248.4)",
+          "oklch(61% 0.0162 248.4)",
+          "oklch(72% 0.0162 248.4)",
+          "oklch(84% 0.0162 248.4)",
+          "oklch(95% 0.0162 248.4)"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Edge",
+        "canonical": "#36404a",
+        "tonalRamp": [
+          "oklch(15% 0.0218 248.4)",
+          "oklch(26% 0.0218 248.4)",
+          "oklch(38% 0.0218 248.4)",
+          "oklch(49% 0.0218 248.4)",
+          "oklch(61% 0.0218 248.4)",
+          "oklch(72% 0.0218 248.4)",
+          "oklch(84% 0.0218 248.4)",
+          "oklch(95% 0.0218 248.4)"
+        ]
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "Field edge",
+        "canonical": "#66727d",
+        "tonalRamp": [
+          "oklch(15% 0.0225 245.9)",
+          "oklch(26% 0.0225 245.9)",
+          "oklch(38% 0.0225 245.9)",
+          "oklch(49% 0.0225 245.9)",
+          "oklch(61% 0.0225 245.9)",
+          "oklch(72% 0.0225 245.9)",
+          "oklch(84% 0.0225 245.9)",
+          "oklch(95% 0.0225 245.9)"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Porcelain",
-        "canonical": "#f2f1ed",
+        "displayName": "Frost",
+        "canonical": "#f2f4f6",
         "tonalRamp": [
-          "oklch(15% 0.0054 95.1)",
-          "oklch(26% 0.0054 95.1)",
-          "oklch(38% 0.0054 95.1)",
-          "oklch(49% 0.0054 95.1)",
-          "oklch(61% 0.0054 95.1)",
-          "oklch(72% 0.0054 95.1)",
-          "oklch(84% 0.0054 95.1)",
-          "oklch(95% 0.0054 95.1)"
+          "oklch(15% 0.0034 247.9)",
+          "oklch(26% 0.0034 247.9)",
+          "oklch(38% 0.0034 247.9)",
+          "oklch(49% 0.0034 247.9)",
+          "oklch(61% 0.0034 247.9)",
+          "oklch(72% 0.0034 247.9)",
+          "oklch(84% 0.0034 247.9)",
+          "oklch(95% 0.0034 247.9)"
         ]
       },
       "body": {
         "role": "neutral",
         "displayName": "Silver",
-        "canonical": "#c5c6c7",
+        "canonical": "#bac2ca",
         "tonalRamp": [
-          "oklch(15% 0.0018 247.8)",
-          "oklch(26% 0.0018 247.8)",
-          "oklch(38% 0.0018 247.8)",
-          "oklch(49% 0.0018 247.8)",
-          "oklch(61% 0.0018 247.8)",
-          "oklch(72% 0.0018 247.8)",
-          "oklch(84% 0.0018 247.8)",
-          "oklch(95% 0.0018 247.8)"
+          "oklch(15% 0.0143 248.0)",
+          "oklch(26% 0.0143 248.0)",
+          "oklch(38% 0.0143 248.0)",
+          "oklch(49% 0.0143 248.0)",
+          "oklch(61% 0.0143 248.0)",
+          "oklch(72% 0.0143 248.0)",
+          "oklch(84% 0.0143 248.0)",
+          "oklch(95% 0.0143 248.0)"
         ]
       },
       "muted": {
         "role": "neutral",
         "displayName": "Pewter",
-        "canonical": "#a4a6a9",
+        "canonical": "#929ca6",
         "tonalRamp": [
-          "oklch(15% 0.0049 258.3)",
-          "oklch(26% 0.0049 258.3)",
-          "oklch(38% 0.0049 258.3)",
-          "oklch(49% 0.0049 258.3)",
-          "oklch(61% 0.0049 258.3)",
-          "oklch(72% 0.0049 258.3)",
-          "oklch(84% 0.0049 258.3)",
-          "oklch(95% 0.0049 258.3)"
+          "oklch(15% 0.0187 248.1)",
+          "oklch(26% 0.0187 248.1)",
+          "oklch(38% 0.0187 248.1)",
+          "oklch(49% 0.0187 248.1)",
+          "oklch(61% 0.0187 248.1)",
+          "oklch(72% 0.0187 248.1)",
+          "oklch(84% 0.0187 248.1)",
+          "oklch(95% 0.0187 248.1)"
         ]
       },
-      "line": {
+      "signal": {
         "role": "neutral",
-        "displayName": "Graphite",
-        "canonical": "#2c2e31",
+        "displayName": "Signal line",
+        "canonical": "#9db4c9",
         "tonalRamp": [
-          "oklch(15% 0.0061 258.4)",
-          "oklch(26% 0.0061 258.4)",
-          "oklch(38% 0.0061 258.4)",
-          "oklch(49% 0.0061 258.4)",
-          "oklch(61% 0.0061 258.4)",
-          "oklch(72% 0.0061 258.4)",
-          "oklch(84% 0.0061 258.4)",
-          "oklch(95% 0.0061 258.4)"
-        ]
-      },
-      "edge": {
-        "role": "neutral",
-        "displayName": "Slate",
-        "canonical": "#393b3e",
-        "tonalRamp": [
-          "oklch(15% 0.0059 258.3)",
-          "oklch(26% 0.0059 258.3)",
-          "oklch(38% 0.0059 258.3)",
-          "oklch(49% 0.0059 258.3)",
-          "oklch(61% 0.0059 258.3)",
-          "oklch(72% 0.0059 258.3)",
-          "oklch(84% 0.0059 258.3)",
-          "oklch(95% 0.0059 258.3)"
-        ]
-      },
-      "surface": {
-        "role": "neutral",
-        "displayName": "Raised charcoal",
-        "canonical": "#1e2023",
-        "tonalRamp": [
-          "oklch(15% 0.0064 258.4)",
-          "oklch(26% 0.0064 258.4)",
-          "oklch(38% 0.0064 258.4)",
-          "oklch(49% 0.0064 258.4)",
-          "oklch(61% 0.0064 258.4)",
-          "oklch(72% 0.0064 258.4)",
-          "oklch(84% 0.0064 258.4)",
-          "oklch(95% 0.0064 258.4)"
-        ]
-      },
-      "hover": {
-        "role": "neutral",
-        "displayName": "Dark slate",
-        "canonical": "#292c30",
-        "tonalRamp": [
-          "oklch(15% 0.0084 255.6)",
-          "oklch(26% 0.0084 255.6)",
-          "oklch(38% 0.0084 255.6)",
-          "oklch(49% 0.0084 255.6)",
-          "oklch(61% 0.0084 255.6)",
-          "oklch(72% 0.0084 255.6)",
-          "oklch(84% 0.0084 255.6)",
-          "oklch(95% 0.0084 255.6)"
+          "oklch(15% 0.0395 245.9)",
+          "oklch(26% 0.0395 245.9)",
+          "oklch(38% 0.0395 245.9)",
+          "oklch(49% 0.0395 245.9)",
+          "oklch(61% 0.0395 245.9)",
+          "oklch(72% 0.0395 245.9)",
+          "oklch(84% 0.0395 245.9)",
+          "oklch(95% 0.0395 245.9)"
         ]
       },
       "accent": {
         "role": "primary",
-        "displayName": "Apricot",
-        "canonical": "#f3bd92",
+        "displayName": "Signal orange",
+        "canonical": "#ff9667",
         "tonalRamp": [
-          "oklch(15% 0.0469 59.8)",
-          "oklch(26% 0.0813 59.8)",
-          "oklch(38% 0.0843 59.8)",
-          "oklch(49% 0.0843 59.8)",
-          "oklch(61% 0.0843 59.8)",
-          "oklch(72% 0.0843 59.8)",
-          "oklch(84% 0.0843 59.8)",
-          "oklch(95% 0.0278 59.8)"
+          "oklch(15% 0.1409 44.3)",
+          "oklch(26% 0.1409 44.3)",
+          "oklch(38% 0.1409 44.3)",
+          "oklch(49% 0.1409 44.3)",
+          "oklch(61% 0.1409 44.3)",
+          "oklch(72% 0.1409 44.3)",
+          "oklch(84% 0.1409 44.3)",
+          "oklch(95% 0.1409 44.3)"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "Text on orange",
+        "canonical": "#1f0f07",
+        "tonalRamp": [
+          "oklch(15% 0.0314 47.6)",
+          "oklch(26% 0.0314 47.6)",
+          "oklch(38% 0.0314 47.6)",
+          "oklch(49% 0.0314 47.6)",
+          "oklch(61% 0.0314 47.6)",
+          "oklch(72% 0.0314 47.6)",
+          "oklch(84% 0.0314 47.6)",
+          "oklch(95% 0.0314 47.6)"
+        ]
+      },
+      "deep-light": {
+        "role": "neutral",
+        "displayName": "Night (light)",
+        "canonical": "#e6ebef",
+        "tonalRamp": [
+          "oklch(15% 0.0076 241.7)",
+          "oklch(26% 0.0076 241.7)",
+          "oklch(38% 0.0076 241.7)",
+          "oklch(49% 0.0076 241.7)",
+          "oklch(61% 0.0076 241.7)",
+          "oklch(72% 0.0076 241.7)",
+          "oklch(84% 0.0076 241.7)",
+          "oklch(95% 0.0076 241.7)"
         ]
       },
       "ground-light": {
         "role": "neutral",
-        "displayName": "Warm paper",
-        "canonical": "#faf9f6",
+        "displayName": "Slate black (light)",
+        "canonical": "#f7f8f9",
         "tonalRamp": [
-          "oklch(15% 0.0041 91.4)",
-          "oklch(26% 0.0041 91.4)",
-          "oklch(38% 0.0041 91.4)",
-          "oklch(49% 0.0041 91.4)",
-          "oklch(61% 0.0041 91.4)",
-          "oklch(72% 0.0041 91.4)",
-          "oklch(84% 0.0041 91.4)",
-          "oklch(95% 0.0041 91.4)"
-        ]
-      },
-      "ink-light": {
-        "role": "neutral",
-        "displayName": "Soft black",
-        "canonical": "#212325",
-        "tonalRamp": [
-          "oklch(15% 0.0048 248.0)",
-          "oklch(26% 0.0048 248.0)",
-          "oklch(38% 0.0048 248.0)",
-          "oklch(49% 0.0048 248.0)",
-          "oklch(61% 0.0048 248.0)",
-          "oklch(72% 0.0048 248.0)",
-          "oklch(84% 0.0048 248.0)",
-          "oklch(95% 0.0048 248.0)"
-        ]
-      },
-      "body-light": {
-        "role": "neutral",
-        "displayName": "Charcoal gray",
-        "canonical": "#46484a",
-        "tonalRamp": [
-          "oklch(15% 0.0043 247.9)",
-          "oklch(26% 0.0043 247.9)",
-          "oklch(38% 0.0043 247.9)",
-          "oklch(49% 0.0043 247.9)",
-          "oklch(61% 0.0043 247.9)",
-          "oklch(72% 0.0043 247.9)",
-          "oklch(84% 0.0043 247.9)",
-          "oklch(95% 0.0043 247.9)"
-        ]
-      },
-      "muted-light": {
-        "role": "neutral",
-        "displayName": "Granite",
-        "canonical": "#606367",
-        "tonalRamp": [
-          "oklch(15% 0.0074 255.5)",
-          "oklch(26% 0.0074 255.5)",
-          "oklch(38% 0.0074 255.5)",
-          "oklch(49% 0.0074 255.5)",
-          "oklch(61% 0.0074 255.5)",
-          "oklch(72% 0.0074 255.5)",
-          "oklch(84% 0.0074 255.5)",
-          "oklch(95% 0.0074 255.5)"
-        ]
-      },
-      "line-light": {
-        "role": "neutral",
-        "displayName": "Stone",
-        "canonical": "#e1e0dc",
-        "tonalRamp": [
-          "oklch(15% 0.0055 95.1)",
-          "oklch(26% 0.0055 95.1)",
-          "oklch(38% 0.0055 95.1)",
-          "oklch(49% 0.0055 95.1)",
-          "oklch(61% 0.0055 95.1)",
-          "oklch(72% 0.0055 95.1)",
-          "oklch(84% 0.0055 95.1)",
-          "oklch(95% 0.0055 95.1)"
-        ]
-      },
-      "edge-light": {
-        "role": "neutral",
-        "displayName": "Limestone",
-        "canonical": "#d1d0cc",
-        "tonalRamp": [
-          "oklch(15% 0.0056 95.1)",
-          "oklch(26% 0.0056 95.1)",
-          "oklch(38% 0.0056 95.1)",
-          "oklch(49% 0.0056 95.1)",
-          "oklch(61% 0.0056 95.1)",
-          "oklch(72% 0.0056 95.1)",
-          "oklch(84% 0.0056 95.1)",
-          "oklch(95% 0.0056 95.1)"
+          "oklch(15% 0.0017 247.8)",
+          "oklch(26% 0.0017 247.8)",
+          "oklch(38% 0.0017 247.8)",
+          "oklch(49% 0.0017 247.8)",
+          "oklch(61% 0.0017 247.8)",
+          "oklch(72% 0.0017 247.8)",
+          "oklch(84% 0.0017 247.8)",
+          "oklch(95% 0.0017 247.8)"
         ]
       },
       "surface-light": {
         "role": "neutral",
-        "displayName": "Shell",
-        "canonical": "#f0efeb",
+        "displayName": "Graphite (light)",
+        "canonical": "#edf0f3",
         "tonalRamp": [
-          "oklch(15% 0.0054 95.1)",
-          "oklch(26% 0.0054 95.1)",
-          "oklch(38% 0.0054 95.1)",
-          "oklch(49% 0.0054 95.1)",
-          "oklch(61% 0.0054 95.1)",
-          "oklch(72% 0.0054 95.1)",
-          "oklch(84% 0.0054 95.1)",
-          "oklch(95% 0.0054 95.1)"
+          "oklch(15% 0.0052 247.9)",
+          "oklch(26% 0.0052 247.9)",
+          "oklch(38% 0.0052 247.9)",
+          "oklch(49% 0.0052 247.9)",
+          "oklch(61% 0.0052 247.9)",
+          "oklch(72% 0.0052 247.9)",
+          "oklch(84% 0.0052 247.9)",
+          "oklch(95% 0.0052 247.9)"
         ]
       },
-      "hover-light": {
+      "raised-light": {
         "role": "neutral",
-        "displayName": "Oat",
-        "canonical": "#e7e6e2",
+        "displayName": "Raised graphite (light)",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "oklch(15% 0.0055 95.1)",
-          "oklch(26% 0.0055 95.1)",
-          "oklch(38% 0.0055 95.1)",
-          "oklch(49% 0.0055 95.1)",
-          "oklch(61% 0.0055 95.1)",
-          "oklch(72% 0.0055 95.1)",
-          "oklch(84% 0.0055 95.1)",
-          "oklch(95% 0.0055 95.1)"
+          "oklch(15% 0.0000 89.9)",
+          "oklch(26% 0.0000 89.9)",
+          "oklch(38% 0.0000 89.9)",
+          "oklch(49% 0.0000 89.9)",
+          "oklch(61% 0.0000 89.9)",
+          "oklch(72% 0.0000 89.9)",
+          "oklch(84% 0.0000 89.9)",
+          "oklch(95% 0.0000 89.9)"
+        ]
+      },
+      "line-light": {
+        "role": "neutral",
+        "displayName": "Rule (light)",
+        "canonical": "#dde3e8",
+        "tonalRamp": [
+          "oklch(15% 0.0094 242.8)",
+          "oklch(26% 0.0094 242.8)",
+          "oklch(38% 0.0094 242.8)",
+          "oklch(49% 0.0094 242.8)",
+          "oklch(61% 0.0094 242.8)",
+          "oklch(72% 0.0094 242.8)",
+          "oklch(84% 0.0094 242.8)",
+          "oklch(95% 0.0094 242.8)"
+        ]
+      },
+      "edge-light": {
+        "role": "neutral",
+        "displayName": "Edge (light)",
+        "canonical": "#c3ccd4",
+        "tonalRamp": [
+          "oklch(15% 0.0149 244.7)",
+          "oklch(26% 0.0149 244.7)",
+          "oklch(38% 0.0149 244.7)",
+          "oklch(49% 0.0149 244.7)",
+          "oklch(61% 0.0149 244.7)",
+          "oklch(72% 0.0149 244.7)",
+          "oklch(84% 0.0149 244.7)",
+          "oklch(95% 0.0149 244.7)"
+        ]
+      },
+      "field-edge-light": {
+        "role": "neutral",
+        "displayName": "Field edge (light)",
+        "canonical": "#7d8994",
+        "tonalRamp": [
+          "oklch(15% 0.0218 245.8)",
+          "oklch(26% 0.0218 245.8)",
+          "oklch(38% 0.0218 245.8)",
+          "oklch(49% 0.0218 245.8)",
+          "oklch(61% 0.0218 245.8)",
+          "oklch(72% 0.0218 245.8)",
+          "oklch(84% 0.0218 245.8)",
+          "oklch(95% 0.0218 245.8)"
+        ]
+      },
+      "ink-light": {
+        "role": "neutral",
+        "displayName": "Frost (light)",
+        "canonical": "#11161b",
+        "tonalRamp": [
+          "oklch(15% 0.0127 248.5)",
+          "oklch(26% 0.0127 248.5)",
+          "oklch(38% 0.0127 248.5)",
+          "oklch(49% 0.0127 248.5)",
+          "oklch(61% 0.0127 248.5)",
+          "oklch(72% 0.0127 248.5)",
+          "oklch(84% 0.0127 248.5)",
+          "oklch(95% 0.0127 248.5)"
+        ]
+      },
+      "body-light": {
+        "role": "neutral",
+        "displayName": "Silver (light)",
+        "canonical": "#414b55",
+        "tonalRamp": [
+          "oklch(15% 0.0212 248.3)",
+          "oklch(26% 0.0212 248.3)",
+          "oklch(38% 0.0212 248.3)",
+          "oklch(49% 0.0212 248.3)",
+          "oklch(61% 0.0212 248.3)",
+          "oklch(72% 0.0212 248.3)",
+          "oklch(84% 0.0212 248.3)",
+          "oklch(95% 0.0212 248.3)"
+        ]
+      },
+      "muted-light": {
+        "role": "neutral",
+        "displayName": "Pewter (light)",
+        "canonical": "#59646f",
+        "tonalRamp": [
+          "oklch(15% 0.0222 248.3)",
+          "oklch(26% 0.0222 248.3)",
+          "oklch(38% 0.0222 248.3)",
+          "oklch(49% 0.0222 248.3)",
+          "oklch(61% 0.0222 248.3)",
+          "oklch(72% 0.0222 248.3)",
+          "oklch(84% 0.0222 248.3)",
+          "oklch(95% 0.0222 248.3)"
+        ]
+      },
+      "signal-light": {
+        "role": "neutral",
+        "displayName": "Signal line (light)",
+        "canonical": "#54697d",
+        "tonalRamp": [
+          "oklch(15% 0.0406 247.4)",
+          "oklch(26% 0.0406 247.4)",
+          "oklch(38% 0.0406 247.4)",
+          "oklch(49% 0.0406 247.4)",
+          "oklch(61% 0.0406 247.4)",
+          "oklch(72% 0.0406 247.4)",
+          "oklch(84% 0.0406 247.4)",
+          "oklch(95% 0.0406 247.4)"
         ]
       },
       "accent-light": {
         "role": "primary",
-        "displayName": "Rust",
-        "canonical": "#914113",
+        "displayName": "Signal orange (light)",
+        "canonical": "#ab3c0d",
         "tonalRamp": [
-          "oklch(15% 0.0469 45.9)",
-          "oklch(26% 0.0813 45.9)",
-          "oklch(38% 0.1187 45.9)",
-          "oklch(49% 0.1216 45.9)",
-          "oklch(61% 0.1216 45.9)",
-          "oklch(72% 0.1216 45.9)",
-          "oklch(84% 0.0889 45.9)",
-          "oklch(95% 0.0278 45.9)"
+          "oklch(15% 0.1546 39.3)",
+          "oklch(26% 0.1546 39.3)",
+          "oklch(38% 0.1546 39.3)",
+          "oklch(49% 0.1546 39.3)",
+          "oklch(61% 0.1546 39.3)",
+          "oklch(72% 0.1546 39.3)",
+          "oklch(84% 0.1546 39.3)",
+          "oklch(95% 0.1546 39.3)"
         ]
       },
-      "scrim": {
+      "on-accent-light": {
         "role": "neutral",
-        "displayName": "Navigation backdrop",
-        "canonical": "rgb(0 0 0 / 60%)",
+        "displayName": "Text on orange (light)",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "oklch(15% 0.0000 0.0)",
-          "oklch(26% 0.0000 0.0)",
-          "oklch(38% 0.0000 0.0)",
-          "oklch(49% 0.0000 0.0)",
-          "oklch(61% 0.0000 0.0)",
-          "oklch(72% 0.0000 0.0)",
-          "oklch(84% 0.0000 0.0)",
-          "oklch(95% 0.0000 0.0)"
+          "oklch(15% 0.0000 89.9)",
+          "oklch(26% 0.0000 89.9)",
+          "oklch(38% 0.0000 89.9)",
+          "oklch(49% 0.0000 89.9)",
+          "oklch(61% 0.0000 89.9)",
+          "oklch(72% 0.0000 89.9)",
+          "oklch(84% 0.0000 89.9)",
+          "oklch(95% 0.0000 89.9)"
         ]
       }
     },
     "typographyMeta": {
-      "display": {
+      "name": {
+        "displayName": "Name",
+        "purpose": "The opening of the homepage."
+      },
+      "page": {
         "displayName": "Page title",
-        "purpose": "Bryan’s name and the main heading of each page."
+        "purpose": "The main heading of each page."
       },
-      "headline": {
+      "heading": {
         "displayName": "Section heading",
-        "purpose": "Section labels in the reading column."
-      },
-      "phone-page": {
-        "displayName": "Phone page title",
-        "purpose": "Page titles when the portfolio column is no wider than 40rem."
-      },
-      "phone-name": {
-        "displayName": "Phone name",
-        "purpose": "Bryan’s name at 32rem and below."
-      },
-      "small-name": {
-        "displayName": "Small phone name",
-        "purpose": "The name at 23.5rem and below, and headings in very narrow windows."
-      },
-      "phone-heading": {
-        "displayName": "Phone section heading",
-        "purpose": "Section labels on phones."
-      },
-      "mark": {
-        "displayName": "BC mark",
-        "purpose": "The home link in the masthead."
+        "purpose": "Sections within a page."
       },
       "title": {
-        "displayName": "Project title",
-        "purpose": "A single project link in a list or the index."
+        "displayName": "Title",
+        "purpose": "Projects, roles and groups."
       },
-      "outcome": {
-        "displayName": "Lead outcome",
-        "purpose": "The first result on each project page."
-      },
-      "tablet-outcome": {
-        "displayName": "Narrow article lead",
-        "purpose": "The first result below the project title when the article stacks."
-      },
-      "phone-outcome": {
-        "displayName": "Phone article lead",
-        "purpose": "The first result below the title at phone widths."
-      },
-      "event": {
-        "displayName": "Milestone",
-        "purpose": "A role, school or award in the timeline."
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Introductions and results."
       },
       "body": {
-        "displayName": "Body copy",
-        "purpose": "Introductions, results and descriptions."
+        "displayName": "Body",
+        "purpose": "Running text."
       },
       "label": {
-        "displayName": "Supporting text",
-        "purpose": "Dates, project metadata and counts."
-      },
-      "action": {
-        "displayName": "Action",
-        "purpose": "Text links and the main mobile menu action."
-      },
-      "field": {
-        "displayName": "Form control",
-        "purpose": "Search and category controls."
+        "displayName": "Label",
+        "purpose": "Controls, dates and technologies."
       }
     },
     "shadows": [],
     "motion": [
       {
-        "name": "ease",
-        "value": "cubic-bezier(.2, .85, .25, 1)",
-        "purpose": "Menus, directional icons and the selected project illustration."
+        "name": "out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Arrivals, panels, disclosures and icons."
+      },
+      {
+        "name": "in-out",
+        "value": "cubic-bezier(.65, 0, .35, 1)",
+        "purpose": "The theme change and the report trend line."
       },
       {
         "name": "feedback",
-        "value": ".16s",
-        "purpose": "Link and control feedback."
+        "value": ".2s",
+        "purpose": "Color on links and controls."
       },
       {
-        "name": "menu",
-        "value": ".18s",
-        "purpose": "Navigation and page fade."
+        "name": "entrance",
+        "value": ".8s",
+        "purpose": "Content that scrolls into view."
       },
       {
-        "name": "arrow",
-        "value": ".22s",
-        "purpose": "Project direction and disclosure state."
+        "name": "travel",
+        "value": ".55s",
+        "purpose": "A project panel moving to its article."
       },
       {
-        "name": "illustration",
-        "value": ".36s",
-        "purpose": "Shared project illustration when motion is enabled."
+        "name": "theme",
+        "value": ".65s",
+        "purpose": "The new theme spreading from its button."
       }
     ],
     "breakpoints": [
       {
-        "name": "Stacked sections",
-        "value": "55rem"
+        "name": "Stacked section introductions",
+        "value": "64rem"
       },
       {
-        "name": "Mobile navigation",
+        "name": "Mobile navigation and stacked panels",
         "value": "48rem"
       },
       {
-        "name": "Small headings and project rows",
-        "value": "40rem"
-      },
-      {
-        "name": "Compact introduction",
-        "value": "32rem"
-      },
-      {
-        "name": "Small handset",
-        "value": "23.5rem"
-      },
-      {
-        "name": "Narrow rows",
-        "value": "22.5rem"
+        "name": "Single-column lists",
+        "value": "36rem"
       },
       {
         "name": "Enlarged type",
-        "value": "20rem"
-      },
-      {
-        "name": "Long headings",
-        "value": "15rem"
+        "value": "22rem"
       }
     ]
   },
   "components": [
     {
       "name": "Explore work",
-      "kind": "custom",
-      "refersTo": "text-link-accent",
-      "description": "Jump to the selected projects and move focus to the section.",
-      "html": "<div class=\"ds-example\"><a class=\"ds-primary\" href=\"#work\">Explore work <svg width=\"1.1em\" height=\"1.1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14\"></path><path d=\"m19 12-7 7-7-7\"></path></svg></a></div>",
-      "css": ".ds-example{--ds-ground:var(--ground,#131416);--ds-ink:var(--ink,#f2f1ed);--ds-body:var(--body,#c5c6c7);--ds-muted:var(--muted,#a4a6a9);--ds-line:var(--line,#2c2e31);--ds-edge:var(--edge,#393b3e);--ds-surface:var(--surface,#1e2023);--ds-hover:var(--hover,#292c30);--ds-accent:var(--accent,#f3bd92);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 .9375rem/1.56 \"Figtree Variable\",system-ui,sans-serif;letter-spacing:-.006em;overflow-wrap:anywhere;container-type:inline-size}.ds-example *{box-sizing:border-box}.ds-example :is(button,select,input){font:inherit;letter-spacing:inherit;color:inherit;min-width:0;border:0;background:none;padding:0}.ds-example :is(a,button,select,summary){cursor:pointer}.ds-example a{color:inherit;text-decoration:none}.ds-example svg{flex:none;display:block}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example :is(button,a):is(:hover,:active){color:var(--ds-accent)}.ds-example a{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:44px;max-width:100%;font-size:.875rem;line-height:1.35;font-weight:500}.ds-example .ds-primary{color:var(--ds-accent)}.ds-example .ds-primary:hover{text-decoration:underline;text-underline-offset:.22em}"
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "The first action on a page.",
+      "html": "<div class=\"ds-example\"><a class=\"b\" href=\"#work\">Explore work <svg width=\"1.15em\" height=\"1.15em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/></svg></a></div>",
+      "css": ".ds-example{--ds-deep:var(--deep,#0a0d11);--ds-ground:var(--ground,#0f1317);--ds-surface:var(--surface,#171c21);--ds-raised:var(--raised,#20272d);--ds-line:var(--line,#242b32);--ds-edge:var(--edge,#36404a);--ds-field-edge:var(--field-edge,#66727d);--ds-ink:var(--ink,#f2f4f6);--ds-body:var(--body,#bac2ca);--ds-muted:var(--muted,#929ca6);--ds-signal:var(--signal,#9db4c9);--ds-accent:var(--accent,#ff9667);--ds-on-accent:var(--on-accent,#1f0f07);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 1.0625rem/1.6 \"Hanken Grotesk Variable\",system-ui,sans-serif}.ds-example *{box-sizing:border-box;margin:0}.ds-example a{color:inherit;text-decoration:none}.ds-example :is(button,input){font:inherit;color:inherit;background:none;border:0}.ds-example svg{flex:none}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example .b{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;font-size:.9375rem;font-weight:560;line-height:1.3;transition:color .2s,background-color .2s,border-color .2s,scale .2s cubic-bezier(.16,1,.3,1);padding:.7rem 1.35rem;border:1px solid var(--ds-ink);border-radius:99rem;background:var(--ds-ink);color:var(--ds-ground)}.ds-example .b:active{scale:.96}.ds-example .b{background:var(--ds-accent);border-color:var(--ds-accent);color:var(--ds-on-accent)}.ds-example .b:hover{background:var(--ds-ink);border-color:var(--ds-ink);color:var(--ds-ground)}"
     },
     {
       "name": "Get in touch",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Use the solid contact link in the mobile navigation dialog.",
-      "html": "<div class=\"ds-example\"><a class=\"ds-outline\" href=\"#contact\">Get in touch <svg width=\"1.1em\" height=\"1.1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14\"></path><path d=\"m19 12-7 7-7-7\"></path></svg></a></div>",
-      "css": ".ds-example{--ds-ground:var(--ground,#131416);--ds-ink:var(--ink,#f2f1ed);--ds-body:var(--body,#c5c6c7);--ds-muted:var(--muted,#a4a6a9);--ds-line:var(--line,#2c2e31);--ds-edge:var(--edge,#393b3e);--ds-surface:var(--surface,#1e2023);--ds-hover:var(--hover,#292c30);--ds-accent:var(--accent,#f3bd92);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 .9375rem/1.56 \"Figtree Variable\",system-ui,sans-serif;letter-spacing:-.006em;overflow-wrap:anywhere;container-type:inline-size}.ds-example *{box-sizing:border-box}.ds-example :is(button,select,input){font:inherit;letter-spacing:inherit;color:inherit;min-width:0;border:0;background:none;padding:0}.ds-example :is(a,button,select,summary){cursor:pointer}.ds-example a{color:inherit;text-decoration:none}.ds-example svg{flex:none;display:block}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example :is(button,a):is(:hover,:active){color:var(--ds-accent)}.ds-example a{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:44px;max-width:100%;font-size:.875rem;line-height:1.35;font-weight:500}.ds-example .ds-outline{color:var(--ds-ground);background:var(--ds-ink);border-radius:.375rem;padding:.55rem 1rem}.ds-example .ds-outline:hover{background:var(--ds-accent);color:var(--ds-ground)}"
+      "refersTo": "button-solid",
+      "description": "Contact, in the header of every page.",
+      "html": "<div class=\"ds-example\"><a class=\"b\" href=\"#contact\">Get in touch</a></div>",
+      "css": ".ds-example{--ds-deep:var(--deep,#0a0d11);--ds-ground:var(--ground,#0f1317);--ds-surface:var(--surface,#171c21);--ds-raised:var(--raised,#20272d);--ds-line:var(--line,#242b32);--ds-edge:var(--edge,#36404a);--ds-field-edge:var(--field-edge,#66727d);--ds-ink:var(--ink,#f2f4f6);--ds-body:var(--body,#bac2ca);--ds-muted:var(--muted,#929ca6);--ds-signal:var(--signal,#9db4c9);--ds-accent:var(--accent,#ff9667);--ds-on-accent:var(--on-accent,#1f0f07);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 1.0625rem/1.6 \"Hanken Grotesk Variable\",system-ui,sans-serif}.ds-example *{box-sizing:border-box;margin:0}.ds-example a{color:inherit;text-decoration:none}.ds-example :is(button,input){font:inherit;color:inherit;background:none;border:0}.ds-example svg{flex:none}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example .b{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;font-size:.9375rem;font-weight:560;line-height:1.3;transition:color .2s,background-color .2s,border-color .2s,scale .2s cubic-bezier(.16,1,.3,1);padding:.7rem 1.35rem;border:1px solid var(--ds-ink);border-radius:99rem;background:var(--ds-ink);color:var(--ds-ground)}.ds-example .b:active{scale:.96}.ds-example .b:hover{background:var(--ds-accent);border-color:var(--ds-accent);color:var(--ds-on-accent)}"
     },
     {
-      "name": "Work links",
+      "name": "Résumé",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "A second action beside the first.",
+      "html": "<div class=\"ds-example\"><a class=\"b\" href=\"#\">Résumé <svg width=\"1.15em\" height=\"1.15em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/></svg></a></div>",
+      "css": ".ds-example{--ds-deep:var(--deep,#0a0d11);--ds-ground:var(--ground,#0f1317);--ds-surface:var(--surface,#171c21);--ds-raised:var(--raised,#20272d);--ds-line:var(--line,#242b32);--ds-edge:var(--edge,#36404a);--ds-field-edge:var(--field-edge,#66727d);--ds-ink:var(--ink,#f2f4f6);--ds-body:var(--body,#bac2ca);--ds-muted:var(--muted,#929ca6);--ds-signal:var(--signal,#9db4c9);--ds-accent:var(--accent,#ff9667);--ds-on-accent:var(--on-accent,#1f0f07);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 1.0625rem/1.6 \"Hanken Grotesk Variable\",system-ui,sans-serif}.ds-example *{box-sizing:border-box;margin:0}.ds-example a{color:inherit;text-decoration:none}.ds-example :is(button,input){font:inherit;color:inherit;background:none;border:0}.ds-example svg{flex:none}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example .b{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;font-size:.9375rem;font-weight:560;line-height:1.3;transition:color .2s,background-color .2s,border-color .2s,scale .2s cubic-bezier(.16,1,.3,1);padding:.7rem 1.35rem;border:1px solid var(--ds-ink);border-radius:99rem;background:var(--ds-ink);color:var(--ds-ground)}.ds-example .b:active{scale:.96}.ds-example .b{background:none;border-color:var(--ds-field-edge);color:var(--ds-ink)}.ds-example .b:hover{border-color:var(--ds-accent);color:var(--ds-accent)}"
+    },
+    {
+      "name": "All projects",
       "kind": "custom",
       "refersTo": "text-link",
-      "description": "Public websites jumps to the external work list. All projects opens the full index.",
-      "html": "<div class=\"ds-example\"><div class=\"ds-work\"><a class=\"ds-link\" href=\"/projects#websites\">Public websites <svg width=\"1.1em\" height=\"1.1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a><a class=\"ds-link\" href=\"/projects\">All projects <svg width=\"1.1em\" height=\"1.1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div></div>",
-      "css": ".ds-example{--ds-ground:var(--ground,#131416);--ds-ink:var(--ink,#f2f1ed);--ds-body:var(--body,#c5c6c7);--ds-muted:var(--muted,#a4a6a9);--ds-line:var(--line,#2c2e31);--ds-edge:var(--edge,#393b3e);--ds-surface:var(--surface,#1e2023);--ds-hover:var(--hover,#292c30);--ds-accent:var(--accent,#f3bd92);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 .9375rem/1.56 \"Figtree Variable\",system-ui,sans-serif;letter-spacing:-.006em;overflow-wrap:anywhere;container-type:inline-size}.ds-example *{box-sizing:border-box}.ds-example :is(button,select,input){font:inherit;letter-spacing:inherit;color:inherit;min-width:0;border:0;background:none;padding:0}.ds-example :is(a,button,select,summary){cursor:pointer}.ds-example a{color:inherit;text-decoration:none}.ds-example svg{flex:none;display:block}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example :is(button,a):is(:hover,:active){color:var(--ds-accent)}.ds-example a{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:44px;max-width:100%;font-size:.875rem;line-height:1.35;font-weight:500}.ds-example .ds-link{color:var(--ds-muted)}.ds-work{display:flex;flex-wrap:wrap;gap:0 1.5rem}.ds-work .ds-link:is(:hover,:active,:focus-visible){color:var(--ds-accent)}@container(max-width:32rem){.ds-work{column-gap:.85rem}}"
+      "description": "A link to another page. The underline draws in on hover.",
+      "html": "<div class=\"ds-example\"><a class=\"t\" href=\"#\">All projects <svg width=\"1.15em\" height=\"1.15em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-example{--ds-deep:var(--deep,#0a0d11);--ds-ground:var(--ground,#0f1317);--ds-surface:var(--surface,#171c21);--ds-raised:var(--raised,#20272d);--ds-line:var(--line,#242b32);--ds-edge:var(--edge,#36404a);--ds-field-edge:var(--field-edge,#66727d);--ds-ink:var(--ink,#f2f4f6);--ds-body:var(--body,#bac2ca);--ds-muted:var(--muted,#929ca6);--ds-signal:var(--signal,#9db4c9);--ds-accent:var(--accent,#ff9667);--ds-on-accent:var(--on-accent,#1f0f07);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 1.0625rem/1.6 \"Hanken Grotesk Variable\",system-ui,sans-serif}.ds-example *{box-sizing:border-box;margin:0}.ds-example a{color:inherit;text-decoration:none}.ds-example :is(button,input){font:inherit;color:inherit;background:none;border:0}.ds-example svg{flex:none}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example .t{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;font-size:.9375rem;font-weight:560;line-height:1.3;transition:color .2s,background-color .2s,border-color .2s,scale .2s cubic-bezier(.16,1,.3,1);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .85em)/0 1px no-repeat;transition:color .2s,background-size .35s cubic-bezier(.16,1,.3,1)}.ds-example .t:hover{color:var(--ds-accent);background-size:100% 1px}"
     },
     {
-      "name": "Appearance control",
-      "kind": "button",
-      "refersTo": "icon-button",
-      "description": "Name the mode that activating the control will select.",
-      "html": "<div class=\"ds-example\"><button class=\"ds-appearance\" type=\"button\" aria-label=\"Switch to light mode\"><svg width=\"1.2rem\" height=\"1.2rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2\"></path><path d=\"M12 20v2\"></path><path d=\"m4.93 4.93 1.41 1.41\"></path><path d=\"m17.66 17.66 1.41 1.41\"></path><path d=\"M2 12h2\"></path><path d=\"M20 12h2\"></path><path d=\"m6.34 17.66-1.41 1.41\"></path><path d=\"m19.07 4.93-1.41 1.41\"></path></svg></button></div>",
-      "css": ".ds-example{--ds-ground:var(--ground,#131416);--ds-ink:var(--ink,#f2f1ed);--ds-body:var(--body,#c5c6c7);--ds-muted:var(--muted,#a4a6a9);--ds-line:var(--line,#2c2e31);--ds-edge:var(--edge,#393b3e);--ds-surface:var(--surface,#1e2023);--ds-hover:var(--hover,#292c30);--ds-accent:var(--accent,#f3bd92);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 .9375rem/1.56 \"Figtree Variable\",system-ui,sans-serif;letter-spacing:-.006em;overflow-wrap:anywhere;container-type:inline-size}.ds-example *{box-sizing:border-box}.ds-example :is(button,select,input){font:inherit;letter-spacing:inherit;color:inherit;min-width:0;border:0;background:none;padding:0}.ds-example :is(a,button,select,summary){cursor:pointer}.ds-example a{color:inherit;text-decoration:none}.ds-example svg{flex:none;display:block}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example :is(button,a):is(:hover,:active){color:var(--ds-accent)}.ds-example .ds-appearance{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:.375rem}"
-    },
-    {
-      "name": "Primary navigation",
-      "kind": "nav",
-      "refersTo": "navigation",
-      "description": "Underline the current page. The menu trigger exposes secondary links.",
-      "html": "<div class=\"ds-example\"><nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"/projects\" aria-current=\"page\">Projects</a><a href=\"/journey\">Experience</a><a href=\"/about\">About</a><button type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\">More <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg></button></nav></div>",
-      "css": ".ds-example{--ds-ground:var(--ground,#131416);--ds-ink:var(--ink,#f2f1ed);--ds-body:var(--body,#c5c6c7);--ds-muted:var(--muted,#a4a6a9);--ds-line:var(--line,#2c2e31);--ds-edge:var(--edge,#393b3e);--ds-surface:var(--surface,#1e2023);--ds-hover:var(--hover,#292c30);--ds-accent:var(--accent,#f3bd92);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 .9375rem/1.56 \"Figtree Variable\",system-ui,sans-serif;letter-spacing:-.006em;overflow-wrap:anywhere;container-type:inline-size}.ds-example *{box-sizing:border-box}.ds-example :is(button,select,input){font:inherit;letter-spacing:inherit;color:inherit;min-width:0;border:0;background:none;padding:0}.ds-example :is(a,button,select,summary){cursor:pointer}.ds-example a{color:inherit;text-decoration:none}.ds-example svg{flex:none;display:block}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example :is(button,a):is(:hover,:active){color:var(--ds-accent)}.ds-nav,.ds-example .ds-nav :is(a,button){display:flex;align-items:center;min-height:44px;gap:.3rem}.ds-nav{flex-wrap:wrap;color:var(--ds-body);gap:0 1.65rem;font-weight:500;font-size:.875rem}.ds-nav [aria-current]{color:var(--ds-ink);text-decoration:underline 1px var(--ds-accent);text-underline-offset:.45em}.ds-nav svg{width:15px}"
-    },
-    {
-      "name": "Selected project",
+      "name": "Project panel",
       "kind": "custom",
-      "refersTo": "project-cover",
-      "description": "Use the first published outcome as the link description. The title, artwork and result share one target.",
-      "html": "<div class=\"ds-example\"><article class=\"ds-row\"><img width=\"800\" height=\"440\" alt=\"\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDQwIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8dGl0bGU+TW9uaXRvcmluZyBhbiB1bnVzdWFsIHBlYWsgYWNyb3NzIHNlcnZpY2UgdHJhY2VzPC90aXRsZT4KPHN0eWxlPgogIC5ncmlke3N0cm9rZTojNmM4Mjk5O3N0cm9rZS13aWR0aDoxLjd9CiAgLmlua3tzdHJva2U6I2MzZDhlYztzdHJva2Utd2lkdGg6Mi42fQogIC5ob3RsaW5le3N0cm9rZTojZmY5ODY2O3N0cm9rZS13aWR0aDo1LjJ9CiAgLnNwb3R7ZmlsbDojZmY5ODY2O3N0cm9rZTojMjAzMDQxO3N0cm9rZS13aWR0aDozfQogIC5tYXNre2ZpbGw6IzIwMzA0MX0KICBAbWVkaWEgKG1heC13aWR0aDogMjU1cHgpewogICAgLmlua3tzdHJva2Utd2lkdGg6My42fQogICAgLmhvdGxpbmV7c3Ryb2tlLXdpZHRoOjYuNX0KICAgIC5ncmlke2Rpc3BsYXk6bm9uZX0KICB9CiAgQG1lZGlhIChtYXgtd2lkdGg6IDE0NXB4KXsKICAgIC5maW5lLC5ncmlke2Rpc3BsYXk6bm9uZX0KICAgIC5pbmt7c3Ryb2tlLXdpZHRoOjUuNX0KICAgIC5ob3RsaW5le3N0cm9rZS13aWR0aDo4LjV9CiAgICAuc3BvdHtzdHJva2Utd2lkdGg6NX0KICB9Cjwvc3R5bGU+CjxwYXRoIGZpbGw9IiMyMDMwNDEiIGQ9Ik0wIDBoODAwdjQ0MEgweiIvPgogIDxwYXRoIGQ9Ik05NCAxMTFDMTUzIDExOCAxODggMTE4IDI0NCAxMjVTMzE5IDEwNyAzNzEgMTA3QzQxNyAxMDcgNDMwIDEwNSA0NzEgMTA1UzUyMyAxMTIgNTczIDExNFM2NzggMTM5IDc1NCAxMThWNDIwSDk0WiIgY2xhc3M9Im1hc2siLz4KICA8cGF0aCBkPSJNOTQgMTExQzE1MyAxMTggMTg4IDExOCAyNDQgMTI1UzMxOSAxMDcgMzcxIDEwN0M0MTcgMTA3IDQzMCAxMDUgNDcxIDEwNVM1MjMgMTEyIDU3MyAxMTRTNjc4IDEzOSA3NTQgMTE4IiBjbGFzcz0iaW5rIi8+CiAgPHBhdGggZD0iTTkyIDEyM0MxNTMgMTM1IDE4OCAxMzcgMjQ0IDEzNlMzMTkgMTI1IDM3MiAxMTlDNDIwIDExOSA0MzMgMTE0IDQ3NCAxMTRTNTI2IDEyNCA1NzYgMTI2UzY3OCAxNTAgNzUyIDEzMlY0MjBIOTJaIiBjbGFzcz0ibWFzayBmaW5lIi8+CiAgPHBhdGggZD0iTTkyIDEyM0MxNTMgMTM1IDE4OCAxMzcgMjQ0IDEzNlMzMTkgMTI1IDM3MiAxMTlDNDIwIDExOSA0MzMgMTE0IDQ3NCAxMTRTNTI2IDEyNCA1NzYgMTI2UzY3OCAxNTAgNzUyIDEzMiIgY2xhc3M9ImluayBmaW5lIi8+CiAgPHBhdGggZD0iTTg5IDEzNkMxNTMgMTQ3IDE4OCAxNTUgMjQ0IDE0N1MzMTkgMTQzIDM3MyAxMzBDNDIyIDEzMCA0MzUgMTIyIDQ3NiAxMjJTNTI4IDEzNSA1NzggMTM3UzY3OCAxNTggNzQ5IDE0NlY0MjBIODlaIiBjbGFzcz0ibWFzayIvPgogIDxwYXRoIGQ9Ik04OSAxMzZDMTUzIDE0NyAxODggMTU1IDI0NCAxNDdTMzE5IDE0MyAzNzMgMTMwQzQyMiAxMzAgNDM1IDEyMiA0NzYgMTIyUzUyOCAxMzUgNTc4IDEzN1M2NzggMTU4IDc0OSAxNDYiIGNsYXNzPSJpbmsiLz4KICA8cGF0aCBkPSJNODcgMTQ5QzE1MyAxNTQgMTg4IDE3MiAyNDQgMTU3UzMxOSAxNjEgMzc0IDE0MkM0MjUgMTQyIDQzOCAxMjYgNDc5IDEyNlM1MzEgMTQ3IDU4MSAxNDlTNjc4IDE2NCA3NDcgMTU5VjQyMEg4N1oiIGNsYXNzPSJtYXNrIGZpbmUiLz4KICA8cGF0aCBkPSJNODcgMTQ5QzE1MyAxNTQgMTg4IDE3MiAyNDQgMTU3UzMxOSAxNjEgMzc0IDE0MkM0MjUgMTQyIDQzOCAxMjYgNDc5IDEyNlM1MzEgMTQ3IDU4MSAxNDlTNjc4IDE2NCA3NDcgMTU5IiBjbGFzcz0iaW5rIGZpbmUiLz4KICA8cGF0aCBkPSJNODQgMTYzQzE1MyAxNjAgMTg4IDE4NiAyNDQgMTY2UzMxOSAxNzkgMzc1IDE1NEM0MjcgMTU0IDQ0MCAxMjUgNDgxIDEyNVM1MzMgMTU5IDU4MyAxNjFTNjc4IDE3MCA3NDQgMTcxVjQyMEg4NFoiIGNsYXNzPSJtYXNrIi8+CiAgPHBhdGggZD0iTTg0IDE2M0MxNTMgMTYwIDE4OCAxODYgMjQ0IDE2NlMzMTkgMTc5IDM3NSAxNTRDNDI3IDE1NCA0NDAgMTI1IDQ4MSAxMjVTNTMzIDE1OSA1ODMgMTYxUzY3OCAxNzAgNzQ0IDE3MSIgY2xhc3M9ImluayIvPgogIDxwYXRoIGQ9Ik04MiAxNzdDMTUzIDE3MSAxODggMTk4IDI0NCAxNzZTMzE5IDE5NCAzNzYgMTY2QzQzMCAxNjYgNDQzIDExOCA0ODQgMTE4UzUzNiAxNzEgNTg2IDE3M1M2NzggMTc0IDc0MiAxODJWNDIwSDgyWiIgY2xhc3M9Im1hc2sgZmluZSIvPgogIDxwYXRoIGQ9Ik04MiAxNzdDMTUzIDE3MSAxODggMTk4IDI0NCAxNzZTMzE5IDE5NCAzNzYgMTY2QzQzMCAxNjYgNDQzIDExOCA0ODQgMTE4UzUzNiAxNzEgNTg2IDE3M1M2NzggMTc0IDc0MiAxODIiIGNsYXNzPSJpbmsgZmluZSIvPgogIDxwYXRoIGQ9Ik04MCAxOTFDMTUzIDE4NyAxODggMjA4IDI0NCAxODVTMzE5IDIwOCAzNzcgMTc3QzQzMyAxNzcgNDQ2IDEwNCA0ODcgMTA0UzUzOSAxODIgNTg5IDE4NFM2NzggMTc5IDc0MCAxOTJWNDIwSDgwWiIgY2xhc3M9Im1hc2siLz4KICA8cGF0aCBkPSJNODAgMTkxQzE1MyAxODcgMTg4IDIwOCAyNDQgMTg1UzMxOSAyMDggMzc3IDE3N0M0MzMgMTc3IDQ0NiAxMDQgNDg3IDEwNFM1MzkgMTgyIDU4OSAxODRTNjc4IDE3OSA3NDAgMTkyIiBjbGFzcz0iaW5rIi8+CiAgPHBhdGggZD0iTTc3IDIwNUMxNTMgMjA0IDE4OCAyMTYgMjQ0IDE5NVMzMTkgMjIwIDM3OCAxODlDNDM1IDE4OSA0NDggODggNDg5IDg4UzU0MSAxOTQgNTkxIDE5NlM2NzggMTg1IDczNyAyMDFWNDIwSDc3WiIgY2xhc3M9Im1hc2sgZmluZSIvPgogIDxwYXRoIGQ9Ik03NyAyMDVDMTUzIDIwNCAxODggMjE2IDI0NCAxOTVTMzE5IDIyMCAzNzggMTg5QzQzNSAxODkgNDQ4IDg4IDQ4OSA4OFM1NDEgMTk0IDU5MSAxOTZTNjc4IDE4NSA3MzcgMjAxIiBjbGFzcz0iaW5rIGZpbmUiLz4KICA8cGF0aCBkPSJNNzUgMjE4QzE1MyAyMTggMTg4IDIyMiAyNDQgMjA1UzMxOSAyMjkgMzc5IDIwMUM0MzggMjAxIDQ1MSA3MiA0OTIgNzJTNTQ0IDIwNiA1OTQgMjA4UzY3OCAxOTMgNzM1IDIxMFY0MjBINzVaIiBjbGFzcz0ibWFzayIvPgogIDxwYXRoIGQ9Ik03NSAyMThDMTUzIDIxOCAxODggMjIyIDI0NCAyMDVTMzE5IDIyOSAzNzkgMjAxQzQzOCAyMDEgNDUxIDcyIDQ5MiA3MlM1NDQgMjA2IDU5NCAyMDhTNjc4IDE5MyA3MzUgMjEwIiBjbGFzcz0iaW5rIi8+CiAgPHBhdGggZD0iTTcyIDIzMEMxNTMgMjI2IDE4OCAyMjYgMjQ0IDIxNlMzMTkgMjM2IDM4MCAyMTJDNDQwIDIxMiA0NTMgNjQgNDk0IDY0UzU0NiAyMTcgNTk2IDIxOVM2NzggMjAzIDczMiAyMjBWNDIwSDcyWiIgY2xhc3M9Im1hc2sgZmluZSIvPgogIDxwYXRoIGQ9Ik03MiAyMzBDMTUzIDIyNiAxODggMjI2IDI0NCAyMTZTMzE5IDIzNiAzODAgMjEyQzQ0MCAyMTIgNDUzIDY0IDQ5NCA2NFM1NDYgMjE3IDU5NiAyMTlTNjc4IDIwMyA3MzIgMjIwIiBjbGFzcz0iaW5rIGZpbmUiLz4KICA8cGF0aCBkPSJNNzAgMjQyQzE1MyAyMzIgMTg4IDIzMSAyNDQgMjI4UzMxOSAyNDIgMzgxIDIyNEM0NDMgMjI0IDQ1NiA2OSA0OTcgNjlTNTQ5IDIyOSA1OTkgMjMxUzY3OCAyMTQgNzMwIDIzMFY0MjBINzBaIiBjbGFzcz0ibWFzayIvPgogIDxwYXRoIGQ9Ik03MCAyNDJDMTUzIDIzMiAxODggMjMxIDI0NCAyMjhTMzE5IDI0MiAzODEgMjI0QzQ0MyAyMjQgNDU2IDY5IDQ5NyA2OVM1NDkgMjI5IDU5OSAyMzFTNjc4IDIxNCA3MzAgMjMwIiBjbGFzcz0iaG90bGluZSIvPgogIDxwYXRoIGQ9Ik02OCAyNTNDMTUzIDI0MSAxODggMjM2IDI0NCAyNDFTMzE5IDI0OCAzODIgMjM2QzQ0NiAyMzYgNDU5IDg4IDUwMCA4OFM1NTIgMjQxIDYwMiAyNDNTNjc4IDIyOSA3MjggMjQxVjQyMEg2OFoiIGNsYXNzPSJtYXNrIGZpbmUiLz4KICA8cGF0aCBkPSJNNjggMjUzQzE1MyAyNDEgMTg4IDIzNiAyNDQgMjQxUzMxOSAyNDggMzgyIDIzNkM0NDYgMjM2IDQ1OSA4OCA1MDAgODhTNTUyIDI0MSA2MDIgMjQzUzY3OCAyMjkgNzI4IDI0MSIgY2xhc3M9ImluayBmaW5lIi8+CiAgPHBhdGggZD0iTTY1IDI2M0MxNTMgMjU1IDE4OCAyNDIgMjQ0IDI1NFMzMTkgMjUzIDM4MyAyNDdDNDQ4IDI0NyA0NjEgMTE5IDUwMiAxMTlTNTU0IDI1MiA2MDQgMjU0UzY3OCAyNDUgNzI1IDI1M1Y0MjBINjVaIiBjbGFzcz0ibWFzayIvPgogIDxwYXRoIGQ9Ik02NSAyNjNDMTUzIDI1NSAxODggMjQyIDI0NCAyNTRTMzE5IDI1MyAzODMgMjQ3QzQ0OCAyNDcgNDYxIDExOSA1MDIgMTE5UzU1NCAyNTIgNjA0IDI1NFM2NzggMjQ1IDcyNSAyNTMiIGNsYXNzPSJpbmsiLz4KICA8cGF0aCBkPSJNNjMgMjczQzE1MyAyNzMgMTg4IDI1MCAyNDQgMjY4UzMxOSAyNTggMzg0IDI1OUM0NTEgMjU5IDQ2NCAxNTggNTA1IDE1OFM1NTcgMjY0IDYwNyAyNjZTNjc4IDI2MiA3MjMgMjY2VjQyMEg2M1oiIGNsYXNzPSJtYXNrIGZpbmUiLz4KICA8cGF0aCBkPSJNNjMgMjczQzE1MyAyNzMgMTg4IDI1MCAyNDQgMjY4UzMxOSAyNTggMzg0IDI1OUM0NTEgMjU5IDQ2NCAxNTggNTA1IDE1OFM1NTcgMjY0IDYwNyAyNjZTNjc4IDI2MiA3MjMgMjY2IiBjbGFzcz0iaW5rIGZpbmUiLz4KICA8cGF0aCBkPSJNNjAgMjgyQzE1MyAyODggMTg4IDI2MCAyNDQgMjgxUzMxOSAyNjUgMzg1IDI3MUM0NTMgMjcxIDQ2NiAxOTggNTA3IDE5OFM1NTkgMjc2IDYwOSAyNzhTNjc4IDI4MSA3MjAgMjc5VjQyMEg2MFoiIGNsYXNzPSJtYXNrIi8+CiAgPHBhdGggZD0iTTYwIDI4MkMxNTMgMjg4IDE4OCAyNjAgMjQ0IDI4MVMzMTkgMjY1IDM4NSAyNzFDNDUzIDI3MSA0NjYgMTk4IDUwNyAxOThTNTU5IDI3NiA2MDkgMjc4UzY3OCAyODEgNzIwIDI3OSIgY2xhc3M9ImluayIvPgogIDxwYXRoIGQ9Ik01OCAyOTJDMTUzIDI5NyAxODggMjcyIDI0NCAyOTVTMzE5IDI3NCAzODYgMjgzQzQ1NiAyODMgNDY5IDIzNSA1MTAgMjM1UzU2MiAyODggNjEyIDI5MFM2NzggMjk5IDcxOCAyOTNWNDIwSDU4WiIgY2xhc3M9Im1hc2sgZmluZSIvPgogIDxwYXRoIGQ9Ik01OCAyOTJDMTUzIDI5NyAxODggMjcyIDI0NCAyOTVTMzE5IDI3NCAzODYgMjgzQzQ1NiAyODMgNDY5IDIzNSA1MTAgMjM1UzU2MiAyODggNjEyIDI5MFM2NzggMjk5IDcxOCAyOTMiIGNsYXNzPSJpbmsgZmluZSIvPgogIDxwYXRoIGQ9Ik01NiAzMDFDMTUzIDMwMyAxODggMjg3IDI0NCAzMDlTMzE5IDI4NSAzODcgMjk0QzQ1OSAyOTQgNDcyIDI2NSA1MTMgMjY1UzU2NSAyOTkgNjE1IDMwMVM2NzggMzE3IDcxNiAzMDdWNDIwSDU2WiIgY2xhc3M9Im1hc2siLz4KICA8cGF0aCBkPSJNNTYgMzAxQzE1MyAzMDMgMTg4IDI4NyAyNDQgMzA5UzMxOSAyODUgMzg3IDI5NEM0NTkgMjk0IDQ3MiAyNjUgNTEzIDI2NVM1NjUgMjk5IDYxNSAzMDFTNjc4IDMxNyA3MTYgMzA3IiBjbGFzcz0iaW5rIi8+CiAgPHBhdGggZD0iTTUzIDMxMUMxNTMgMzExIDE4OCAzMDQgMjQ0IDMyM1MzMTkgMjk4IDM4OCAzMDZDNDYxIDMwNiA0NzQgMjkwIDUxNSAyOTBTNTY3IDMxMSA2MTcgMzEzUzY3OCAzMzQgNzEzIDMyMVY0MjBINTNaIiBjbGFzcz0ibWFzayBmaW5lIi8+CiAgPHBhdGggZD0iTTUzIDMxMUMxNTMgMzExIDE4OCAzMDQgMjQ0IDMyM1MzMTkgMjk4IDM4OCAzMDZDNDYxIDMwNiA0NzQgMjkwIDUxNSAyOTBTNTY3IDMxMSA2MTcgMzEzUzY3OCAzMzQgNzEzIDMyMSIgY2xhc3M9ImluayBmaW5lIi8+CiAgPHBhdGggZD0iTTUxIDMyMkMxNTMgMzI0IDE4OCAzMjIgMjQ0IDMzNVMzMTkgMzE0IDM4OSAzMThDNDY0IDMxOCA0NzcgMzA5IDUxOCAzMDlTNTcwIDMyMyA2MjAgMzI1UzY3OCAzNDkgNzExIDMzNFY0MjBINTFaIiBjbGFzcz0ibWFzayIvPgogIDxwYXRoIGQ9Ik01MSAzMjJDMTUzIDMyNCAxODggMzIyIDI0NCAzMzVTMzE5IDMxNCAzODkgMzE4QzQ2NCAzMTggNDc3IDMwOSA1MTggMzA5UzU3MCAzMjMgNjIwIDMyNVM2NzggMzQ5IDcxMSAzMzQiIGNsYXNzPSJpbmsiLz4KICA8cGF0aCBkPSJNNDggMzMzQzE1MyAzNDEgMTg4IDM0MSAyNDQgMzQ3UzMxOSAzMzAgMzkwIDMyOUM0NjYgMzI5IDQ3OSAzMjUgNTIwIDMyNVM1NzIgMzM0IDYyMiAzMzZTNjc4IDM2MSA3MDggMzQ2VjQyMEg0OFoiIGNsYXNzPSJtYXNrIGZpbmUiLz4KICA8cGF0aCBkPSJNNDggMzMzQzE1MyAzNDEgMTg4IDM0MSAyNDQgMzQ3UzMxOSAzMzAgMzkwIDMyOUM0NjYgMzI5IDQ3OSAzMjUgNTIwIDMyNVM1NzIgMzM0IDYyMiAzMzZTNjc4IDM2MSA3MDggMzQ2IiBjbGFzcz0iaW5rIGZpbmUiLz4KICA8cGF0aCBkPSJNNDYgMzQ2QzE1MyAzNTcgMTg4IDM2MCAyNDQgMzU4UzMxOSAzNDggMzkxIDM0MUM0NjkgMzQxIDQ4MiAzMzkgNTIzIDMzOVM1NzUgMzQ2IDYyNSAzNDhTNjc4IDM3MSA3MDYgMzU3VjQyMEg0NloiIGNsYXNzPSJtYXNrIi8+CiAgPHBhdGggZD0iTTQ2IDM0NkMxNTMgMzU3IDE4OCAzNjAgMjQ0IDM1OFMzMTkgMzQ4IDM5MSAzNDFDNDY5IDM0MSA0ODIgMzM5IDUyMyAzMzlTNTc1IDM0NiA2MjUgMzQ4UzY3OCAzNzEgNzA2IDM1NyIgY2xhc3M9ImluayIvPgogIDxjaXJjbGUgY3g9IjQ5NyIgY3k9IjY5IiByPSI5IiBjbGFzcz0ic3BvdCIvPgogIDxjaXJjbGUgY3g9IjQ5NyIgY3k9IjY5IiByPSIxOCIgY2xhc3M9ImhvdGxpbmUiLz4KPGcgY2xhc3M9ImdyaWQiIG9wYWNpdHk9Ii42NSI+CiAgPHBhdGggZD0iTTI0IDMwaDEybS02LTZ2MTIiLz4KICA8cGF0aCBkPSJNNzY0IDMwaDEybS02LTZ2MTIiLz4KICA8cGF0aCBkPSJNMjQgNDEwaDEybS02LTZ2MTIiLz4KICA8cGF0aCBkPSJNNzY0IDQxMGgxMm0tNi02djEyIi8+CjwvZz4KPC9zdmc+Cg==\"><div><h3><a href=\"/projects/aiops\" aria-describedby=\"ds-result\">Enterprise AIOps Platform <svg width=\"1.1em\" height=\"1.1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></h3><p id=\"ds-result\">Engineers spend less time on manual incident response.</p></div></article></div>",
-      "css": ".ds-example{--ds-ground:var(--ground,#131416);--ds-ink:var(--ink,#f2f1ed);--ds-body:var(--body,#c5c6c7);--ds-muted:var(--muted,#a4a6a9);--ds-line:var(--line,#2c2e31);--ds-edge:var(--edge,#393b3e);--ds-surface:var(--surface,#1e2023);--ds-hover:var(--hover,#292c30);--ds-accent:var(--accent,#f3bd92);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 .9375rem/1.56 \"Figtree Variable\",system-ui,sans-serif;letter-spacing:-.006em;overflow-wrap:anywhere;container-type:inline-size}.ds-example *{box-sizing:border-box}.ds-example :is(button,select,input){font:inherit;letter-spacing:inherit;color:inherit;min-width:0;border:0;background:none;padding:0}.ds-example :is(a,button,select,summary){cursor:pointer}.ds-example a{color:inherit;text-decoration:none}.ds-example svg{flex:none;display:block}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example :is(button,a):is(:hover,:active){color:var(--ds-accent)}.ds-row{position:relative;display:grid;grid-template-columns:22% minmax(0,1fr);gap:2rem;align-items:center;padding:1.1rem 0;border-block:1px solid var(--ds-line)}.ds-row img{display:block;width:100%;height:auto;border-radius:.5rem}.ds-row h3{font-size:1.0625rem;font-weight:570;letter-spacing:-.016em;line-height:1.35;margin:0}.ds-row a{display:flex;gap:.65rem;align-items:center;justify-content:space-between}.ds-row a:after{content:\"\";position:absolute;inset:0;border-radius:.5rem}.ds-row a:focus-visible{outline:none}.ds-row a:focus-visible:after{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-row p{margin:.38rem 0 0;color:var(--ds-body)}@container(max-width:40rem){.ds-row{grid-template-columns:minmax(0,1fr) 29%;gap:.85rem}.ds-row img{grid-area:1/2}.ds-row h3{font-size:1rem}.ds-row p{font-size:.875rem;margin-top:.25rem}.ds-row a{justify-content:flex-start}.ds-row svg{width:.95rem}}@container(max-width:23.5rem){.ds-row h3{font-size:.9375rem}}@container(width < 22.5rem){.ds-row svg{display:none}.ds-row{grid-template-columns:minmax(0,1fr) 27%}}@container(width < 20rem){.ds-row{display:block}.ds-row h3{margin-top:.75rem}}"
+      "refersTo": "project-panel",
+      "description": "One link per project: title, result and technologies. The site adds the project’s drawing.",
+      "html": "<div class=\"ds-example\"><article class=\"p\"><h3><a href=\"#\">Enterprise AIOps Platform</a></h3><p>Engineers spend less time on manual incident response.</p><small>Python, LangChain, Azure AI</small><span><svg width=\"1.15em\" height=\"1.15em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></span></article></div>",
+      "css": ".ds-example{--ds-deep:var(--deep,#0a0d11);--ds-ground:var(--ground,#0f1317);--ds-surface:var(--surface,#171c21);--ds-raised:var(--raised,#20272d);--ds-line:var(--line,#242b32);--ds-edge:var(--edge,#36404a);--ds-field-edge:var(--field-edge,#66727d);--ds-ink:var(--ink,#f2f4f6);--ds-body:var(--body,#bac2ca);--ds-muted:var(--muted,#929ca6);--ds-signal:var(--signal,#9db4c9);--ds-accent:var(--accent,#ff9667);--ds-on-accent:var(--on-accent,#1f0f07);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 1.0625rem/1.6 \"Hanken Grotesk Variable\",system-ui,sans-serif}.ds-example *{box-sizing:border-box;margin:0}.ds-example a{color:inherit;text-decoration:none}.ds-example :is(button,input){font:inherit;color:inherit;background:none;border:0}.ds-example svg{flex:none}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example .p{position:relative;max-width:30rem;padding:2rem;border-radius:1.5rem;background:radial-gradient(110% 100% at 72% 0%,rgb(195 216 236 / 17%),transparent 72%) #1c2c3d;color:#f5f7f9}.ds-example h3{font-size:1.625rem;font-weight:560;line-height:1.15;letter-spacing:-.025em}.ds-example h3 a::after{content:\"\";position:absolute;inset:0;border-radius:inherit}.ds-example .p p{max-width:28ch;margin-top:.6rem;color:#c3d8ec}.ds-example small{display:block;margin-top:1.5rem;font-size:.9375rem;color:#a5b9cc}.ds-example span{position:absolute;right:2rem;bottom:2rem;display:grid;place-items:center;width:3rem;height:3rem;border:1px solid #6c8299;border-radius:50%;transition:background-color .3s,color .3s}.ds-example .p:hover span{background:#f5f7f9;color:#1c2c3d}"
     },
     {
       "name": "Experience filters",
       "kind": "button",
-      "refersTo": "filter",
-      "description": "Identify the selected category with an underline and a pressed state.",
-      "html": "<div class=\"ds-example\"><div class=\"ds-filters\" role=\"group\" aria-label=\"Filter experience\"><button type=\"button\" aria-pressed=\"true\">All</button><button type=\"button\" aria-pressed=\"false\">Roles</button><button type=\"button\" aria-pressed=\"false\">Awards</button><button type=\"button\" aria-pressed=\"false\">Education</button></div></div>",
-      "css": ".ds-example{--ds-ground:var(--ground,#131416);--ds-ink:var(--ink,#f2f1ed);--ds-body:var(--body,#c5c6c7);--ds-muted:var(--muted,#a4a6a9);--ds-line:var(--line,#2c2e31);--ds-edge:var(--edge,#393b3e);--ds-surface:var(--surface,#1e2023);--ds-hover:var(--hover,#292c30);--ds-accent:var(--accent,#f3bd92);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 .9375rem/1.56 \"Figtree Variable\",system-ui,sans-serif;letter-spacing:-.006em;overflow-wrap:anywhere;container-type:inline-size}.ds-example *{box-sizing:border-box}.ds-example :is(button,select,input){font:inherit;letter-spacing:inherit;color:inherit;min-width:0;border:0;background:none;padding:0}.ds-example :is(a,button,select,summary){cursor:pointer}.ds-example a{color:inherit;text-decoration:none}.ds-example svg{flex:none;display:block}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example :is(button,a):is(:hover,:active){color:var(--ds-accent)}.ds-filters{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.8rem;border-bottom:1px solid var(--ds-line)}.ds-filters button{color:var(--ds-muted);font-size:.875rem;font-weight:520;min-height:44px;min-width:44px}.ds-filters button[aria-pressed=true]{color:var(--ds-ink);border-bottom:2px solid var(--ds-accent)}@container(max-width:32rem){.ds-filters{justify-content:space-between;gap:.5rem}}"
+      "refersTo": "filter-active",
+      "description": "Filters use pressed buttons. The site slides the marker between them.",
+      "html": "<div class=\"ds-example\"><div class=\"f\" role=\"group\" aria-label=\"Filter milestones\"><button aria-pressed=\"true\">All</button><button aria-pressed=\"false\">Roles</button><button aria-pressed=\"false\">Awards</button><button aria-pressed=\"false\">Education</button></div></div>",
+      "css": ".ds-example{--ds-deep:var(--deep,#0a0d11);--ds-ground:var(--ground,#0f1317);--ds-surface:var(--surface,#171c21);--ds-raised:var(--raised,#20272d);--ds-line:var(--line,#242b32);--ds-edge:var(--edge,#36404a);--ds-field-edge:var(--field-edge,#66727d);--ds-ink:var(--ink,#f2f4f6);--ds-body:var(--body,#bac2ca);--ds-muted:var(--muted,#929ca6);--ds-signal:var(--signal,#9db4c9);--ds-accent:var(--accent,#ff9667);--ds-on-accent:var(--on-accent,#1f0f07);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 1.0625rem/1.6 \"Hanken Grotesk Variable\",system-ui,sans-serif}.ds-example *{box-sizing:border-box;margin:0}.ds-example a{color:inherit;text-decoration:none}.ds-example :is(button,input){font:inherit;color:inherit;background:none;border:0}.ds-example svg{flex:none}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example .f{display:inline-flex;flex-wrap:wrap;padding:.25rem;border-radius:99rem;background:var(--ds-surface)}.ds-example .f button{min-height:44px;padding-inline:1.15rem;border-radius:99rem;font-size:.9375rem;font-weight:540;color:var(--ds-body);cursor:pointer}.ds-example .f [aria-pressed=true]{background:var(--ds-ink);color:var(--ds-ground)}"
     },
     {
-      "name": "Experience disclosure",
+      "name": "Experience entry",
       "kind": "custom",
-      "refersTo": "experience-row",
-      "description": "Use a native disclosure with visible date, role and context. Expanding it reveals the list of highlights.",
-      "html": "<div class=\"ds-example\"><details class=\"ds-event\"><summary><span class=\"ds-date\">Now</span><span class=\"ds-role\">AIOps Associate Manager (M2)</span><span class=\"ds-detail\">Fiuu</span><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg></summary><ul class=\"ds-event-body\" aria-label=\"Highlights\"><li>Own the AIOps product roadmap.</li><li>Build and lead the AI engineering team.</li><li>Scale AI platforms across Fiuu.</li><li>Work with stakeholders on AI strategy.</li></ul></details></div>",
-      "css": ".ds-example{--ds-ground:var(--ground,#131416);--ds-ink:var(--ink,#f2f1ed);--ds-body:var(--body,#c5c6c7);--ds-muted:var(--muted,#a4a6a9);--ds-line:var(--line,#2c2e31);--ds-edge:var(--edge,#393b3e);--ds-surface:var(--surface,#1e2023);--ds-hover:var(--hover,#292c30);--ds-accent:var(--accent,#f3bd92);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 .9375rem/1.56 \"Figtree Variable\",system-ui,sans-serif;letter-spacing:-.006em;overflow-wrap:anywhere;container-type:inline-size}.ds-example *{box-sizing:border-box}.ds-example :is(button,select,input){font:inherit;letter-spacing:inherit;color:inherit;min-width:0;border:0;background:none;padding:0}.ds-example :is(a,button,select,summary){cursor:pointer}.ds-example a{color:inherit;text-decoration:none}.ds-example svg{flex:none;display:block}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example :is(button,a):is(:hover,:active){color:var(--ds-accent)}.ds-event{border-block:1px solid var(--ds-line)}.ds-event summary{display:grid;grid-template-columns:9.75rem minmax(0,1fr) 27% 1.15rem;gap:1.45rem;align-items:center;min-height:3.6rem;list-style:none;padding-block:.85rem}.ds-event summary::-webkit-details-marker{display:none}.ds-role{font-size:1rem;font-weight:540;line-height:1.4;letter-spacing:-.012em}.ds-date,.ds-detail{color:var(--ds-muted);font-size:.875rem}.ds-event-body{color:var(--ds-body);margin:0 0 0 11.2rem;padding:0 0 1.25rem 1rem;max-width:65ch;font-size:.875rem;list-style:disc}.ds-event-body li+li{margin-top:.3rem}.ds-event-body li::marker{color:var(--ds-muted)}.ds-event summary:hover .ds-role,.ds-event summary:hover svg{color:var(--ds-accent)}.ds-event[open] svg{transform:rotate(180deg);color:var(--ds-accent)}@container(max-width:55rem){.ds-event summary{grid-template-columns:8.9rem minmax(0,1fr) 27% 1.15rem;gap:1.2rem}.ds-event-body{margin-left:10.1rem}}@container(max-width:40rem){.ds-role{font-size:.9375rem}.ds-event summary{grid-template-columns:minmax(0,1fr) 1rem;gap:.2rem .65rem}.ds-event svg{grid-area:1/2/4/3}.ds-event-body{margin-left:0}}"
+      "refersTo": "button-quiet",
+      "description": "A native disclosure. The plus turns into a close mark.",
+      "html": "<div class=\"ds-example\"><details class=\"e\"><summary><span>April 2026<strong>Senior AIOps Engineer (E3)</strong></span><svg width=\"1.15em\" height=\"1.15em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></summary><p>Promotion at Fiuu</p></details></div>",
+      "css": ".ds-example{--ds-deep:var(--deep,#0a0d11);--ds-ground:var(--ground,#0f1317);--ds-surface:var(--surface,#171c21);--ds-raised:var(--raised,#20272d);--ds-line:var(--line,#242b32);--ds-edge:var(--edge,#36404a);--ds-field-edge:var(--field-edge,#66727d);--ds-ink:var(--ink,#f2f4f6);--ds-body:var(--body,#bac2ca);--ds-muted:var(--muted,#929ca6);--ds-signal:var(--signal,#9db4c9);--ds-accent:var(--accent,#ff9667);--ds-on-accent:var(--on-accent,#1f0f07);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 1.0625rem/1.6 \"Hanken Grotesk Variable\",system-ui,sans-serif}.ds-example *{box-sizing:border-box;margin:0}.ds-example a{color:inherit;text-decoration:none}.ds-example :is(button,input){font:inherit;color:inherit;background:none;border:0}.ds-example svg{flex:none}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example .e{border-block:1px solid var(--ds-line)}.ds-example summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.15rem;list-style:none;cursor:pointer;font-size:.9375rem;color:var(--ds-muted)}.ds-example strong{display:block;font-size:1.25rem;font-weight:560;color:var(--ds-ink)}.ds-example summary svg{transition:rotate .45s cubic-bezier(.16,1,.3,1)}.ds-example [open] summary svg{rotate:45deg;color:var(--ds-accent)}.ds-example .e p{padding-bottom:1.25rem;color:var(--ds-body)}"
     },
     {
-      "name": "Search skills",
+      "name": "Search",
       "kind": "input",
       "refersTo": "search",
-      "description": "Combine a search with a category. In the app, Escape clears the query and preserves the category.",
-      "html": "<div class=\"ds-example\"><div class=\"ds-search\"><svg width=\"1.2rem\" height=\"1.2rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg><input dir=\"auto\" aria-label=\"Search skills or categories\" placeholder=\"Search skills\" type=\"search\"></div></div>",
-      "css": ".ds-example{--ds-ground:var(--ground,#131416);--ds-ink:var(--ink,#f2f1ed);--ds-body:var(--body,#c5c6c7);--ds-muted:var(--muted,#a4a6a9);--ds-line:var(--line,#2c2e31);--ds-edge:var(--edge,#393b3e);--ds-surface:var(--surface,#1e2023);--ds-hover:var(--hover,#292c30);--ds-accent:var(--accent,#f3bd92);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 .9375rem/1.56 \"Figtree Variable\",system-ui,sans-serif;letter-spacing:-.006em;overflow-wrap:anywhere;container-type:inline-size}.ds-example *{box-sizing:border-box}.ds-example :is(button,select,input){font:inherit;letter-spacing:inherit;color:inherit;min-width:0;border:0;background:none;padding:0}.ds-example :is(a,button,select,summary){cursor:pointer}.ds-example a{color:inherit;text-decoration:none}.ds-example svg{flex:none;display:block}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example :is(button,a):is(:hover,:active){color:var(--ds-accent)}.ds-search,.ds-select{display:flex;position:relative;align-items:center;width:100%;border:1px solid color-mix(in srgb,var(--ds-muted) 65%,var(--ds-edge));border-radius:.375rem;min-height:46px}.ds-example :is(input,select){min-height:44px;font-size:1rem;width:100%;appearance:none;padding:.6rem 2.75rem .6rem 1rem;outline:none}.ds-example :is(.ds-search,.ds-select):focus-within{outline:2px solid var(--ds-accent);outline-offset:3px}.ds-example svg{position:absolute;pointer-events:none;color:var(--ds-body)}.ds-search{max-width:26rem}.ds-search svg{left:1rem}.ds-search input{padding-left:3rem}.ds-search input::placeholder{color:var(--ds-muted);opacity:1}"
-    },
-    {
-      "name": "Category selector",
-      "kind": "input",
-      "refersTo": "category-select",
-      "description": "Use the platform picker for categories. The live control also wraps long selections.",
-      "html": "<div class=\"ds-example\"><div class=\"ds-select\"><select aria-label=\"Filter by category\"><option>All categories</option><option>Backend development</option><option>Database &amp; cloud</option><option>Frontend development</option></select><svg width=\"1.2rem\" height=\"1.2rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg></div></div>",
-      "css": ".ds-example{--ds-ground:var(--ground,#131416);--ds-ink:var(--ink,#f2f1ed);--ds-body:var(--body,#c5c6c7);--ds-muted:var(--muted,#a4a6a9);--ds-line:var(--line,#2c2e31);--ds-edge:var(--edge,#393b3e);--ds-surface:var(--surface,#1e2023);--ds-hover:var(--hover,#292c30);--ds-accent:var(--accent,#f3bd92);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 .9375rem/1.56 \"Figtree Variable\",system-ui,sans-serif;letter-spacing:-.006em;overflow-wrap:anywhere;container-type:inline-size}.ds-example *{box-sizing:border-box}.ds-example :is(button,select,input){font:inherit;letter-spacing:inherit;color:inherit;min-width:0;border:0;background:none;padding:0}.ds-example :is(a,button,select,summary){cursor:pointer}.ds-example a{color:inherit;text-decoration:none}.ds-example svg{flex:none;display:block}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example :is(button,a):is(:hover,:active){color:var(--ds-accent)}.ds-search,.ds-select{display:flex;position:relative;align-items:center;width:100%;border:1px solid color-mix(in srgb,var(--ds-muted) 65%,var(--ds-edge));border-radius:.375rem;min-height:46px}.ds-example :is(input,select){min-height:44px;font-size:1rem;width:100%;appearance:none;padding:.6rem 2.75rem .6rem 1rem;outline:none}.ds-example :is(.ds-search,.ds-select):focus-within{outline:2px solid var(--ds-accent);outline-offset:3px}.ds-example svg{position:absolute;pointer-events:none;color:var(--ds-body)}.ds-select{max-width:17.5rem}.ds-select svg{right:1rem}.ds-select option{background:var(--ds-ground)}"
+      "description": "Filters a directory as the visitor types.",
+      "html": "<div class=\"ds-example\"><label class=\"s\"><svg width=\"1.15em\" height=\"1.15em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.3-4.3\"/><path d=\"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16\"/></svg><input type=\"search\" aria-label=\"Search tools\" placeholder=\"Search tools\"></label></div>",
+      "css": ".ds-example{--ds-deep:var(--deep,#0a0d11);--ds-ground:var(--ground,#0f1317);--ds-surface:var(--surface,#171c21);--ds-raised:var(--raised,#20272d);--ds-line:var(--line,#242b32);--ds-edge:var(--edge,#36404a);--ds-field-edge:var(--field-edge,#66727d);--ds-ink:var(--ink,#f2f4f6);--ds-body:var(--body,#bac2ca);--ds-muted:var(--muted,#929ca6);--ds-signal:var(--signal,#9db4c9);--ds-accent:var(--accent,#ff9667);--ds-on-accent:var(--on-accent,#1f0f07);background:var(--ds-ground);color:var(--ds-ink);padding:1rem;font:400 1.0625rem/1.6 \"Hanken Grotesk Variable\",system-ui,sans-serif}.ds-example *{box-sizing:border-box;margin:0}.ds-example a{color:inherit;text-decoration:none}.ds-example :is(button,input){font:inherit;color:inherit;background:none;border:0}.ds-example svg{flex:none}.ds-example :focus-visible{outline:2px solid var(--ds-accent);outline-offset:4px}.ds-example .s{position:relative;display:flex;align-items:center;max-width:24rem;min-height:3.25rem;border:1px solid var(--ds-field-edge);border-radius:.875rem}.ds-example .s:focus-within{outline:2px solid var(--ds-accent);outline-offset:2px}.ds-example .s svg{position:absolute;left:1.1rem;color:var(--ds-body)}.ds-example .s input{width:100%;padding:.6rem 1.1rem .6rem 3rem;outline:0}.ds-example ::placeholder{color:var(--ds-muted);opacity:1}"
     }
   ],
   "narrative": {
-    "northStar": "Bryan’s work in payments",
-    "overview": "Introduce Bryan by name, show what changed for the people who use his systems and make his experience easy to inspect. A hiring manager can download the résumé immediately. A prospective client can look at the public websites, read a specific result and reach Bryan from any page.",
+    "northStar": "The signal",
+    "overview": "Bryan’s work finds the one unusual event in a steady stream of payments. The homepage opens on that idea: rows of calm traffic move behind the portrait, a peak rises, and it is picked out in orange. The same orange marks every first action, active state and highlight on the site.",
     "keyCharacteristics": [
-      "The name, role and portrait sit together at the start of the page.",
-      "Each engineering project pairs a custom line drawing with one verified result.",
-      "All 12 dates stay visible in the homepage timeline. Experience lets visitors compare entries."
+      "The name, role, portrait and first actions share the opening screen.",
+      "Each project is a full panel with its own color and an animated line drawing.",
+      "Bryan’s promotions form a staircase that visitors can step through."
     ],
     "rules": [
       {
         "name": "Accent",
         "section": "colors",
-        "body": "Reserve the warm accent for the first work link, active states, focus and feedback. Keep each drawing’s own palette in both themes."
+        "body": "Orange is the only accent. Use it for the first action on a page, the active state, focus and the flagged peak. It becomes a dark rust in light mode so that text keeps its contrast."
       },
       {
-        "name": "Type scale",
-        "section": "typography",
-        "body": "Size headings in rem. A wider monitor adds space around the page. A larger user font setting increases the text."
-      },
-      {
-        "name": "Project links",
-        "section": "components",
-        "body": "Give each project one keyboard stop. Use its title as the accessible name and the adjacent result as its description."
-      },
-      {
-        "name": "Disclosure",
-        "section": "components",
-        "body": "For Security & RBAC Modernization, use “Disclosure” and “Confidential”. Keep the delivery stage private. For Kyra Technologies and Aurora Legacy, retain only their existing names, industries, images and links."
+        "name": "Project panels",
+        "section": "colors",
+        "body": "A panel keeps its own colors in both themes: blue for AIOps, umber for streaming, green for reporting and violet for access control. Set them with data-project in App.css. --panel is the ground, --panel-ink the lines and supporting text, --panel-mid the fine lines and --panel-hot the highlight."
       },
       {
         "name": "Project evidence",
         "section": "components",
-        "body": "Use the same first outcome on Home, in the project index and above the article. Save Bryan’s account of the work and the supporting outcomes for “My contribution”."
+        "body": "Show the first outcome on Home, in the project index and at the top of the article. Keep the supporting outcomes for “My contribution”."
       },
       {
-        "name": "Directory matches",
+        "name": "Project links",
         "section": "components",
-        "body": "Show related work for an exact name or a single result. Credit a project only when the technology appears by name in its record."
+        "body": "The whole panel is one link, with the title as its name and the result as its description. If a photograph or logo fails to load, remove its frame and let the text use the space."
+      },
+      {
+        "name": "Disclosure",
+        "section": "components",
+        "body": "For Security & RBAC Modernization, use “Disclosure” and “Confidential”. Keep the delivery stage private. For Kyra Technologies and Aurora Legacy, keep only their existing names, industries, logos and links."
+      },
+      {
+        "name": "Motion",
+        "section": "components",
+        "body": "With reduced motion, everything appears at once and the field shows one settled frame. The field has a pause button, remembers it, and stops when it is off screen. Going Back shows the page as it was left. Entrances do not replay. Content stays visible without scripts and in print."
       }
     ],
     "dos": [
-      "Use the same approved portrait on Home and About.",
-      "Use the first person to describe Bryan’s own contribution. Keep team outcomes distinct.",
-      "Test keyboard focus after Back, touch targets, missing media and text at 200%."
+      "Use the approved portrait. The homepage cutout changes only its background.",
+      "Describe Bryan’s own contribution in the first person. Keep team outcomes distinct.",
+      "Test Back, keyboard focus, reduced motion, missing images and 200% text after a layout change."
     ],
     "donts": [
-      "Avoid panoramic banners, oversized slogans and decorative badges.",
-      "Avoid invented product screenshots, metrics, client claims or technical details.",
-      "Avoid hiding dates, actions or results until hover."
+      "Add a second accent color or another typeface.",
+      "Invent screenshots, metrics, client claims or technical details.",
+      "Hide dates, actions or results until hover.",
+      "Add movement that has no meaning, or a scroll listener."
     ]
   }
 }
