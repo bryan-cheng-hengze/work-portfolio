@@ -545,9 +545,9 @@
   ],
   "narrative": {
     "northStar": "The signal",
-    "overview": "Bryan’s work finds the one unusual event in a steady stream of payments. The homepage opens on that idea: rows of calm traffic move behind the portrait, a peak rises, and it is picked out in orange. The same orange marks every first action, active state and highlight on the site.",
+    "overview": "Bryan’s work finds the one unusual event in a steady stream of payments. The homepage opens on that idea: rows of calm traffic move beside his name, a peak rises, and it is picked out in orange. The same orange marks every first action, active state and highlight on the site.",
     "keyCharacteristics": [
-      "The name, role, portrait and first actions share the opening screen.",
+      "The name, role and first actions open the page, with the selected work already in view.",
       "Each project is a full panel with its own color and an animated line drawing.",
       "Bryan’s promotions form a staircase that visitors can step through."
     ],
@@ -584,13 +584,14 @@
       }
     ],
     "dos": [
-      "Use the approved portrait. The homepage cutout changes only its background.",
+      "Let the work lead. Bryan’s photo appears once, small, on About.",
       "Describe Bryan’s own contribution in the first person. Keep team outcomes distinct.",
       "Test Back, keyboard focus, reduced motion, missing images and 200% text after a layout change."
     ],
     "donts": [
       "Add a second accent color or another typeface.",
       "Invent screenshots, metrics, client claims or technical details.",
+      "Put a photo of Bryan on the homepage or in the link preview image.",
       "Hide dates, actions or results until hover.",
       "Add movement that has no meaning, or a scroll listener."
     ]

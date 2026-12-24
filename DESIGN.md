@@ -113,11 +113,11 @@ components:
 
 “The signal”
 
-Bryan’s work finds the one unusual event in a steady stream of payments. The homepage opens on that idea: rows of calm traffic move behind the portrait, a peak rises, and it is picked out in orange. The same orange marks every first action, active state and highlight on the site.
+Bryan’s work finds the one unusual event in a steady stream of payments. The homepage opens on that idea: rows of calm traffic move beside his name, a peak rises, and it is picked out in orange. The same orange marks every first action, active state and highlight on the site.
 
 **Key characteristics**
 
-- The name, role, portrait and first actions share the opening screen.
+- The name, role and first actions open the page, with the selected work already in view.
 - Each project is a full panel with its own color and an animated line drawing.
 - Bryan’s promotions form a staircase that visitors can step through.
 
@@ -146,7 +146,7 @@ Center an 80rem frame with side margins of at least 20px. Space sections with `-
 | Container width | Change |
 | --- | --- |
 | 64rem and below | Section introductions sit above their content. The tool list has two columns. |
-| 48rem and below | Navigation moves into a sheet. The portrait moves below the text. Project panels stack. The career chart keeps its steps and shows its titles below. |
+| 48rem and below | Navigation moves into a sheet. The signal field moves below the text. Project panels stack. The career chart keeps its steps and shows its titles below. |
 | 36rem and below | Skill and tool lists use one column. Filters fill the row. |
 | 22rem and below | Skill rows, recognition and filters wrap for enlarged text. |
 
@@ -159,7 +159,7 @@ Every movement explains something. Most of it is CSS. Scripts only draw the sign
 | Movement | What it tells the visitor | Timing |
 | --- | --- | --- |
 | Signal field | Steady traffic, then one flagged peak. It follows a mouse. | A new peak every 6.5s |
-| Opening sequence | Where to look: name, portrait, role, actions. | .9s, staggered by 80–90ms |
+| Opening sequence | Where to look: name, role, actions. | .9s, staggered by 80–90ms |
 | Scroll entrances | New content has arrived. Plays once. | .8s |
 | Statement | Words brighten as they are read. | Follows the scroll |
 | Career staircase | Each promotion builds on the one before. | 1.5s in total |
@@ -227,7 +227,7 @@ Brand icons are vendored from Simple Icons in [brand-icons.ts](src/data/brand-ic
 
 ### Do
 
-- Use the approved portrait. The homepage cutout changes only its background.
+- Let the work lead. Bryan’s photo appears once, small, on About.
 - Describe Bryan’s own contribution in the first person. Keep team outcomes distinct.
 - Test Back, keyboard focus, reduced motion, missing images and 200% text after a layout change.
 
@@ -235,5 +235,6 @@ Brand icons are vendored from Simple Icons in [brand-icons.ts](src/data/brand-ic
 
 - Add a second accent color or another typeface.
 - Invent screenshots, metrics, client claims or technical details.
+- Put a photo of Bryan on the homepage or in the link preview image.
 - Hide dates, actions or results until hover.
 - Add movement that has no meaning, or a scroll listener.

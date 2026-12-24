@@ -11,7 +11,7 @@ Hiring teams and prospective clients should see who Bryan is, his current role, 
 
 ## Direction
 
-The opening screen holds the name, role, portrait and first actions in front of a moving signal field. The field comes from the drawing for the AIOps platform: steady traffic, then one flagged peak. The page slides over it on scroll.
+The opening screen holds the name, role and first actions beside a moving signal field, with the selected work already in view. Bryan does not want his photo to be the main attention, so it appears once, small, on About. The field comes from the drawing for the AIOps platform: steady traffic, then one flagged peak. The page slides over it on scroll.
 
 The first three projects appear as full panels with animated drawings and one verified result each. A selected panel travels to the top of its article. Give clients a direct link to Public websites alongside All projects.
 
@@ -19,4 +19,4 @@ Milestones & growth shows six roles as a staircase, followed by awards and educa
 
 Make the distinction between career totals and the selected directories explicit. Connect search results to projects only through the technologies in the project records.
 
-Dark is the default. Remember explicit choices for the theme and the paused field. Verify both palettes, reduced motion, keyboard focus after Back, touch, enlarged text and missing media whenever the layout changes. Keep the approved portrait and the disclosure decisions in the guide.
+Dark is the default. Remember explicit choices for the theme and the paused field. Verify both palettes, reduced motion, keyboard focus after Back, touch, enlarged text and missing media whenever the layout changes. Keep the disclosure decisions in the guide.

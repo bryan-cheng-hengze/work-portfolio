@@ -30,7 +30,7 @@ The Public websites link on Home jumps to `/projects#websites`. Keep the existin
 
 The project drawings are inline SVGs in [ProjectArt.tsx](src/components/ProjectArt.tsx), each with an 800 × 440 viewBox and one entry per slug. A new project needs a drawing there and a set of panel colors in [App.css](src/App.css). Omit private product data. [ProjectCard](src/components/ProjectCard.tsx) gives each project a single link with the result as its accessible description.
 
-The About page shows [the approved portrait](src/assets/cinema/portrait.webp) with its charcoal background. The homepage uses the `portrait-cutout` files in [src/assets](src/assets/), which are the same photo with the background removed. The [portrait edit history](src/assets/cinema/portrait.webp.json) sits beside the image. The original photo remains at `src/assets/profile.jpg`.
+The About page shows a small copy of [the approved portrait](src/assets/cinema/portrait.webp). The homepage and the link preview image have no photo, so the work leads. The [portrait edit history](src/assets/cinema/portrait.webp.json) sits beside the image. The original photo remains at `src/assets/profile.jpg`.
 
 ## Hosting
 

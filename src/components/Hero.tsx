@@ -1,12 +1,8 @@
 import { useEffect, useRef, useState, type FocusEvent } from 'react'
 import { ArrowDown, Pause, Play } from 'lucide-react'
-import cutout480 from '@/assets/portrait-cutout-480.webp'
-import cutout720 from '@/assets/portrait-cutout-720.webp'
-import cutout985 from '@/assets/portrait-cutout-985.webp'
 import { profile } from '@/data/profile'
 import { step, useMotionAllowed } from '@/lib/motion'
 import { SignalField } from '@/lib/signal'
-import { Artwork } from './Artwork'
 import { SectionLink } from './PageLink'
 import { ResumeLink, SocialLinks } from './ProfileLinks'
 
@@ -35,7 +31,8 @@ function Signal({ paused }: { paused: boolean }) {
     const text = hero.querySelector<HTMLElement>('.hero-copy')!
     const size = new ResizeObserver(() => {
       const stacked = text.offsetWidth > hero.offsetWidth * .8
-      signal.resize(stacked ? text.offsetTop + text.offsetHeight : undefined)
+      const { offsetTop, offsetHeight } = text.lastElementChild as HTMLElement
+      signal.resize(stacked ? offsetTop + offsetHeight : undefined)
       // Lets a hero taller than the screen scroll to its end before it is covered.
       hero.style.setProperty('--hero-height', hero.offsetHeight + 'px')
     })
@@ -109,18 +106,13 @@ export function Hero() {
               <span className="unmask">Bryan</span>{' '}
               <span className="unmask" style={step(1)}>Cheng Hengze</span>
             </h1>
-            <p className="hero-role enter" style={step(3)}>{profile.role}</p>
-            <p className="enter" style={step(4)}>I lead a team building AI tools to help engineers resolve payment incidents. I’m open to engineering roles and select freelance projects.</p>
-            <div className="actions enter" style={step(5)}>
+            <p className="hero-role enter" style={step(2)}>{profile.role}</p>
+            <p className="enter" style={step(3)}>I lead a team building AI tools to help engineers resolve payment incidents. I’m open to engineering roles and select freelance projects.</p>
+            <div className="actions enter" style={step(4)}>
               <SectionLink className="button button-accent" to="#work">Explore work <ArrowDown aria-hidden="true" /></SectionLink>
               <ResumeLink className="button button-quiet" />
               <SocialLinks />
             </div>
-          </div>
-          <div className="hero-portrait enter" style={step(2)}>
-            <Artwork src={cutout720} srcSet={`${cutout480} 480w, ${cutout720} 720w, ${cutout985} 985w`}
-              sizes="(max-width: 48rem) 70vw, 40vw" width="985" height="1151"
-              alt="Portrait of Bryan Cheng Hengze" fetchPriority="high" />
           </div>
         </div>
         <button className="icon-link signal-toggle" onClick={togglePause}

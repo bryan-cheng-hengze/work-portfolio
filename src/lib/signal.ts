@@ -24,9 +24,9 @@ interface Palette {
 }
 
 // Where the ambient peaks appear, as shares of the width and of the rows. They
-// leave the portrait clear, which stands in the middle of a stacked introduction.
-const besideText = [[.575, .3], [.925, .35], [.5, .4], [.965, .45], [.61, .5]]
-const belowText = [[.87, .4], [.12, .6], [.9, .55], [.1, .45]]
+// stay clear of the text.
+const besideText = [[.76, .38], [.9, .5], [.66, .55], [.84, .32], [.72, .6]]
+const belowText = [[.68, .42], [.3, .55], [.8, .6], [.5, .45]]
 const cycle = 6.5
 const firstPeak = 1.6
 
@@ -72,7 +72,7 @@ export class SignalField {
     this.width = clientWidth
     this.height = clientHeight
     this.stacked = textEnd !== undefined
-    this.horizon = textEnd === undefined ? clientHeight * .4 : textEnd + 40
+    this.horizon = textEnd === undefined ? clientHeight * .42 : textEnd + 56
     this.canvas.width = Math.round(clientWidth * ratio)
     this.canvas.height = Math.round(clientHeight * ratio)
     this.context.setTransform(ratio, 0, 0, ratio, 0, 0)
@@ -142,7 +142,7 @@ export class SignalField {
   /** Height of one row at x: slow, coherent traffic plus any unusual peaks. */
   private surface(x: number, row: number, peaks: Peak[]) {
     const { time, stacked } = this
-    const scale = stacked ? .62 : 1
+    const scale = stacked ? .8 : 1.3
     const depth = row / (this.rowCount() - 1)
     const u = x / (.5 + depth * .85)
     let lift = (7 + 24 * depth) * smooth(time / 1.8) * (
@@ -186,7 +186,7 @@ export class SignalField {
       context.fillStyle = palette.ground
       context.fill(body)
 
-      context.globalAlpha = (.14 + depth * .4) * smooth(time * 1.6 - (1 - depth) * .9)
+      context.globalAlpha = (.2 + depth * .42) * smooth(time * 1.6 - (1 - depth) * .9)
       context.strokeStyle = palette.line
       context.lineWidth = .9 + depth * .5
       context.stroke(line)
