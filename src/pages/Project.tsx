@@ -29,7 +29,10 @@ export function ProjectPage() {
       </header>
       <div className="section contribution">
         <dl {...reveal()}>
-          <div><dt>{project.status === 'Confidential' ? 'Disclosure' : 'Status'}</dt><dd>{project.status}</dd></div>
+          {project.status && (
+            <div><dt>{project.status === 'Confidential' ? 'Disclosure' : 'Status'}</dt><dd>{project.status}</dd></div>
+          )}
+          {project.audience && <div><dt>Audience</dt><dd>{project.audience}</dd></div>}
           <div>
             <dt>Disciplines</dt>
             {project.disciplines.map(name => <dd key={name}>{name}</dd>)}

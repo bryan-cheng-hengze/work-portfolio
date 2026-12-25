@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { Development, Planning, Pricing, Processing, Quality, Verification } from './ProjectDiagrams'
 
 /*
  * Every drawing fills an 800 × 440 viewBox. Each one is split into the parts
@@ -10,6 +11,8 @@ import type { CSSProperties, ReactNode } from 'react'
  *   fraud-detection    the riskiest payments stand up from the field
  *   ai-assistants      a question finds its path between the sources
  *   automation         the same work goes round and is checked each time
+ *   ProjectDiagrams    processing lanes, handoffs, a lens, a price gap,
+ *                      a sales funnel and a verification seal
  */
 
 function at(order: number, extra?: Record<string, string | number>) {
@@ -248,6 +251,12 @@ const drawings: Partial<Record<string, () => ReactNode>> = {
   'fraud-detection': FraudDetection,
   'ai-assistants': AiAssistants,
   automation: Automation,
+  'ai-ml-infrastructure': Processing,
+  'ai-portfolio-management': Planning,
+  'ai-quality': Quality,
+  'financial-intelligence': Pricing,
+  'business-development': Development,
+  'business-verification': Verification,
 }
 
 // Moving dashes repaint the drawing on every frame. Keep their place when a

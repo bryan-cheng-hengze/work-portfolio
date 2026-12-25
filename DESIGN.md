@@ -131,7 +131,7 @@ Blue is the only accent. Use it for the first action on a page, the active state
 
 **Project panels**
 
-A panel keeps its own blue in both themes: royal for AIOps, sapphire for AI assistants, midnight for fraud detection, cobalt for streaming, navy for reporting, steel for automation and petrol for access control. Set them with `data-project` in [App.css](src/App.css). `--panel` is the ground, `--panel-ink` the lines and supporting text, `--panel-mid` the fine lines and `--panel-hot` the highlight, which also lights the panel from behind the drawing.
+Each project keeps its own blue in both themes and everywhere its drawing appears. Alternate brighter and deeper blues across the gallery. Set them with `data-project` in [App.css](src/App.css). `--panel` is the ground, `--panel-ink` the lines and supporting text, `--panel-mid` the fine lines and `--panel-hot` the highlight.
 
 **The scene**
 
@@ -230,7 +230,11 @@ Move focus to the destination after navigation. Back returns it to the link that
 
 ### Projects
 
-Each drawing in [ProjectArt.tsx](src/components/ProjectArt.tsx) fills an 800 × 440 viewBox. A flagged peak identifies incident response. One question finds its way through a web of sources for the AI assistants. A few raised flags stand out in a field of payments for fraud detection. Converging streams show the pipeline, stacked sheets stand for reporting, loops that end in a check mark show automation and a keyhole marks access control. The drawings explain ideas. They must not look like screenshots of private systems.
+Show all case studies by default. A native discipline selector filters the work and keeps the choice in the URL. Show the matching count beside it. When the count is odd, the first panel spans both columns. Keep the public websites available in every view.
+
+Each drawing registered in [ProjectArt.tsx](src/components/ProjectArt.tsx) fills an 800 × 440 viewBox. A flagged peak identifies incident response. One question finds its way through a web of sources for the AI assistants. A few raised flags stand out in a field of payments for fraud detection. Converging streams show the pipeline, stacked sheets stand for reporting, loops that end in a check mark show automation and a keyhole marks access control.
+
+In [ProjectDiagrams.tsx](src/components/ProjectDiagrams.tsx), parallel paths show background processing, a timeline connects project handoffs and a lens picks out one unusual response. Two curves show a price difference, a funnel narrows prospects and a seal marks verification. Draw illustrative patterns. Never reproduce private screens or plot company data.
 
 **Project evidence**
 
@@ -242,7 +246,7 @@ The whole panel is one link, with the title as its name and the result as its de
 
 **Disclosure**
 
-Describe each project through its outcome and disciplines. Keep the specific tools and services behind it private, including in project data and examples.
+Describe each project through its outcome and disciplines. Name its audience when useful. Show a delivery stage only when it is public and confirmed. Identify a pilot on both the card and the article. Keep the specific tools and services behind each project private, including in project data and examples.
 
 For Security & RBAC Modernization, use “Disclosure” and “Confidential”. Keep the delivery stage private. For Kyra Technologies and Aurora Legacy, keep only their existing names, industries, logos and links.
 

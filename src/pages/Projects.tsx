@@ -1,22 +1,39 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Artwork } from '@/components/Artwork'
+import { CategorySelect } from '@/components/CategorySelect'
 import { PageIntro } from '@/components/PageIntro'
 import { PageLink, SectionLink } from '@/components/PageLink'
 import { ProjectCard } from '@/components/ProjectCard'
 import { Walkthrough } from '@/components/Walkthrough'
+import { disciplines } from '@/data/disciplines'
 import { projects, publicProjects } from '@/data/projects'
+import { useFilters } from '@/hooks/useFilters'
 import { reveal } from '@/lib/motion'
 
+const fields = disciplines.map(field => field.name)
+
 export function ProjectsPage() {
+  const { params, updateFilters } = useFilters()
+  const discipline = fields.find(name => name === params.get('discipline')) ?? ''
+  const visible = projects.filter(project => !discipline || project.disciplines.includes(discipline))
+  // Lead with a wide card only when the rest can form complete pairs.
+  const lead = visible.length % 2
+
   return (
     <div className="wrap page">
       <PageIntro title="Projects">
-        <p>The systems I build for payments, from live data and fraud detection to AI assistants and business intelligence.</p>
-        <SectionLink className="text-link" to="#websites">Public websites <ArrowDown aria-hidden="true" /></SectionLink>
+        <p>I build systems that help teams keep payments running, investigate risk and decide where to invest in AI.</p>
       </PageIntro>
+      <div className="project-controls">
+        <CategorySelect label="Filter by discipline" all="All disciplines" value={discipline}
+          options={fields} onChange={discipline => updateFilters({ discipline })} />
+        <span className="count" role="status">{discipline && visible.length + ' of '}{projects.length} projects</span>
+        <SectionLink className="text-link" to="#websites">Public websites <ArrowDown aria-hidden="true" /></SectionLink>
+      </div>
       <section aria-label="Work at Fiuu" className="cards cards-index">
-        {projects.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} heading="h2" wide={!index} order={index && (index + 1) % 2} />
+        {visible.map((project, index) => (
+          <ProjectCard key={project.slug} project={project} heading="h2"
+            wide={index < lead} order={Math.max(0, index - lead) % 2} />
         ))}
       </section>
       <Walkthrough />

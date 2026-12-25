@@ -247,6 +247,14 @@ html:has(.nav-sheet[open]) { overflow: hidden; }
 [data-project=fraud-detection] { --panel: #0a2350; --panel-ink: #bcd3f8; --panel-mid: #4f77b8; --panel-hot: #9fd0ff; }
 [data-project=automation] { --panel: #1a4a7c; --panel-ink: #cfe3fa; --panel-mid: #6d9fd0; --panel-hot: #fff; }
 [data-project=access-management] { --panel: #0d4468; --panel-ink: #c4e1f3; --panel-mid: #5f98b9; --panel-hot: #fff; }
+[data-project=ai-ml-infrastructure] { --panel: #113367; --panel-ink: #c5dcff; --panel-mid: #608bc6; --panel-hot: #fff; }
+[data-project=ai-portfolio-management] { --panel: #105297; --panel-ink: #d5eaff; --panel-mid: #75aced; --panel-hot: #fff; }
+[data-project=ai-quality] { --panel: #102674; --panel-ink: #c6d7ff; --panel-mid: #7191df; --panel-hot: #fff; }
+[data-project=financial-intelligence] { --panel: #0a4c87; --panel-ink: #d2eaff; --panel-mid: #75abe0; --panel-hot: #fff; }
+[data-project=business-development] { --panel: #123bb2; --panel-ink: #d4e1ff; --panel-mid: #719af2; --panel-hot: #fff; }
+[data-project=business-verification] { --panel: #162d5a; --panel-ink: #c5d9f6; --panel-mid: #6489bf; --panel-hot: #fff; }
+.project-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-bottom: 1.5rem; }
+.project-controls .text-link { margin-left: auto; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
 .card { display: grid; }
 .card-wide { grid-column: 1 / -1; }
@@ -361,6 +369,7 @@ html:has(.nav-sheet[open]) { overflow: hidden; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   .trace, .sheet-group, .panel-group, .halo, .riser, .flag, .web { transition: transform .9s var(--out); }
+  .assembly { transform-box: fill-box; transform-origin: center; transition: transform .8s var(--out) calc(var(--order) * 35ms); }
   .trace { transition-delay: calc(var(--order) * 28ms); }
   .riser, .flag { transition-delay: calc(var(--order) * 90ms); }
   .event { animation: travel var(--pace) linear infinite paused; }
@@ -375,8 +384,9 @@ html:has(.nav-sheet[open]) { overflow: hidden; }
     .sheet-group { transform: translateY(calc((1 - var(--order)) * 82px)); }
     .panel-group { transform: translate(calc((2 - var(--order)) * 66px), calc((2 - var(--order)) * 15px)); }
     .trend { stroke-dashoffset: 1; }
+    .assembly { transform: var(--rest); }
   }
-  [data-arrival=back] .card { .trace, .sheet-group, .panel-group, .riser, .flag, .web, .trend { transition: none; } }
+  [data-arrival=back] .card { .trace, .sheet-group, .panel-group, .riser, .flag, .web, .trend, .assembly { transition: none; } }
 
   @media (hover: hover) {
     .panel:has(.panel-link:hover), .panel-lead:hover {
@@ -385,6 +395,7 @@ html:has(.nav-sheet[open]) { overflow: hidden; }
       .flag { transform: translateY(calc(var(--rise) * -.12)); }
       .web { transform: rotate(9deg); }
       .halo { transform: scale(1.35); }
+      .assembly { transform: var(--hover); }
       .sheet-group { transform: translateY(calc((var(--order) - 1) * 16px)); }
       .panel-group { transform: translate(calc((var(--order) - 2) * 9px), calc((var(--order) - 2) * 2px)); }
       .art[data-playing] .event { animation-play-state: running; }
@@ -553,7 +564,9 @@ html:has(.nav-sheet[open]) { overflow: hidden; }
 /* Project article */
 .project { padding-top: 1.25rem; }
 .back-link { margin-bottom: 1rem; }
-.panel-lead .panel-copy h1 { font-size: clamp(min(2.25rem, 11vw), 1.3rem + 3.3vw, 4.25rem); line-height: 1; letter-spacing: -.045em; }
+/* Keep long words together when the illustration takes the wider column. */
+.panel-lead .panel-copy { container-type: inline-size; }
+.panel-lead .panel-copy h1 { font-size: clamp(min(2.25rem, 11vw), min(1.3rem + 3.3vw, 16cqi), 4.25rem); line-height: 1; letter-spacing: -.045em; }
 .panel-lead .panel-copy p { margin-top: 1.25rem; max-width: 26ch; font-size: var(--text-title); line-height: 1.3; letter-spacing: -.015em; }
 .contribution { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 2rem; padding-bottom: var(--section); }
 .contribution dl { display: grid; align-content: start; gap: 1.5rem; padding-top: .5rem; }

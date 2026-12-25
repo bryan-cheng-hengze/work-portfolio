@@ -25,15 +25,17 @@ Skills links each discipline to a project when browsing by category. Text search
 
 The files in [src/data](src/data/) hold the disciplines, projects, contact links, career facts and milestones, skills, tools, goals and navigation. The homepage and Experience page both read [events.ts](src/data/events.ts). Keep its entries in reverse chronological order. A role’s `grade` sets its height on the career chart. The mobile chart counts grade increases after the first full-time role as promotions. Give each role a short `summary` of one contribution from its highlights.
 
-[disciplines.ts](src/data/disciplines.ts) lists the six fields of the role. It fills “One role, six disciplines” on the homepage and the first six groups on Skills, and each field names the project that shows it best.
+[disciplines.ts](src/data/disciplines.ts) lists the six fields of the role. It fills “One role, six disciplines” on the homepage, the discipline filter on Projects and the first six groups on Skills. Use those exact names in each project's `disciplines` so filtered links like `/projects?discipline=Machine+learning` keep working.
 
 The first four entries in [projects.ts](src/data/projects.ts) appear on the homepage. Write one short, verified `result`. The homepage, project index and article all use it. The article adds the `problem`, the `contribution` with its `work`, and a `flow` of four steps. Keep existing slugs stable so bookmarked links still work.
+
+Use `audience` to identify the people the work serves. Only include a delivery `status` when it is confirmed and public. For a pilot, make that clear in the result as well so someone reading only the card sees it.
 
 Treat this repository and the site as public. Describe what a system does and what changed. Leave out internal product names, partners, customers, amounts, volumes, detection rates and links to private systems. Write “built” for Bryan’s own work and “helped” for shared work.
 
 The Public websites link on Home jumps to `/projects#websites`. Keep the existing names, industries, logos and links for Kyra Technologies and Aurora Legacy. The Security & RBAC Modernization article displays “Confidential” under “Disclosure”. Keep its delivery stage private.
 
-The project drawings are inline SVGs in [ProjectArt.tsx](src/components/ProjectArt.tsx), each with an 800 × 440 viewBox and one entry per slug. A new project needs a drawing there and a set of panel colors in [App.css](src/App.css). Omit private product data. [ProjectCard](src/components/ProjectCard.tsx) gives each project a single link with the result as its accessible description.
+The project drawings are inline SVGs in [ProjectArt.tsx](src/components/ProjectArt.tsx) and [ProjectDiagrams.tsx](src/components/ProjectDiagrams.tsx). Use an 800 × 440 viewBox, register each slug in `ProjectArt` and set its panel colors in [App.css](src/App.css). Omit private product data. [ProjectCard](src/components/ProjectCard.tsx) gives each project a single link with the result as its accessible description.
 
 The About page shows a small copy of [the approved portrait](src/assets/cinema/portrait.webp). The homepage and the link preview image have no photo, so the work leads. The [portrait edit history](src/assets/cinema/portrait.webp.json) sits beside the image. The original photo remains at `src/assets/profile.jpg`.
 

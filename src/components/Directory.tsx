@@ -1,9 +1,10 @@
 import { useRef } from 'react'
-import { ArrowRight, ArrowUpRight, ChevronDown, Search, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Search, X } from 'lucide-react'
 import { projects } from '@/data/projects'
 import { useFilters } from '@/hooks/useFilters'
 import { reveal } from '@/lib/motion'
 import { BrandIcon } from './BrandIcon'
+import { CategorySelect } from './CategorySelect'
 import { PageLink } from './PageLink'
 
 interface Entry {
@@ -90,15 +91,8 @@ export function Directory({ kind, groups }: DirectoryProps) {
             </button>
           )}
         </div>
-        <div className="category-select">
-          <span aria-hidden="true">{category || 'All categories'}</span>
-          <select aria-label="Filter by category" value={category}
-            onChange={event => updateFilters({ category: event.target.value })}>
-            <option value="">All categories</option>
-            {groups.map(group => <option key={group.category}>{group.category}</option>)}
-          </select>
-          <ChevronDown aria-hidden="true" />
-        </div>
+        <CategorySelect label="Filter by category" all="All categories" value={category}
+          options={groups.map(group => group.category)} onChange={category => updateFilters({ category })} />
         {category && count > 0 && <button className="text-link" onClick={resetFilters}>Reset filters <X aria-hidden="true" /></button>}
         <span className="count" role="status">{count} {kind}{count === 1 ? '' : 's'}</span>
       </div>
