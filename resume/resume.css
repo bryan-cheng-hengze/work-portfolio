@@ -34,7 +34,5 @@ article li::before { content: ""; position: absolute; left: .4mm; top: .62em; wi
 dl > div { display: grid; grid-template-columns: 47mm 1fr; margin-top: 1mm; }
 dt { font-weight: 600; color: var(--ink); }
 .dated li { display: grid; grid-template-columns: 1fr auto; margin-top: .8mm; break-inside: avoid; }
-.dated li:has(a) { display: block; }
 .dated span { color: var(--muted); }
 .dated p { grid-column: 1 / -1; }
-.dated a { color: var(--accent); }

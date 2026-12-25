@@ -43,6 +43,8 @@ Edit [resume.html](resume/resume.html) and run `npm run resume`. It needs Google
 
 ## Hosting
 
-The app uses browser history. Configure static hosting to serve `index.html` for application routes such as `/projects/aiops`, while allowing asset and PDF requests to resolve directly.
+The app uses browser history, so the host must serve `index.html` for application routes such as `/projects/aiops`, while asset and PDF requests resolve directly. On Vercel, [vercel.json](vercel.json) does this for every address without a dot. Set the same rule on any other host. `npm run preview` always falls back to `index.html`, so it can’t show that the rule is missing: open a page directly on the deployed site.
+
+If the site moves to another address, change it in [resume.html](resume/resume.html) and run `npm run resume`.
 
 Link previews use [social-card.jpg](public/social-card.jpg), which needs a full address. Vercel, Netlify and Cloudflare Pages supply it during the build. On any other host, build with `SITE_URL=https://your-domain npm run build`.
