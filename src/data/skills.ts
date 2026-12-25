@@ -1,50 +1,45 @@
-export interface Skill {
-  name: string
-  level: number
-  url?: string
+import { disciplines } from './disciplines'
+
+interface SkillGroup {
+  category: string
+  description: string
+  /** Slug of the project that shows this work. */
+  project?: string
+  items: { name: string, description: string }[]
 }
 
-export const skillCategories = [
+export const skillCategories: SkillGroup[] = [
+  ...disciplines.map(({ name, scope, project, skills }) => ({ category: name, description: scope, project, items: skills })),
   {
-    category: 'Backend development',
-    description: 'Services, APIs and data pipelines.',
+    category: 'Leadership',
+    description: 'Direction, delivery and the growth of the people who build it all.',
     items: [
-      { name: 'Python', level: 97, url: 'https://www.python.org/' },
-      { name: 'PHP', level: 92, url: 'https://www.php.net/' },
-      { name: 'SQL', level: 84, url: 'https://www.mysql.com/' },
-      { name: 'R', level: 82, url: 'https://www.r-project.org/' },
-      { name: 'Java', level: 75, url: 'https://www.java.com/' },
-      { name: 'NoSQL', level: 75 },
-      { name: 'KSQL', level: 64, url: 'https://ksqldb.io/' },
-      { name: 'Haskell', level: 60, url: 'https://www.haskell.org/' },
-      { name: 'C', level: 55, url: 'https://www.c-language.org/' },
+      { name: 'Team building', description: 'Helped the AIOps team grow from 2 to 10 people.' },
+      { name: 'Roadmap and priorities', description: 'One plan for AI work, with capacity, progress and spending in view.' },
+      { name: 'Technical review', description: 'Architecture and code review across data, machine learning and web.' },
+      { name: 'Stakeholder partnership', description: 'Direct work with finance, risk, operations and commercial teams.' },
     ],
   },
   {
-    category: 'Database & cloud',
-    description: 'Storage, infrastructure and deployment.',
+    category: 'Languages and frameworks',
+    description: 'What I write the systems in.',
     items: [
-      { name: 'Git', level: 85 },
-      { name: 'MySQL', level: 80 },
-      { name: 'Docker', level: 70 },
-      { name: 'Azure', level: 70 },
-      { name: 'AWS', level: 68 },
-      { name: 'Kafka', level: 60 },
-      { name: 'MongoDB', level: 60 },
-      { name: 'Cloudflare', level: 55 },
-    ],
-  },
-  {
-    category: 'Frontend development',
-    description: 'Responsive, accessible web interfaces.',
-    items: [
-      { name: 'HTML / CSS', level: 95 },
-      { name: 'JavaScript', level: 88, url: 'https://www.javascript.com/' },
-      { name: 'Tailwind CSS', level: 78 },
-      { name: 'TypeScript', level: 75, url: 'https://www.typescriptlang.org/' },
-      { name: 'Bootstrap', level: 75 },
-      { name: 'React', level: 60 },
-      { name: 'Vue.js', level: 60 },
+      { name: 'Python', description: 'Services, data pipelines, machine learning and agents.' },
+      { name: 'SQL', description: 'Analytics, data modeling and query tuning.' },
+      { name: 'PHP', description: 'Internal platforms and business intelligence.' },
+      { name: 'JavaScript', description: 'Interactive dashboards and web applications.' },
+      { name: 'TypeScript', description: 'Typed web applications, including this site.' },
+      { name: 'R', description: 'Statistics and Shiny dashboards.' },
+      { name: 'React', description: 'Component interfaces, including this site.' },
+      { name: 'Vue.js', description: 'Web application interfaces.' },
+      { name: 'Django', description: 'Python web applications and APIs.' },
+      { name: 'Laravel', description: 'PHP web applications.' },
+      { name: 'HTML / CSS', description: 'Responsive, accessible layouts and motion.' },
+      { name: 'Tailwind CSS', description: 'Consistent styling across an application.' },
+      { name: 'Bootstrap', description: 'Interfaces for internal tools.' },
+      { name: 'Java', description: 'Object-oriented and Android development.' },
+      { name: 'C', description: 'Systems programming.' },
+      { name: 'Haskell', description: 'Functional programming.' },
     ],
   },
 ]

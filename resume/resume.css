@@ -1,0 +1,40 @@
+/* One column, real text and plain headings, so applicant tracking systems can read it. */
+/* Static files, because a variable font prints as outlines that such systems can misread. */
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400; src: url("../node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 600; src: url("../node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-600-normal.woff2") format("woff2"); }
+@page { size: A4; margin: 14mm 16mm 13mm; }
+:root { --ink: #0b1533; --body: #2c3650; --muted: #5a647d; --accent: #0b46c4; --line: #d3dae8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+li, p { text-wrap: pretty; }
+html { font: 400 9.75pt/1.43 "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; color: var(--body); -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-ligatures: none; }
+a { color: inherit; text-decoration: none; }
+b { font-weight: 600; color: var(--ink); }
+ul { list-style: none; }
+
+h1 { font-size: 25pt; font-weight: 600; line-height: 1.05; letter-spacing: -.03em; color: var(--ink); }
+.role { margin-top: 1.2mm; font-size: 12.5pt; font-weight: 600; color: var(--accent); }
+.contact { margin-top: 2mm; font-size: 9.4pt; color: var(--body); }
+.contact > :is(a, span):not(:first-child, br + *)::before { content: "|"; margin-inline: 1.6mm; color: var(--line); }
+
+section { margin-top: 4.6mm; }
+h2 { padding-bottom: .9mm; margin-bottom: 2.2mm; border-bottom: .3mm solid var(--line); font-size: 11.5pt; font-weight: 600; letter-spacing: -.01em; color: var(--ink); break-after: avoid; }
+.profile { font-size: 10pt; }
+
+.results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin-top: 3.2mm; line-height: 1.3; text-wrap: balance; }
+.results b { display: block; font-size: 13pt; letter-spacing: -.02em; color: var(--accent); }
+
+.company { font-size: 10pt; color: var(--muted); break-after: avoid; }
+article { display: grid; grid-template-columns: 1fr auto; align-items: baseline; margin-top: 2.6mm; break-inside: avoid; }
+h3 { font-size: 11pt; font-weight: 600; color: var(--ink); }
+.when { color: var(--muted); }
+article ul { grid-column: 1 / -1; margin-top: .6mm; }
+article li { position: relative; padding-left: 3.6mm; margin-top: .5mm; }
+article li::before { content: ""; position: absolute; left: .4mm; top: .62em; width: 1.1mm; height: 1.1mm; border-radius: 50%; background: var(--accent); }
+
+dl > div { display: grid; grid-template-columns: 47mm 1fr; margin-top: 1mm; }
+dt { font-weight: 600; color: var(--ink); }
+.dated li { display: grid; grid-template-columns: 1fr auto; margin-top: .8mm; break-inside: avoid; }
+.dated li:has(a) { display: block; }
+.dated span { color: var(--muted); }
+.dated p { grid-column: 1 / -1; }
+.dated a { color: var(--accent); }

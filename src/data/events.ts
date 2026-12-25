@@ -19,10 +19,11 @@ export const events: CareerEvent[] = [
     grade: 'M2',
     detail: 'Fiuu',
     highlights: [
-      'Own the AIOps product roadmap.',
-      'Build and lead the AI engineering team.',
-      'Scale AI platforms across Fiuu.',
-      'Work with stakeholders on AI strategy.',
+      'Lead the AI engineering team and own the AIOps roadmap.',
+      'Guide work across data platforms, machine learning, AI assistants, automation and payment reliability.',
+      'Launched an AI analytics assistant with access rules built into the data layer.',
+      'Created the framework that moved key workflows to a lower-cost, AI-assisted automation platform.',
+      'Built planning tools that show leaders their priorities, team capacity and AI spending.',
     ],
   },
   {
@@ -42,8 +43,10 @@ export const events: CareerEvent[] = [
     grade: 'E3',
     detail: 'Promotion at Fiuu',
     highlights: [
-      'Led AI and machine learning projects across teams and guided technical decisions.',
-      'Mentored junior engineers.',
+      'Brought machine learning scores and streaming rules into the daily work of fraud analysts.',
+      'Made payment alerts more reliable, from the first signal to confirmed recovery, and added uptime reports for audits.',
+      'Built a deployment framework for streaming jobs.',
+      'Led projects across teams, guided technical decisions and mentored junior engineers.',
     ],
   },
   {
@@ -52,7 +55,11 @@ export const events: CareerEvent[] = [
     kind: 'Roles',
     grade: 'E2',
     detail: 'Promotion at Fiuu',
-    highlights: ['Promoted to a mid-level role in recognition of my contributions and broader responsibilities.'],
+    highlights: [
+      'Helped move high-volume reports to a lakehouse, away from the databases that take payments.',
+      'Extended payment monitoring to the network edge.',
+      'Built checks that compare expected card fees with actual invoices.',
+    ],
   },
   {
     title: 'Fiuu Recognition Award',
@@ -68,8 +75,9 @@ export const events: CareerEvent[] = [
     grade: 'E1',
     detail: 'Role change at Fiuu',
     highlights: [
-      'Helped establish and grow the AIOps department.',
-      'Led development of machine learning solutions and automated complex workflows.',
+      'Helped establish the AIOps department and grow the team from 2 to 10 people.',
+      'Designed and deployed machine learning models for fraud detection.',
+      'Built live data streams, language model tools for several departments and automations that saved more than 100 hours.',
     ],
   },
   {
@@ -79,8 +87,9 @@ export const events: CareerEvent[] = [
     grade: 'E1',
     detail: 'Full-time at Fiuu',
     highlights: [
-      'Developed business intelligence tools and automated recurring work.',
+      'Built a business intelligence portal with more than 20 dashboards.',
       'Modernized legacy systems and introduced role-based access controls.',
+      'Automated reports, alerts and other recurring work.',
     ],
   },
   {
@@ -99,7 +108,10 @@ export const events: CareerEvent[] = [
     kind: 'Roles',
     grade: 'Intern',
     detail: 'Internship at Fiuu',
-    highlights: ['Worked with data analytics and visualization tools to build automated reports and interactive dashboards.'],
+    highlights: [
+      'Built a reconciliation dashboard that, with later automation, cut manual work for the finance team by 90%.',
+      'Created interactive dashboards and automated reports from cleaned, reliable data.',
+    ],
   },
   {
     title: 'Monash High Achiever Award',

@@ -7,6 +7,9 @@ import type { CSSProperties, ReactNode } from 'react'
  *   data-streaming     payment events travel along the streams
  *   reporting          the layers of a report lift apart
  *   access-management  panels open towards the one with the key
+ *   fraud-detection    the riskiest payments stand up from the field
+ *   ai-assistants      a question finds its path between the sources
+ *   automation         the same work goes round and is checked each time
  */
 
 function at(order: number, extra?: Record<string, string | number>) {
@@ -157,11 +160,94 @@ function AccessManagement() {
   )
 }
 
+// A field of payments. Each flag is [column, row, height above the field].
+const place = (column: number, row: number) => [400 + (column - row) * 20.5, 128 + (column + row) * 9.4]
+const field = Array.from({ length: 256 }, (_, index) => {
+  const [x, y] = place(index % 16, Math.floor(index / 16))
+  return `M${x.toFixed(1)} ${y.toFixed(1)}h0`
+}).join('')
+const flags = [[3, 9, 74], [4, 4, 52], [9, 6, 146], [11, 13, 58], [13, 4, 96]]
+const highest = 2
+
+function FraudDetection() {
+  return (
+    <>
+      <path className="grain" d={field} />
+      {flags.map(([column, row, height], order) => {
+        const [x, y] = place(column, row)
+        const top = y - height
+        return (
+          <g key={column}>
+            {[1, 2, 3].slice(0, order === highest ? 3 : 2).map(ring => (
+              <ellipse className={ring === 1 ? 'ink' : 'fine'} key={ring} cx={x} cy={y} rx={ring * 27} ry={ring * 12.4} />
+            ))}
+            <g className="riser" style={at(order, { '--base': y + 'px' })}>
+              <path className={order === highest ? 'hot' : 'ink'} d={`M${x} ${y}V${top}`} />
+            </g>
+            <g className="flag" style={at(order, { '--rise': height + 'px' })}>
+              {order === highest && <circle className="halo" cx={x} cy={top} r="18" style={{ transformOrigin: `${x}px ${top}px` }} />}
+              <circle className={order === highest ? 'spot' : 'solid'} cx={x} cy={top} r={order === highest ? 8 : 6.5} />
+            </g>
+          </g>
+        )
+      })}
+    </>
+  )
+}
+
+// Seven sources sit around a circle. Fine lines join every source to the others.
+const sources = 7
+const spokes = 9
+const onCircle = (source: number, spoke: number, radius: number) => {
+  const angle = (source + (spoke - (spokes - 1) / 2) * .083) / sources * 2 * Math.PI + Math.PI
+  return [400 + Math.cos(angle) * radius, 220 + Math.sin(angle) * radius].map(value => value.toFixed(1)).join(' ')
+}
+const chord = (from: number, start: number, to: number, end: number) =>
+  `M${onCircle(from, start, 172)}Q400 220 ${onCircle(to, end, 172)}`
+const chords = Array.from({ length: sources }, (_, from) =>
+  Array.from({ length: spokes }, (_, spoke) => chord(from, spoke, (from + 2 + spoke % 3) % sources, spokes - 1 - spoke))).flat()
+const arcs = Array.from({ length: sources }, (_, source) =>
+  `M${onCircle(source, -.4, 186)}A186 186 0 0 1 ${onCircle(source, spokes - .6, 186)}`)
+
+function AiAssistants() {
+  return (
+    <g className="web">
+      {chords.map(line => <path className="fine" key={line} d={line} />)}
+      {arcs.map(line => <path className="column" key={line} d={line} />)}
+      {[2, 3, 5].map(source => <path className="hot trend" pathLength="1" key={source} d={chord(0, 4, source, 4)} />)}
+      <circle className="spot" cx="228" cy="220" r="9" />
+    </g>
+  )
+}
+
+const loops = Array.from({ length: 9 }, (_, index) => {
+  const inset = index * 14
+  const [left, right, radius] = [112 + inset, 688 - inset, 168 - inset]
+  const [top, bottom] = [220 - radius, 220 + radius]
+  return `M${left + radius} ${top}H${right - radius}A${radius} ${radius} 0 0 1 ${right - radius} ${bottom}H${left + radius}A${radius} ${radius} 0 0 1 ${left + radius} ${top}Z`
+})
+
+function Automation() {
+  return (
+    <>
+      {loops.map(line => <path className="ink" key={line} d={line} />)}
+      {loops.map((line, index) => (
+        <path className="event" key={line} d={line} pathLength="1000" strokeDasharray="15 235"
+          style={at(index, { '--phase': (index * 97) % 250, '--pace': 5 + (index % 4) * .9 + 's' })} />
+      ))}
+      <path className="hot trend" pathLength="1" d="M362 222l26 26 54-58" />
+    </>
+  )
+}
+
 const drawings: Partial<Record<string, () => ReactNode>> = {
   aiops: Aiops,
   'data-streaming': DataStreaming,
   reporting: Reporting,
   'access-management': AccessManagement,
+  'fraud-detection': FraudDetection,
+  'ai-assistants': AiAssistants,
+  automation: Automation,
 }
 
 /** A concept drawing, not a screenshot. The text beside it carries the meaning. */

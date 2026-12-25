@@ -11,12 +11,12 @@ export function ProjectsPage() {
   return (
     <div className="wrap page">
       <PageIntro title="Projects">
-        <p>I build systems for payment teams, from live fraud monitoring to monthly reporting.</p>
+        <p>The systems I build for payments, from live data and fraud detection to AI assistants and business intelligence.</p>
         <SectionLink className="text-link" to="#websites">Public websites <ArrowDown aria-hidden="true" /></SectionLink>
       </PageIntro>
-      <section aria-label="Payment systems" className="cards cards-index">
+      <section aria-label="Work at Fiuu" className="cards cards-index">
         {projects.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} heading="h2" order={index % 2} />
+          <ProjectCard key={project.slug} project={project} heading="h2" wide={!index} order={index && (index + 1) % 2} />
         ))}
       </section>
       <Walkthrough />

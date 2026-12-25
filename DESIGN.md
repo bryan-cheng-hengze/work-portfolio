@@ -131,7 +131,7 @@ Blue is the only accent. Use it for the first action on a page, the active state
 
 **Project panels**
 
-A panel keeps its own blue in both themes: royal for AIOps, cobalt for streaming, navy for reporting and petrol for access control. Set them with `data-project` in [App.css](src/App.css). `--panel` is the ground, `--panel-ink` the lines and supporting text, `--panel-mid` the fine lines and `--panel-hot` the highlight, which also lights the panel from behind the drawing.
+A panel keeps its own blue in both themes: royal for AIOps, sapphire for AI assistants, midnight for fraud detection, cobalt for streaming, navy for reporting, steel for automation and petrol for access control. Set them with `data-project` in [App.css](src/App.css). `--panel` is the ground, `--panel-ink` the lines and supporting text, `--panel-mid` the fine lines and `--panel-hot` the highlight, which also lights the panel from behind the drawing.
 
 **The scene**
 
@@ -149,10 +149,10 @@ Center an 80rem frame with side margins of at least 20px. On screens wider than 
 
 | Container width | Change |
 | --- | --- |
-| 64rem and below | Section introductions sit above their content. The homepage actions sit below the introduction. The tool list has two columns. |
-| 48rem and below | Navigation moves into a sheet. Project panels stack and scroll normally. The career chart keeps its steps and shows its titles below. |
-| 36rem and below | Skill and tool lists use one column. Filters fill the row. |
-| 22rem and below | Skill rows, recognition and filters wrap for enlarged text. |
+| 64rem and below | Section introductions sit above their content. The homepage actions sit below the introduction. Tools, disciplines and the roadmap have two columns. |
+| 48rem and below | Navigation moves into a sheet. Project panels stack and scroll normally. The roadmap has one column. The career chart keeps its steps and shows its titles below. |
+| 36rem and below | Skill and tool lists use one column. The disciplines become a list with thumbnails. Filters fill the row. |
+| 22rem and below | Facts, steps, recognition and filters wrap for enlarged text. The thumbnails go. |
 
 The introduction fills the screen and stays pinned. The first 45% of a screen of scrolling moves the camera, and then the page slides over it. When the introduction is taller than the screen, it scrolls to its end first.
 
@@ -173,6 +173,7 @@ Every movement explains something. Most of it is CSS. Scripts only draw the scen
 | Statement | Words brighten as they are read. | Follows the scroll |
 | Career staircase | Each promotion builds on the one before. | 1.5s in total |
 | Project drawings | What the system does. They assemble on arrival and respond to hover. | About 1s |
+| System steps | The order of the work. A line draws from step to step. | 1.3s in total |
 | Project to article | The same panel travels to the top of its article. | .55s |
 | Theme | The new theme spreads from the button. | .65s |
 | Filters and disclosures | What moved, opened or left. | .45–.55s |
@@ -227,11 +228,11 @@ Move focus to the destination after navigation. Back returns it to the link that
 
 ### Projects
 
-Each drawing in [ProjectArt.tsx](src/components/ProjectArt.tsx) fills an 800 × 440 viewBox. A flagged peak identifies incident response, converging streams show the pipeline, stacked sheets stand for reporting and a keyhole marks access control. The drawings explain ideas. They must not look like screenshots of private systems.
+Each drawing in [ProjectArt.tsx](src/components/ProjectArt.tsx) fills an 800 × 440 viewBox. A flagged peak identifies incident response. One question finds its way through a web of sources for the AI assistants. A few raised flags stand out in a field of payments for fraud detection. Converging streams show the pipeline, stacked sheets stand for reporting, loops that end in a check mark show automation and a keyhole marks access control. The drawings explain ideas. They must not look like screenshots of private systems.
 
 **Project evidence**
 
-Show the first outcome on Home, in the project index and at the top of the article. Keep the supporting outcomes for “My contribution”.
+Show the `result` on Home, in the project index and at the top of the article. The article then follows one order: the problem, “My contribution”, and “How it works” in four steps. Keep every article general enough for the public, and end it with an offer to talk.
 
 **Project links**
 
@@ -241,6 +242,12 @@ The whole panel is one link, with the title as its name and the result as its de
 
 For Security & RBAC Modernization, use “Disclosure” and “Confidential”. Keep the delivery stage private. For Kyra Technologies and Aurora Legacy, keep only their existing names, industries, logos and links.
 
+### Range and facts
+
+“One role, six disciplines” on Home shows how wide the job is. Each field borrows the drawing of the project that shows it best and links to it. The whole field is the link.
+
+The facts under the statement hold four short career numbers. Use only facts that are safe to publish and that an interviewer can check. Set the value in blue and the label below it.
+
 ### Experience
 
 The homepage staircase is a tab list with six roles. Each step is as high as its grade. Arrow keys, Home and End move between roles. Awards and education follow it, so all 12 milestones appear on Home.
@@ -249,24 +256,31 @@ The Experience page lists the same milestones with filters for roles, awards and
 
 ### Directories
 
-Search and a native category selector share the URL. Show a live count and offer a reset when nothing matches. Escape clears the query and keeps the category. “R” finds the language, and matches React inside Frontend development.
+Search and a native category selector share the URL. Show a live count and offer a reset when nothing matches. Escape clears the query and keeps the category. “R” finds the language, and “automation” finds the whole field.
 
-Link related projects only when the technology is named in the project’s record. Pair each skill score with a written proficiency.
+Link related projects only when the technology is named in the project’s record. Say in one line what Bryan does with each skill or tool. There are no scores, because a percentage can’t be checked.
+
+The roadmap has four horizons. The line of time is bright for what is reached, and a dot marks today.
 
 Brand icons are vendored from Simple Icons in [brand-icons.ts](src/data/brand-icons.ts). Use a Lucide icon when a brand has no usable mark.
+
+### Résumé
+
+[resume.html](resume/resume.html) prints to two A4 pages in the site’s typeface and blue. It has one column, plain headings and real text, so applicant tracking systems can read it. It uses static font files, because a variable font prints as outlines.
 
 ## Do's and Don'ts
 
 ### Do
 
 - Let the work lead. Bryan’s photo appears once, small, on About.
-- Describe Bryan’s own contribution in the first person. Keep team outcomes distinct.
+- Describe Bryan’s own contribution in the first person. Write “helped” for shared work.
 - Test Back, keyboard focus, reduced motion, missing images and 200% text after a layout change.
 
 ### Don't
 
 - Add a second accent color or another typeface.
 - Invent screenshots, metrics, client claims or technical details.
+- Name internal products, partners, amounts, volumes or detection rates.
 - Put a photo of Bryan on the homepage or in the link preview image.
 - Let the wave pass at full strength behind text.
 - Use orange, or white highlights that turn the blue purple.

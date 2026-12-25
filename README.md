@@ -9,6 +9,7 @@ Run `npm ci` to install the locked dependencies, then `npm run dev` to start Vit
 - `npm run lint` checks the source.
 - `npm run build` checks TypeScript and creates the production site in `dist/`.
 - `npm run preview` serves an existing production build locally.
+- `npm run resume` prints the résumé to the PDF that the site offers.
 
 ## Motion
 
@@ -16,21 +17,29 @@ The homepage opens on a wave of thin fins that moves like water under the mouse.
 
 ## Search and filters
 
-Search and filters live in the URL. For example, `/skills?q=backend` matches a whole category, `/skills?q=R` finds the language and `/journey?type=awards` opens the filtered timeline. Escape clears the search and keeps the selected category. Switching Experience filters preserves the rows the reader opened or closed.
+Search and filters live in the URL. For example, `/skills?q=automation` matches a whole category, `/skills?q=R` finds the language and `/journey?type=awards` opens the filtered timeline. Escape clears the search and keeps the selected category. Switching Experience filters preserves the rows the reader opened or closed.
 
 The directories link to relevant projects for an exact name or a single result. The link uses an exact match in the project's `technologies` array. For example, `/skills?q=SQL` includes partial matches in the list and links to the reporting project under “Projects using SQL”.
 
 ## Editing the portfolio
 
-The files in [src/data](src/data/) hold project summaries, contact links, career milestones, skills, tools, learning goals and navigation. The homepage and Experience page both read [events.ts](src/data/events.ts). Keep its entries in reverse chronological order. A role’s `grade` sets its height on the career staircase.
+The files in [src/data](src/data/) hold the disciplines, projects, contact links, career facts and milestones, skills, tools, goals and navigation. The homepage and Experience page both read [events.ts](src/data/events.ts). Keep its entries in reverse chronological order. A role’s `grade` sets its height on the career staircase.
 
-The first three entries in [projects.ts](src/data/projects.ts) appear on the homepage. Write one short, verified result in `outcomes[0]`. The homepage, project index and article all use it. The article pairs `summary` with the remaining outcomes under “My contribution”. Keep existing slugs stable so bookmarked links still work.
+[disciplines.ts](src/data/disciplines.ts) lists the six fields of the role. It fills “One role, six disciplines” on the homepage and the first six groups on Skills, and each field names the project that shows it best.
+
+The first four entries in [projects.ts](src/data/projects.ts) appear on the homepage. Write one short, verified `result`. The homepage, project index and article all use it. The article adds the `problem`, the `contribution` with its `work`, and a `flow` of four steps. Cards show the first four `technologies`. Keep existing slugs stable so bookmarked links still work.
+
+Treat this repository and the site as public. Describe what a system does and what changed. Leave out internal product names, partners, customers, amounts, volumes, detection rates and links to private systems. Write “built” for Bryan’s own work and “helped” for shared work.
 
 The Public websites link on Home jumps to `/projects#websites`. Keep the existing names, industries, logos and links for Kyra Technologies and Aurora Legacy. The Security & RBAC Modernization article displays “Confidential” under “Disclosure”. Keep its delivery stage private.
 
 The project drawings are inline SVGs in [ProjectArt.tsx](src/components/ProjectArt.tsx), each with an 800 × 440 viewBox and one entry per slug. A new project needs a drawing there and a set of panel colors in [App.css](src/App.css). Omit private product data. [ProjectCard](src/components/ProjectCard.tsx) gives each project a single link with the result as its accessible description.
 
 The About page shows a small copy of [the approved portrait](src/assets/cinema/portrait.webp). The homepage and the link preview image have no photo, so the work leads. The [portrait edit history](src/assets/cinema/portrait.webp.json) sits beside the image. The original photo remains at `src/assets/profile.jpg`.
+
+## Résumé
+
+Edit [resume.html](resume/resume.html) and run `npm run resume`. It needs Google Chrome, or another Chromium named in `CHROME`, and replaces [the PDF](<src/assets/Bryan Cheng Hengze - Resume.pdf>). The command stops if the résumé grows past two pages. Keep its roles, dates and results the same as in [events.ts](src/data/events.ts) and [projects.ts](src/data/projects.ts).
 
 ## Hosting
 

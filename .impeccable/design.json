@@ -532,12 +532,12 @@
       {
         "name": "Project panels",
         "section": "colors",
-        "body": "A panel keeps its own blue in both themes: royal for AIOps, cobalt for streaming, navy for reporting and petrol for access control. Set them with data-project in App.css. --panel is the ground, --panel-ink the lines and supporting text, --panel-mid the fine lines and --panel-hot the highlight, which also lights the panel from behind the drawing."
+        "body": "A panel keeps its own blue in both themes: royal for AIOps, sapphire for AI assistants, midnight for fraud detection, cobalt for streaming, navy for reporting, steel for automation and petrol for access control. Set them with data-project in App.css. --panel is the ground, --panel-ink the lines and supporting text, --panel-mid the fine lines and --panel-hot the highlight, which also lights the panel from behind the drawing."
       },
       {
         "name": "Project evidence",
         "section": "components",
-        "body": "Show the first outcome on Home, in the project index and at the top of the article. Keep the supporting outcomes for “My contribution”."
+        "body": "Show the result on Home, in the project index and at the top of the article. The article then follows one order: the problem, “My contribution”, and “How it works” in four steps."
       },
       {
         "name": "Project links",

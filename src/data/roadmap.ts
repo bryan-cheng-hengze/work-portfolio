@@ -8,74 +8,80 @@ interface Horizon {
 
 export const roadmap: Horizon[] = [
   {
-    category: 'Short-term goals',
-    horizon: '6–12 months',
+    category: 'Reached',
+    horizon: '2026',
     goals: [
       {
-        title: 'Advanced React patterns',
-        description: 'Build reusable interfaces with compound components, render props and hooks.',
+        title: 'Machine learning in production',
+        description: 'Put risk models into the daily work of the people who use them.',
+        status: 'completed',
+      },
+      {
+        title: 'Data platform at scale',
+        description: 'Helped move heavy reporting to a lakehouse fed by live streams.',
+        status: 'completed',
+      },
+      {
+        title: 'From senior engineer to manager',
+        description: 'Took responsibility for the AI engineering team and its roadmap.',
+        status: 'completed',
+      },
+    ],
+  },
+  {
+    category: 'Next 12 months',
+    horizon: 'Now',
+    goals: [
+      {
+        title: 'AI evaluation',
+        description: 'Turn user feedback and traces into tests that every AI release must pass.',
         status: 'in-progress',
       },
       {
-        title: 'Full-stack TypeScript',
-        description: 'Use TypeScript on both sides of an application, from the interface to the API.',
-        status: 'planned',
+        title: 'Automated testing',
+        description: 'Combine unit, integration and end-to-end tests in a single strategy.',
+        status: 'in-progress',
       },
       {
-        title: 'Cloud architecture',
-        description: 'Explore serverless architecture on AWS and Azure.',
-        status: 'planned',
-      },
-      {
-        title: 'Testing excellence',
-        description: 'Combine unit, integration and end-to-end tests in a single testing strategy.',
+        title: 'Coaching engineers',
+        description: 'Give each engineer a project to own, with regular feedback and room to decide.',
         status: 'in-progress',
       },
     ],
   },
   {
-    category: 'Medium-term goals',
+    category: 'Medium term',
     horizon: '1–2 years',
     goals: [
       {
-        title: 'System design mastery',
-        description: 'Design distributed systems and weigh the costs and benefits of microservices.',
+        title: 'Wider technical direction',
+        description: 'Set the direction across data platforms, machine learning and AI products.',
         status: 'planned',
       },
       {
-        title: 'DevOps & CI/CD',
-        description: 'Automate deployments and manage containers across services.',
+        title: 'One path for every model',
+        description: 'Share the same steps for training, release, monitoring and rollback.',
         status: 'planned',
       },
       {
-        title: 'Machine learning integration',
-        description: 'Integrate models into web applications and learn to operate them in production.',
-        status: 'planned',
-      },
-      {
-        title: 'Technical leadership',
-        description: 'Improve how I mentor engineers, review code and guide technical decisions.',
+        title: 'Cloud resilience',
+        description: 'Design systems that keep working when a service or region fails.',
         status: 'planned',
       },
     ],
   },
   {
-    category: 'Long-term vision',
-    horizon: '4+ years',
+    category: 'Long term',
+    horizon: '3+ years',
     goals: [
       {
-        title: 'Principal engineer role',
-        description: 'Take responsibility for system architecture as a principal engineer.',
+        title: 'Lead AI and data engineering',
+        description: 'Take responsibility for the strategy, architecture and people behind a company’s platforms.',
         status: 'planned',
       },
       {
         title: 'Open-source contribution',
         description: 'Become a regular contributor to major open-source projects.',
-        status: 'planned',
-      },
-      {
-        title: 'Technical innovation',
-        description: 'Find practical uses for emerging technology in software development.',
         status: 'planned',
       },
       {

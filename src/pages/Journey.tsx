@@ -35,7 +35,7 @@ export function JourneyPage() {
   return (
     <div className="wrap page experience">
       <PageIntro title="Experience">
-        <p>I joined Fiuu as a data analyst intern in 2021. Today I lead the AI engineering team and guide how we use AI in payment operations.</p>
+        <p>I joined Fiuu as a data analyst intern in 2021 and have earned three promotions since April 2025. Today I lead the AI engineering team.</p>
       </PageIntro>
       <div className="experience-controls" {...reveal(3)}>
         <div className="filters" role="group" aria-label="Filter experience">
@@ -51,7 +51,7 @@ export function JourneyPage() {
       <Timeline items={visible} />
       <div className="actions page-links">
         <ResumeLink className="button button-quiet" />
-        <PageLink to="/roadmap" className="text-link">Learning roadmap <ArrowRight aria-hidden="true" /></PageLink>
+        <PageLink to="/roadmap" className="text-link">What’s next <ArrowRight aria-hidden="true" /></PageLink>
       </div>
     </div>
   )

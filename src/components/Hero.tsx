@@ -42,7 +42,7 @@ export function Hero() {
           <h1 id="name" className="dawn"><span>Bryan</span> <span>Cheng Hengze</span></h1>
           <div className="hero-copy">
             <p className="hero-role enter" style={step(0)}>{profile.role}</p>
-            <p className="enter" style={step(1)}>I lead a team building AI tools to help engineers resolve payment incidents. I’m open to engineering roles and select freelance projects.</p>
+            <p className="enter" style={step(1)}>I lead the team behind AI and data platforms for payments, from live event streams to the models, agents and dashboards people rely on.</p>
           </div>
           <div className="actions enter" style={step(2)}>
             <SectionLink className="button button-accent" to="#work">Explore work <ArrowDown aria-hidden="true" /></SectionLink>

@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type ReactNode } from 'react'
+import { useRef } from 'react'
 import { ArrowRight, ArrowUpRight, ChevronDown, Search, X } from 'lucide-react'
 import { projects } from '@/data/projects'
 import { useFilters } from '@/hooks/useFilters'
@@ -9,13 +9,13 @@ import { PageLink } from './PageLink'
 interface Entry {
   name: string
   url?: string
-  description?: string
+  description: string
 }
 
-interface DirectoryProps<T extends Entry> {
+interface DirectoryProps {
   kind: 'tool' | 'skill'
-  groups: { category: string, description?: string, items: T[] }[]
-  renderDetails: (item: T) => ReactNode
+  /** `project` is the slug of a project that shows the whole category. */
+  groups: { category: string, description?: string, project?: string, items: Entry[] }[]
 }
 
 function EntryName({ item }: { item: Entry }) {
@@ -28,7 +28,17 @@ function EntryName({ item }: { item: Entry }) {
   )
 }
 
-export function Directory<T extends Entry>({ kind, groups, renderDetails }: DirectoryProps<T>) {
+function GroupProject({ slug }: { slug?: string }) {
+  const project = projects.find(item => item.slug === slug)
+  if (!project) return null
+  return (
+    <PageLink className="text-link" to={'/projects/' + project.slug}>
+      {project.title} <ArrowRight aria-hidden="true" />
+    </PageLink>
+  )
+}
+
+export function Directory({ kind, groups }: DirectoryProps) {
   const { params, updateFilters } = useFilters()
   const query = params.get('q') ?? ''
   const category = groups.find(group => group.category === params.get('category'))?.category ?? ''
@@ -44,7 +54,7 @@ export function Directory<T extends Entry>({ kind, groups, renderDetails }: Dire
       const items = group.items.filter(item => {
         const name = item.name.toLowerCase()
         if (exactLanguage) return name === term
-        return name.includes(term) || item.description?.toLowerCase().includes(term)
+        return name.includes(term) || item.description.toLowerCase().includes(term)
       })
       return { ...group, items }
     })
@@ -101,13 +111,14 @@ export function Directory<T extends Entry>({ kind, groups, renderDetails }: Dire
           <div className="group-intro">
             <h2>{group.category}</h2>
             {group.description && <p>{group.description}</p>}
+            <GroupProject slug={group.project} />
           </div>
           <ul className={kind + '-list'}>
-            {group.items.map((item, index) => (
-              <li className={kind} key={item.name} style={{ '--order': index } as CSSProperties}>
+            {group.items.map(item => (
+              <li className={kind} key={item.name}>
                 <BrandIcon name={item.name} />
                 <EntryName item={item} />
-                {renderDetails(item)}
+                <p>{item.description}</p>
               </li>
             ))}
           </ul>

@@ -14,8 +14,8 @@ const goals = roadmap.flatMap(group => group.goals)
 export function RoadmapPage() {
   return (
     <div className="wrap page roadmap">
-      <PageIntro title="Learning roadmap">
-        <p>I’m studying React patterns and software testing now. My longer-term goals are system design and technical leadership.</p>
+      <PageIntro title="Roadmap">
+        <p>What I reached in 2026, what I am working on now, and the leadership role I am growing towards.</p>
         <ul className="status-summary" aria-label="Goals by status">
           {Object.entries(statuses).map(([status, { Icon, label }]) => {
             const count = goals.filter(goal => goal.status === status).length

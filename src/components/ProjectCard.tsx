@@ -19,10 +19,10 @@ export function ProjectPanel({ project, className, children }: { project: Projec
   )
 }
 
-export function Technologies({ project }: { project: Project }) {
+export function Technologies({ project, limit }: { project: Project, limit?: number }) {
   return (
     <ul className="technologies" aria-label="Built with">
-      {project.technologies.map(name => <li key={name}>{name}</li>)}
+      {(limit ? project.technologies.slice(0, limit) : project.technologies).map(name => <li key={name}>{name}</li>)}
     </ul>
   )
 }
@@ -44,8 +44,8 @@ export function ProjectCard({ project, heading: Heading, wide = false, order }: 
             {project.title}
           </PageLink>
         </Heading>
-        <p id={id + '-result'}>{project.outcomes[0]}</p>
-        <Technologies project={project} />
+        <p id={id + '-result'}>{project.result}</p>
+        <Technologies project={project} limit={4} />
         <span className="panel-arrow" aria-hidden="true"><ArrowUpRight /></span>
       </ProjectPanel>
     </article>

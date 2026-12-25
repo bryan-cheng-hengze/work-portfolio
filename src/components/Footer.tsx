@@ -71,7 +71,7 @@ export function Footer() {
         <div className="contact" {...reveal()}>
           <div>
             <h2 id="contact-title">Get in touch</h2>
-            <p>I’m open to select freelance projects, engineering roles and collaborations.</p>
+            <p>I’m open to leadership and engineering roles in AI and data, and to select freelance projects.</p>
           </div>
           <div>
             <EmailLink />

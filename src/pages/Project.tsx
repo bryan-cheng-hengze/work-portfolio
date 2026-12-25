@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { useParams } from 'react-router-dom'
 import { PageLink } from '@/components/PageLink'
@@ -13,7 +14,6 @@ export function ProjectPage() {
   if (index < 0) return <NotFoundPage />
   const project = projects[index]
   const next = projects[(index + 1) % projects.length]
-  const [result, ...details] = project.outcomes
 
   return (
     // The key replays the entrances when the reader moves to the next project.
@@ -24,23 +24,44 @@ export function ProjectPage() {
       <header>
         <ProjectPanel project={project} className="panel-lead">
           <h1>{project.title}</h1>
-          <p>{result}</p>
+          <p>{project.result}</p>
         </ProjectPanel>
       </header>
-      <section className="section contribution" aria-labelledby="contribution-title">
+      <div className="section contribution">
         <dl {...reveal()}>
           <div><dt>{project.status === 'Confidential' ? 'Disclosure' : 'Status'}</dt><dd>{project.status}</dd></div>
+          <div>
+            <dt>Disciplines</dt>
+            {project.disciplines.map(name => <dd key={name}>{name}</dd>)}
+          </div>
           <div><dt>Built with</dt><dd><Technologies project={project} /></dd></div>
         </dl>
         <div className="story">
-          <h2 id="contribution-title" {...reveal()}>My contribution</h2>
-          <p className="story-lead" {...reveal(1)}>{project.summary}</p>
-          <ul>
-            {details.map((detail, order) => (
-              <li key={detail} {...reveal(order)}><Check aria-hidden="true" /> {detail}</li>
-            ))}
-          </ul>
+          <section aria-labelledby="problem-title">
+            <h2 id="problem-title" {...reveal()}>The problem</h2>
+            <p className="story-lead" {...reveal(1)}>{project.problem}</p>
+          </section>
+          <section aria-labelledby="contribution-title">
+            <h2 id="contribution-title" {...reveal()}>My contribution</h2>
+            <p className="story-lead" {...reveal(1)}>{project.contribution}</p>
+            <ul>
+              {project.work.map((detail, order) => (
+                <li key={detail} {...reveal(Math.min(order, 3))}><Check aria-hidden="true" /> {detail}</li>
+              ))}
+            </ul>
+          </section>
         </div>
+      </div>
+      <section className="flow" aria-labelledby="flow-title">
+        <h2 id="flow-title" {...reveal()}>How it works</h2>
+        <ol role="list" {...reveal()}>
+          {project.flow.map(({ name, detail }, order) => (
+            <li key={name} style={{ '--order': order } as CSSProperties}>
+              <h3>{name}</h3>
+              <p>{detail}</p>
+            </li>
+          ))}
+        </ol>
       </section>
       <Walkthrough title={project.title} />
       <section className="next-project" aria-labelledby="next-title" {...reveal()}>

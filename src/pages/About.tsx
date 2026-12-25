@@ -5,13 +5,11 @@ import { ResumeLink, SocialLinks } from '@/components/ProfileLinks'
 import { profile } from '@/data/profile'
 import { reveal, step } from '@/lib/motion'
 
-const expertise = [
-  ['Applied AI', 'AI agents that retrieve knowledge, machine learning for payment operations and automated incident response.'],
-  ['Data engineering', 'Live Kafka streams, data lakehouses and databases that distribute records across servers.'],
-  ['Analytics', 'SQL and Python pipelines, automated reporting and dashboards for people who work with payment data.'],
-  ['DevSecOps', 'Role-based access, secure deployment pipelines and updates to legacy infrastructure.'],
-  ['Automation', 'Scripts, robotic process automation and self-service tools that handle repetitive work.'],
-  ['Web development', 'Full-stack applications with an emphasis on accessible interfaces and maintainable code.'],
+const principles = [
+  ['Start with the person', 'A finance team needs to audit a report. An engineer on call needs to know what failed. Their needs decide what a good result is.'],
+  ['Measure the change', 'I time the slow part before and after. If the numbers don’t improve, the change doesn’t stay.'],
+  ['Plan for the bad day', 'Monitoring, access rules and a way to recover belong in the first design, not in the review after an incident.'],
+  ['Give people ownership', 'Engineers grow when they own a whole problem. I guide the direction, review the work and leave room to decide.'],
 ]
 
 export function AboutPage() {
@@ -22,7 +20,8 @@ export function AboutPage() {
           <h1 className="unmask">{profile.name}</h1>
           <div className="enter" style={step(2)}>
             <p className="lead">{profile.role}</p>
-            <p>I joined Fiuu in 2021 to build dashboards for payment teams. Today I lead the AI engineering team. We help engineers spot incidents as they happen and automate parts of the response.</p>
+            <p>I joined Fiuu in 2021 as a data analyst intern and learned the payments business through its data. Since then I have built dashboards, live data pipelines, fraud models and AI assistants there.</p>
+            <p>Today I lead the AI engineering team, and I still design, build and review with them.</p>
             <div className="actions">
               <PageLink className="button button-accent" to="/projects">View projects <ArrowRight aria-hidden="true" /></PageLink>
               <ResumeLink className="button button-quiet" />
@@ -33,17 +32,17 @@ export function AboutPage() {
         <div className="enter" style={step(1)}><Portrait /></div>
       </div>
 
-      <section className="section expertise" aria-labelledby="expertise-title">
+      <section className="section expertise" aria-labelledby="principles-title">
         <div className="section-intro" {...reveal()}>
-          <h2 id="expertise-title">What I work on</h2>
-          <p>My experience spans 30+ languages and tools and 50+ frameworks and platforms. Explore a selection below.</p>
+          <h2 id="principles-title">How I work</h2>
+          <p>My work spans data engineering, analytics, machine learning, AI, automation and reliability. The same four habits hold in all of them.</p>
           <div className="actions">
             <PageLink to="/skills" className="text-link">Skills <ArrowRight aria-hidden="true" /></PageLink>
             <PageLink to="/tools" className="text-link">Tools <ArrowRight aria-hidden="true" /></PageLink>
           </div>
         </div>
         <dl>
-          {expertise.map(([name, detail], index) => (
+          {principles.map(([name, detail], index) => (
             <div key={name} {...reveal(index % 2)}>
               <dt>{name}</dt>
               <dd>{detail}</dd>
@@ -52,12 +51,15 @@ export function AboutPage() {
         </dl>
       </section>
 
-      <section className="section practice" aria-labelledby="practice-title">
-        <h2 id="practice-title" {...reveal()}>How I work</h2>
+      <section className="section practice" aria-labelledby="next-title">
+        <h2 id="next-title" {...reveal()}>Where I’m heading</h2>
         <div {...reveal(1)}>
-          <p className="story-lead">A finance team needs to audit a report. An engineer on call needs to know which service failed. I start with the people doing the work and use their needs to judge the result.</p>
-          <p>I work across teams and keep the code easy to change as we learn. Outside work, I contribute to open source and mentor other engineers.</p>
-          <PageLink to="/journey" className="text-link">View experience <ArrowRight aria-hidden="true" /></PageLink>
+          <p className="story-lead">I want to set the technical direction for data, machine learning and AI together, and build the team that delivers it.</p>
+          <p>My next step is a wider engineering leadership role. I want to take projects from design to production, measure what they change, and coach the engineers who own them.</p>
+          <div className="actions">
+            <PageLink to="/roadmap" className="text-link">Roadmap <ArrowRight aria-hidden="true" /></PageLink>
+            <PageLink to="/journey" className="text-link">Experience <ArrowRight aria-hidden="true" /></PageLink>
+          </div>
         </div>
       </section>
     </div>
