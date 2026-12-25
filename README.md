@@ -23,7 +23,7 @@ The directories link to relevant projects for an exact name or a single result. 
 
 ## Editing the portfolio
 
-The files in [src/data](src/data/) hold the disciplines, projects, contact links, career facts and milestones, skills, tools, goals and navigation. The homepage and Experience page both read [events.ts](src/data/events.ts). Keep its entries in reverse chronological order. A role’s `grade` sets its height on the career staircase.
+The files in [src/data](src/data/) hold the disciplines, projects, contact links, career facts and milestones, skills, tools, goals and navigation. The homepage and Experience page both read [events.ts](src/data/events.ts). Keep its entries in reverse chronological order. A role’s `grade` sets its height on the career chart. The mobile chart counts grade increases after the first full-time role as promotions. Give each role a short `summary` of one contribution from its highlights.
 
 [disciplines.ts](src/data/disciplines.ts) lists the six fields of the role. It fills “One role, six disciplines” on the homepage and the first six groups on Skills, and each field names the project that shows it best.
 

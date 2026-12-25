@@ -119,7 +119,7 @@ The homepage opens on a wide wave made of thin blue and white fins. It is calm, 
 - The wave moves with the mouse: a broad swell rolls ahead of it and carries on.
 - Each selected project fills the screen, and the next one slides over it.
 - Every page ends on a closing shot of the same wave.
-- Bryan’s promotions form a staircase that visitors can step through.
+- Visitors can follow Bryan’s rise from intern to associate manager and explore each role.
 
 ## Colors
 
@@ -150,7 +150,7 @@ Center an 80rem frame with side margins of at least 20px. On screens wider than 
 | Container width | Change |
 | --- | --- |
 | 64rem and below | Section introductions sit above their content. The homepage actions sit below the introduction. Tools, disciplines and the roadmap have two columns. |
-| 48rem and below | Navigation moves into a sheet. Project panels stack and scroll normally. The roadmap has one column. The career chart keeps its steps and shows its titles below. |
+| 48rem and below | Navigation moves into a sheet. Project panels stack and scroll normally. The roadmap has one column. A compact career chart sits above an expandable list of roles, newest first. |
 | 36rem and below | Skill and tool lists use one column. The disciplines become a list with thumbnails. Filters fill the row. |
 | 22rem and below | Facts, steps, recognition and filters wrap for enlarged text. The thumbnails go. |
 
@@ -171,7 +171,7 @@ Every movement explains something. Most of it is CSS. Scripts only draw the scen
 | Project stack | One project ends and the next begins. | Follows the scroll |
 | Scroll entrances | New content has arrived. Plays once. | .8s |
 | Statement | Words brighten as they are read. | Follows the scroll |
-| Career staircase | Each promotion builds on the one before. | 1.5s in total |
+| Career chart | The line rises with each new grade. | 1.5s for the staircase, .85s for the mobile chart |
 | Project drawings | What the system does. They assemble on arrival and respond to hover. | About 1s |
 | System steps | The order of the work. A line draws from step to step. | 1.3s in total |
 | Project to article | The same panel travels to the top of its article. | .55s |
@@ -250,7 +250,9 @@ The facts under the statement hold four short career numbers. Use only facts tha
 
 ### Experience
 
-The homepage staircase is a tab list with six roles. Each step is as high as its grade. Arrow keys, Home and End move between roles. Awards and education follow it, so all 12 milestones appear on Home.
+The homepage charts six roles from left to right. Each role has equal space and its height reflects its grade. The move from DevSecOps to AIOps stays level. On wide screens each step is a tab.
+
+On narrow screens a line echoes the opening wave. Up arrows mark promotions on the line and in the list below. Each row shows the date, role and one contribution. Tapping a point, year or row opens the grade and full highlights. Readers can open several roles to compare them. Arrow keys, Home and End move between roles in both layouts. Awards and education follow, so all 12 milestones appear on Home.
 
 The Experience page lists the same milestones with filters for roles, awards and education. It remembers the entries a visitor opened when the filter changes.
 

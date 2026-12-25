@@ -1,12 +1,12 @@
-export interface CareerEvent {
+export type CareerEvent = {
   title: string
   date: string
-  kind: 'Roles' | 'Awards' | 'Education'
   detail: string
   highlights: string[]
-  /** Position on the career chart. Two roles can share a grade. */
-  grade?: (typeof grades)[number]
-}
+} & (
+  | { kind: 'Roles'; grade: (typeof grades)[number]; summary: string }
+  | { kind: 'Awards' | 'Education' }
+)
 
 /** Fiuu grades in ascending order. */
 export const grades = ['Intern', 'E1', 'E2', 'E3', 'M2'] as const
@@ -17,6 +17,7 @@ export const events: CareerEvent[] = [
     date: 'Now',
     kind: 'Roles',
     grade: 'M2',
+    summary: 'Lead the AI engineering team',
     detail: 'Fiuu',
     highlights: [
       'Lead the AI engineering team and own the AIOps roadmap.',
@@ -41,6 +42,7 @@ export const events: CareerEvent[] = [
     date: 'April 2026',
     kind: 'Roles',
     grade: 'E3',
+    summary: 'Put fraud models into daily use',
     detail: 'Promotion at Fiuu',
     highlights: [
       'Brought machine learning scores and streaming rules into the daily work of fraud analysts.',
@@ -54,6 +56,7 @@ export const events: CareerEvent[] = [
     date: 'April 2025',
     kind: 'Roles',
     grade: 'E2',
+    summary: 'Built checks for card fee errors',
     detail: 'Promotion at Fiuu',
     highlights: [
       'Helped move high-volume reports to a lakehouse, away from the databases that take payments.',
@@ -73,6 +76,7 @@ export const events: CareerEvent[] = [
     date: 'September 2023',
     kind: 'Roles',
     grade: 'E1',
+    summary: 'Helped start the AIOps team',
     detail: 'Role change at Fiuu',
     highlights: [
       'Helped establish the AIOps department and grow the team from 2 to 10 people.',
@@ -85,6 +89,7 @@ export const events: CareerEvent[] = [
     date: 'September 2022',
     kind: 'Roles',
     grade: 'E1',
+    summary: 'Built a hub for 20+ dashboards',
     detail: 'Full-time at Fiuu',
     highlights: [
       'Built a business intelligence portal with more than 20 dashboards.',
@@ -107,6 +112,7 @@ export const events: CareerEvent[] = [
     date: 'December 2021',
     kind: 'Roles',
     grade: 'Intern',
+    summary: 'Built a reconciliation dashboard',
     detail: 'Internship at Fiuu',
     highlights: [
       'Built a reconciliation dashboard that, with later automation, cut manual work for the finance team by 90%.',

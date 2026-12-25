@@ -411,6 +411,7 @@ html:has(.nav-sheet[open]) { overflow: hidden; }
 @media (hover: hover) { .field:hover .field-link { color: var(--accent); } }
 
 /* Career chart. Each step is as high as its grade. */
+.career-path { display: none; }
 .ladder {
   --rise: clamp(2.75rem, 5vw, 4.75rem);
   display: grid;
@@ -422,7 +423,6 @@ html:has(.nav-sheet[open]) { overflow: hidden; }
 .step-label { display: grid; gap: .2rem; align-content: end; padding: 1rem .75rem .9rem 0; }
 .step-title { font-weight: 560; font-size: var(--text-label); line-height: 1.3; letter-spacing: -.01em; color: var(--body); text-wrap: balance; transition: color .3s; }
 .step-date { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.step-grade { display: none; }
 .step-block {
   position: relative;
   height: calc(3rem + var(--level) * var(--rise));
@@ -599,21 +599,21 @@ summary::-webkit-details-marker { display: none; }
 .event-date { grid-area: 1 / 3; display: flex; align-items: center; gap: .6em; color: var(--muted); font-size: var(--text-label); font-variant-numeric: tabular-nums; }
 .event-date svg { width: 1.15em; height: 1.15em; stroke-width: 1.7; }
 .event-toggle { grid-area: 1 / 4; align-self: center; justify-self: end; width: 1.35rem; height: 1.35rem; stroke-width: 1.6; color: var(--muted); transition: rotate .4s var(--out), color .2s; }
-.timeline [open] .event-toggle { rotate: 135deg; color: var(--accent); }
+:is(.timeline, .career-path) [open] .event-toggle { rotate: 135deg; color: var(--accent); }
 .event-body { min-height: 0; overflow: hidden; }
 .event-body ul { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5.5fr) minmax(0, 3.5fr) 1.5rem; gap: .5rem 1.5rem; padding-bottom: 1.75rem; color: var(--body); }
 .event-body li { grid-column: 2 / 4; max-width: 38rem; }
 @media (hover: hover) {
-  .timeline summary:hover :is(.event-title, .event-toggle) { color: var(--accent); }
+  :is(.timeline, .career-path) summary:hover :is(.event-title, strong, .event-toggle) { color: var(--accent); }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .timeline details::details-content {
+  :is(.timeline, .career-path) details::details-content {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
     transition: grid-template-rows .45s var(--out), opacity .3s, content-visibility .45s allow-discrete;
   }
-  .timeline details[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
+  :is(.timeline, .career-path) details[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
 }
 
 /* Skills and tools */
@@ -784,13 +784,101 @@ a.entry-name svg { width: .95em; height: .95em; stroke-width: 1.8; color: var(--
   .flow li:nth-child(2)::before { right: 0; }
   .horizons > section::before { right: 0; }
 
-  /* The chart keeps its shape. Titles move into the details beneath it. */
-  .ladder { grid-template: auto auto / repeat(6, minmax(0, 1fr)); row-gap: 1.75rem; }
-  .role { grid-area: 2 / 1 / 3 / -1; margin: 0; padding: 0; }
-  .step-label { gap: 0; padding: .5rem 0 .4rem .1rem; }
-  .step-title, .step-date { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .step-grade { display: block; font-size: var(--text-label); font-weight: 560; color: var(--muted); }
-  .step[aria-selected=true] .step-grade { color: var(--accent); }
+  /* Use the full width for the climb, with the six disclosures as its key. */
+  .ladder { display: none; }
+  /* Draw the line without moving the list. The browser can then keep the
+     tapped role in place while its highlights push the awards down. */
+  #milestones .section-head { margin-bottom: 0; overflow-anchor: auto; translate: none; }
+  .career-path {
+    --hit: max(var(--target), 2.25rem);
+    --axis: 1.25rem;
+    --rise: clamp(1.375rem, 6cqi, 1.875rem);
+    --inset: 5.25rem;
+    --plot-gap: 1rem;
+    flex-basis: 100%;
+    min-width: 0;
+    display: block;
+    font-variant-numeric: tabular-nums;
+  }
+  .career-path > p { max-width: 32rem; margin-top: .25rem; color: var(--body); line-height: 1.45; }
+  .career-plot {
+    position: relative;
+    margin-block: .625rem var(--plot-gap);
+    padding: calc(var(--hit) / 2) calc(var(--hit) / 2) calc(var(--hit) / 2 + var(--axis));
+  }
+  .career-plot p { position: absolute; top: .25rem; left: 0; font-size: var(--text-label); color: var(--body); line-height: 1.4; }
+  .career-plot b { display: block; font-size: var(--text-title); font-weight: 560; letter-spacing: -.025em; color: var(--accent); }
+  .career-plot svg { width: 100%; height: calc(var(--rise) * var(--rises)); overflow: visible; color: var(--accent); }
+
+  /* Each summary owns a second hit area above the list. The end points sit
+     half a target inside the frame, exactly at the ends of the SVG. */
+  .career-path ol { position: relative; }
+  .path-point {
+    position: absolute;
+    bottom: calc(100% + var(--plot-gap));
+    left: calc((100% - var(--hit)) * var(--index) / var(--intervals));
+    width: var(--hit);
+    height: calc(var(--hit) + var(--axis) + var(--level) * var(--rise));
+    display: grid;
+    grid-template-rows: var(--hit) 1fr var(--axis);
+    place-items: center;
+    font-size: var(--text-label);
+    line-height: 1.2;
+    color: var(--body);
+  }
+  .path-point::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--hit) / 2);
+    bottom: calc(var(--axis) + .125rem);
+    border-left: 1px dashed var(--field-edge);
+    opacity: .65;
+  }
+  .path-point > :last-child { grid-row: 3; }
+  .career-mark {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .career-mark:empty { width: .5625rem; border: 1.5px solid var(--accent); background: var(--ground); }
+  .career-mark svg { width: 72%; height: 72%; }
+  .career-path :is([open], :focus-visible) .path-point .career-mark { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .career-path ol > li:first-child :is(.path-year, .path-point), .career-path [open] :is(.path-point, strong) { color: var(--accent); }
+
+  .career-path ol > li { border-top: 1px solid var(--line); }
+  .career-path summary {
+    display: grid;
+    grid-template-columns: 3rem calc(var(--inset) - 3rem) minmax(0, 1fr) 1.75rem;
+    row-gap: .2rem;
+    align-items: start;
+    padding-block: .6875rem;
+  }
+  .path-year { grid-area: 1 / 1 / 3 / 2; font-size: var(--text-label); line-height: 1.5; font-weight: 560; }
+  .path-year small { display: block; color: var(--muted); font-size: inherit; font-weight: 440; }
+  .career-path summary > .career-mark { grid-area: 1 / 2; width: 1rem; margin-top: .1875rem; }
+  .career-path summary > .career-mark:empty { width: .5rem; margin: .4375rem 0 0 .25rem; border-color: var(--muted); }
+  .career-path strong { grid-area: 1 / 3; font-size: var(--text-body); font-weight: 560; line-height: 1.3; letter-spacing: -.016em; }
+  .path-result, .path-date { grid-area: 2 / 3 / 3 / -1; font-size: var(--text-label); line-height: 1.35; color: var(--body); text-wrap: pretty; }
+  .path-date, [open] .path-result { display: none; }
+  [open] .path-date { display: block; color: var(--accent); }
+  .career-path .event-toggle { grid-area: 1 / 4; place-self: start center; width: 1.2rem; height: 1.2rem; margin-top: .1rem; }
+  .career-path .event-body { padding-left: var(--inset); }
+  .career-path .event-body ul { gap: .75rem; padding-bottom: 1.25rem; line-height: 1.5; }
+  @media (hover: hover) {
+    .career-path summary:hover .path-point .career-mark { outline: 2px solid var(--accent); outline-offset: 3px; }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :root:not([data-arrival=back]) .growth .section-head[data-shown] .career-plot svg {
+      animation: climb .85s var(--in-out) both;
+    }
+  }
+
   .recognition ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
 
   .timeline summary { grid-template-columns: minmax(0, 1fr) 1.35rem; gap: 0 1rem; padding-block: 1.15rem; }
@@ -820,6 +908,12 @@ a.entry-name svg { width: .95em; height: .95em; stroke-width: 1.8; color: var(--
   .panel-next .panel-art { grid-area: 1 / 1; -webkit-mask-image: none; mask-image: none; }
 }
 @container portfolio (max-width: 22rem) {
+  .growth h2 { font-size: min(var(--text-heading), 19cqi); }
+  .career-path { --inset: 4rem; --hit: max(44px, 2.25rem); --rise: 1.125rem; }
+  .career-path summary { grid-template-columns: 2.625rem 1.375rem minmax(0, 1fr) 1.5rem; }
+  .career-plot { padding-top: .625rem; }
+  .career-plot p { position: static; margin: 0 calc(var(--hit) / -2) calc(var(--hit) / 2 + .25rem); }
+  .career-plot b { display: inline; font-size: var(--text-body); letter-spacing: -.01em; }
   .recognition ul, .facts, .flow ol { grid-template-columns: minmax(0, 1fr); }
   .flow li::before { right: 0; }
   .field { grid-template-columns: minmax(0, 1fr); }
@@ -832,17 +926,36 @@ a.entry-name svg { width: .95em; height: .95em; stroke-width: 1.8; color: var(--
   .cards .panel .technologies { padding-right: 3.5rem; }
 }
 
+@container portfolio (max-width: 19rem) {
+  .career-path { --axis: 0px; --rise: .875rem; --inset: 0px; --hit: 44px; }
+  .path-point > :last-child { display: none; }
+  .career-path summary { grid-template-columns: 1.5rem minmax(0, 1fr) 1.75rem; }
+  .career-path summary > .career-mark { grid-area: 1 / 1; }
+  .path-year { grid-area: 1 / 2; display: flex; gap: .3em; align-items: baseline; }
+  .path-year small { order: -1; }
+  .career-path .event-toggle { grid-area: 1 / 3; }
+  .career-path strong { grid-area: 2 / 1 / 3 / -1; }
+  .path-result, .path-date { grid-area: 3 / 1 / 4 / -1; }
+}
+@keyframes climb { from { clip-path: inset(-2px 100% -2px -2px); } to { clip-path: inset(-2px); } }
+
 /* Keep paths to the work and contact information when an image is unavailable. */
 .portrait:empty { display: none; }
 .website:not(:has(img)) { grid-template-columns: minmax(0, 1fr) auto; }
 
 @media (forced-colors: active) {
+  .career-path .event-toggle { color: ButtonText; }
+  .career-mark:not(:empty) { border: 1px solid ButtonText; color: ButtonText; }
+  .career-plot svg { color: CanvasText; }
+  .career-plot path:not(:last-child) { display: none; }
   .button, .panel, .website, .more-menu { border: 1px solid ButtonText; }
   .nav-marker, .flow li::after, .step[data-reached=true] .step-block::before { background: Highlight; }
   .filters [aria-pressed=true], .nav-sheet nav [aria-current], .step[aria-selected=true] .step-title { text-decoration: underline; }
   .art { forced-color-adjust: none; }
 }
 @media print {
+  .career-path ol > li { break-inside: avoid; }
+  .career-path .event-toggle { display: none; }
   .masthead, .scene, .closing, .skip-link { display: none; }
   .hero { position: static; min-height: 0; margin: 0; }
   .cover-sheet { margin-top: 0; }
