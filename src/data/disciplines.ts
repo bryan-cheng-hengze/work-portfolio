@@ -7,9 +7,9 @@ export const disciplines = [
     scope: 'Live event streams and a lakehouse that carries the heavy reporting.',
     project: 'data-streaming',
     skills: [
-      { name: 'Event streaming', description: 'Kafka pipelines and Flink jobs that keep live data moving.' },
+      { name: 'Event streaming', description: 'Pipelines that process events as they arrive and keep downstream systems current.' },
       { name: 'Change data capture', description: 'Database changes streamed into analytics tables as they happen.' },
-      { name: 'Lakehouse design', description: 'Iceberg tables for large histories, queried with Athena.' },
+      { name: 'Lakehouse design', description: 'Historical data organized for reporting without slowing live services.' },
       { name: 'Query performance', description: 'Compaction, batched writes and leaner queries that turn minutes into seconds.' },
     ],
   },
@@ -42,7 +42,7 @@ export const disciplines = [
     skills: [
       { name: 'Agent orchestration', description: 'Each request goes to the right model, tool or specialist agent.' },
       { name: 'Retrieval (RAG)', description: 'Answers grounded in internal documents instead of a model’s memory.' },
-      { name: 'Tool integration (MCP)', description: 'One standard, access-controlled way to connect AI tools to company systems.' },
+      { name: 'Tool integration', description: 'Standard connections that limit what AI tools can access on each person’s behalf.' },
       { name: 'LLM observability', description: 'User feedback linked to the exact response and trace.' },
     ],
   },

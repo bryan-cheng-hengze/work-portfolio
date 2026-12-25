@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { useParams } from 'react-router-dom'
 import { PageLink } from '@/components/PageLink'
-import { ProjectPanel, Technologies } from '@/components/ProjectCard'
+import { ProjectPanel } from '@/components/ProjectCard'
 import { Walkthrough } from '@/components/Walkthrough'
 import { projects } from '@/data/projects'
 import { reveal } from '@/lib/motion'
@@ -34,7 +34,6 @@ export function ProjectPage() {
             <dt>Disciplines</dt>
             {project.disciplines.map(name => <dd key={name}>{name}</dd>)}
           </div>
-          <div><dt>Built with</dt><dd><Technologies project={project} /></dd></div>
         </dl>
         <div className="story">
           <section aria-labelledby="problem-title">

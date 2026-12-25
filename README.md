@@ -1,6 +1,6 @@
 # Bryan Cheng Hengze’s portfolio
 
-A React and TypeScript portfolio built with Vite. It opens in dark mode and remembers a visitor’s manual theme choice. The [design guide](DESIGN.md) documents the colors, typography, motion and components. The [Impeccable component examples](.impeccable/design.json) use the same tokens.
+The portfolio uses React, TypeScript and Vite. It opens in dark mode and remembers a visitor’s manual theme choice. The [design guide](DESIGN.md) documents the colors, typography, motion and components. The [Impeccable component examples](.impeccable/design.json) use the same tokens.
 
 ## Local development
 
@@ -19,7 +19,7 @@ The homepage opens on a wave of thin fins that moves like water under the mouse.
 
 Search and filters live in the URL. For example, `/skills?q=automation` matches a whole category, `/skills?q=R` finds the language and `/journey?type=awards` opens the filtered timeline. Escape clears the search and keeps the selected category. Switching Experience filters preserves the rows the reader opened or closed.
 
-The directories link to relevant projects for an exact name or a single result. The link uses an exact match in the project's `technologies` array. For example, `/skills?q=SQL` includes partial matches in the list and links to the reporting project under “Projects using SQL”.
+Skills links each discipline to a project when browsing by category. Text searches return skills or tools only. Keep the tools used on individual projects out of the site and its source data.
 
 ## Editing the portfolio
 
@@ -27,7 +27,7 @@ The files in [src/data](src/data/) hold the disciplines, projects, contact links
 
 [disciplines.ts](src/data/disciplines.ts) lists the six fields of the role. It fills “One role, six disciplines” on the homepage and the first six groups on Skills, and each field names the project that shows it best.
 
-The first four entries in [projects.ts](src/data/projects.ts) appear on the homepage. Write one short, verified `result`. The homepage, project index and article all use it. The article adds the `problem`, the `contribution` with its `work`, and a `flow` of four steps. Cards show the first four `technologies`. Keep existing slugs stable so bookmarked links still work.
+The first four entries in [projects.ts](src/data/projects.ts) appear on the homepage. Write one short, verified `result`. The homepage, project index and article all use it. The article adds the `problem`, the `contribution` with its `work`, and a `flow` of four steps. Keep existing slugs stable so bookmarked links still work.
 
 Treat this repository and the site as public. Describe what a system does and what changed. Leave out internal product names, partners, customers, amounts, volumes, detection rates and links to private systems. Write “built” for Bryan’s own work and “helped” for shared work.
 

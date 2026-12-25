@@ -242,6 +242,8 @@ The whole panel is one link, with the title as its name and the result as its de
 
 **Disclosure**
 
+Describe each project through its outcome and disciplines. Keep the specific tools and services behind it private, including in project data and examples.
+
 For Security & RBAC Modernization, use “Disclosure” and “Confidential”. Keep the delivery stage private. For Kyra Technologies and Aurora Legacy, keep only their existing names, industries, logos and links.
 
 ### Range and facts
@@ -262,7 +264,7 @@ The Experience page lists the same milestones with filters for roles, awards and
 
 Search and a native category selector share the URL. Show a live count and offer a reset when nothing matches. Escape clears the query and keeps the category. “R” finds the language, and “automation” finds the whole field.
 
-Link related projects only when the technology is named in the project’s record. Say in one line what Bryan does with each skill or tool. There are no scores, because a percentage can’t be checked.
+Link disciplines to projects when browsing Skills. Keep search results independent of projects. Say in one line what Bryan does with each skill or tool. There are no scores, because a percentage can’t be checked.
 
 The roadmap has four horizons. The line of time is bright for what is reached, and a dot marks today.
 

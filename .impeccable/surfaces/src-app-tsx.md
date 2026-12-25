@@ -19,6 +19,6 @@ The first four projects each fill the screen, for reliability, AI, machine learn
 
 Milestones & growth shows six roles as a staircase, followed by awards and education. All 12 milestones stay on the homepage. Use Experience for filtering and comparing entries.
 
-Connect search results to projects only through the technologies in the project records.
+Link disciplines to project examples. Keep individual tools separate from projects in records, cards, articles and search results.
 
 Dark is the default. Remember an explicit choice of theme. Verify both palettes, reduced motion, keyboard focus after Back, touch, enlarged text and missing media whenever the layout changes. Keep the disclosure decisions in the guide.

@@ -28,7 +28,7 @@ function EntryName({ item }: { item: Entry }) {
   )
 }
 
-function GroupProject({ slug }: { slug?: string }) {
+function GroupProject({ slug }: { slug: string }) {
   const project = projects.find(item => item.slug === slug)
   if (!project) return null
   return (
@@ -45,9 +45,9 @@ export function Directory({ kind, groups }: DirectoryProps) {
   const search = useRef<HTMLInputElement>(null)
   const term = query.trim().toLowerCase().replace(/\s+/g, ' ')
   const eligible = groups.filter(group => !category || group.category === category)
-  const exact = eligible.flatMap(group => group.items).find(item => item.name.toLowerCase() === term)
   // Only prefer R or C as a language if the selected category contains it.
-  const exactLanguage = kind === 'skill' && term.length === 1 && exact
+  const exactLanguage = kind === 'skill' && term.length === 1 &&
+    eligible.some(group => group.items.some(item => item.name.toLowerCase() === term))
   const matches = eligible
     .map(group => {
       if (!term || (term.length > 1 && group.category.toLowerCase().includes(term))) return group
@@ -60,9 +60,6 @@ export function Directory({ kind, groups }: DirectoryProps) {
     })
     .filter(group => group.items.length)
   const count = matches.reduce((sum, group) => sum + group.items.length, 0)
-  // Link SQL to its own projects even when MySQL and KSQL also match the query.
-  const technology = exact?.name ?? (count === 1 ? matches[0].items[0].name : undefined)
-  const related = technology ? projects.filter(project => project.technologies.includes(technology)) : []
 
   function clearSearch() {
     updateFilters({ q: '' })
@@ -111,7 +108,7 @@ export function Directory({ kind, groups }: DirectoryProps) {
           <div className="group-intro">
             <h2>{group.category}</h2>
             {group.description && <p>{group.description}</p>}
-            <GroupProject slug={group.project} />
+            {!term && group.project && <GroupProject slug={group.project} />}
           </div>
           <ul className={kind + '-list'}>
             {group.items.map(item => (
@@ -124,20 +121,6 @@ export function Directory({ kind, groups }: DirectoryProps) {
           </ul>
         </section>
       ))}
-      {related.length > 0 && (
-        <section className="directory-group related-work">
-          <h2>Projects using {technology}</h2>
-          <ul>
-            {related.map(project => (
-              <li key={project.slug}>
-                <PageLink className="text-link" to={'/projects/' + project.slug}>
-                  {project.title} <ArrowRight aria-hidden="true" />
-                </PageLink>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
       {!count && (
         <div className="empty-search">
           <h2>No matching {kind}s</h2>

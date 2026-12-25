@@ -14,8 +14,6 @@ export interface Project {
   work: string[]
   /** The system in four steps, without private detail. */
   flow: { name: string, detail: string }[]
-  /** The panels show the first four. */
-  technologies: string[]
 }
 
 export const projects: Project[] = [
@@ -40,7 +38,6 @@ export const projects: Project[] = [
       { name: 'Explain', detail: 'AI agents collect the context behind the alert.' },
       { name: 'Recover', detail: 'The alert closes once recovery is confirmed.' },
     ],
-    technologies: ['Python', 'LangChain', 'Azure AI', 'Kafka', 'Docker', 'Cloudflare'],
   },
   {
     slug: 'ai-assistants',
@@ -53,7 +50,7 @@ export const projects: Project[] = [
     work: [
       'Sent each request to a suitable model, based on how complex it is.',
       'Applied role-based access where the data is read, not only on the screen.',
-      'Helped introduce the Model Context Protocol, so approved AI tools connect in one standard way.',
+      'Helped standardize how approved AI tools connect to company systems.',
       'Linked user feedback to the exact response and trace, which makes quality problems easier to fix.',
       'Gave leads a clear view of AI adoption, usage and spending.',
       'Helped improve an assistant that answers customers’ payment questions.',
@@ -64,7 +61,6 @@ export const projects: Project[] = [
       { name: 'Check', detail: 'Only data within that person’s access is read.' },
       { name: 'Answer', detail: 'The answer keeps its trace, ready for feedback.' },
     ],
-    technologies: ['Python', 'LangChain', 'MCP', 'Azure AI', 'OpenAI', 'Langfuse'],
   },
   {
     slug: 'fraud-detection',
@@ -87,7 +83,6 @@ export const projects: Project[] = [
       { name: 'Explain', detail: 'Each score shows the signals behind it.' },
       { name: 'Decide', detail: 'An analyst reviews the highest risks first.' },
     ],
-    technologies: ['Python', 'Apache Flink', 'Kafka', 'Celery', 'Amazon Athena'],
   },
   {
     slug: 'data-streaming',
@@ -110,7 +105,6 @@ export const projects: Project[] = [
       { name: 'Store', detail: 'Lakehouse tables keep the full history.' },
       { name: 'Serve', detail: 'Dashboards, models and reports read their own copy.' },
     ],
-    technologies: ['Kafka', 'Apache Flink', 'KSQL', 'Apache Iceberg', 'Amazon Athena', 'Python', 'MySQL', 'Docker'],
   },
   {
     slug: 'reporting',
@@ -133,7 +127,6 @@ export const projects: Project[] = [
       { name: 'Show', detail: 'Dashboards move from the summary to the detail.' },
       { name: 'Act', detail: 'Teams find the cause and decide what to change.' },
     ],
-    technologies: ['Python', 'SQL', 'PHP', 'JavaScript', 'R', 'Amazon Athena'],
   },
   {
     slug: 'automation',
@@ -155,7 +148,6 @@ export const projects: Project[] = [
       { name: 'Check', detail: 'Rules and permissions are applied before anything runs.' },
       { name: 'Report', detail: 'People see each result and the exceptions.' },
     ],
-    technologies: ['Python', 'Celery', 'Codex', 'Claude', 'Cron'],
   },
   {
     slug: 'access-management',
@@ -176,7 +168,6 @@ export const projects: Project[] = [
       { name: 'Review', detail: 'The logs are ready for an audit.' },
       { name: 'Leave', detail: 'Access is taken away automatically.' },
     ],
-    technologies: ['PHP', 'MySQL', 'Linux', 'Gearman', 'Cron'],
   },
 ]
 
