@@ -1,12 +1,5 @@
 import { Download, Linkedin } from 'lucide-react'
 import { profile } from '@/data/profile'
-import { PageLink } from './PageLink'
-
-export function Brand() {
-  return (
-    <PageLink className="brand" to="/" aria-label={'BC, ' + profile.name + ' home'}>BC</PageLink>
-  )
-}
 
 export function ResumeLink({ className = 'text-link' }: { className?: string }) {
   return (

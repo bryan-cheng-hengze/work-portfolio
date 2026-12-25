@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { Growth } from '@/components/Growth'
 import { Hero } from '@/components/Hero'
 import { PageLink } from '@/components/PageLink'
-import { ProjectCard } from '@/components/ProjectCard'
+import { ProjectReel } from '@/components/ProjectReel'
 import { Statement } from '@/components/Statement'
 import { projects } from '@/data/projects'
 import { reveal } from '@/lib/motion'
@@ -20,11 +20,7 @@ export default function HomePage() {
               <PageLink to="/projects" className="text-link">All projects <ArrowRight aria-hidden="true" /></PageLink>
             </div>
           </div>
-          <div className="cards">
-            {projects.slice(0, 3).map((project, index) => (
-              <ProjectCard key={project.slug} project={project} heading="h3" wide={index === 0} order={index === 2 ? 1 : 0} />
-            ))}
-          </div>
+          <ProjectReel projects={projects.slice(0, 3)} />
         </section>
 
         <section className="wrap section home-about" aria-labelledby="about-title">

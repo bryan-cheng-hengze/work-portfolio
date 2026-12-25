@@ -11,12 +11,12 @@ Hiring teams and prospective clients should see who Bryan is, his current role, 
 
 ## Direction
 
-The opening screen holds the name, role and first actions beside a moving signal field, with the selected work already in view. Bryan does not want his photo to be the main attention, so it appears once, small, on About. The field comes from the drawing for the AIOps platform: steady traffic, then one flagged peak. The page slides over it on scroll.
+The opening should feel like the first shot of a film, professional and calm. Bryan found a line chart plain and boring, a mountain landscape unrelated to the work, and a scene of bank cards and payment gates too literal. From a set of rendered samples Bryan chose a blue wave of thin fins on white. It hints at signals and flow without drawing them. The wave moves with the mouse, in its direction and at its speed, by the real physics of water waves. Bryan also dropped orange, because it looked like another company’s brand, and the logo in the header. Scrolling takes the camera low over the wave, and then the page slides over it. Bryan does not want the photo to be the main attention, so it appears once, small, on About.
 
-The first three projects appear as full panels with animated drawings and one verified result each. A selected panel travels to the top of its article. Give clients a direct link to Public websites alongside All projects.
+The first three projects each fill the screen and stack over each other, with an animated drawing and one verified result each. Every page ends on a closing shot of the wave behind Get in touch. A selected panel travels to the top of its article. Give clients a direct link to Public websites alongside All projects.
 
 Milestones & growth shows six roles as a staircase, followed by awards and education. All 12 milestones stay on the homepage. Use Experience for filtering and comparing entries.
 
 Make the distinction between career totals and the selected directories explicit. Connect search results to projects only through the technologies in the project records.
 
-Dark is the default. Remember explicit choices for the theme and the paused field. Verify both palettes, reduced motion, keyboard focus after Back, touch, enlarged text and missing media whenever the layout changes. Keep the disclosure decisions in the guide.
+Dark is the default. Remember an explicit choice of theme. Verify both palettes, reduced motion, keyboard focus after Back, touch, enlarged text and missing media whenever the layout changes. Keep the disclosure decisions in the guide.

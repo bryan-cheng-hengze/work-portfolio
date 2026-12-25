@@ -2,10 +2,10 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useLocation } from 'react-router-dom'
 import * as Menu from '@radix-ui/react-dropdown-menu'
 import { ArrowDown, ChevronDown, Mail, Menu as MenuIcon, Moon, Sun, X } from 'lucide-react'
-import { mainLinks, moreLinks, primaryLinks } from '@/data/navbar'
+import { mainLinks, moreLinks } from '@/data/navbar'
 import { step } from '@/lib/motion'
 import { PageNavLink, SectionLink } from './PageLink'
-import { Brand, ResumeLink } from './ProfileLinks'
+import { ResumeLink } from './ProfileLinks'
 
 function DesktopMenu() {
   const { pathname } = useLocation()
@@ -25,7 +25,7 @@ function DesktopMenu() {
 
   return (
     <nav className="primary-nav" aria-label="Main">
-      {primaryLinks.map(({ label, to }) => <PageNavLink key={to} to={to}>{label}</PageNavLink>)}
+      {mainLinks.map(({ label, to }) => <PageNavLink key={to} to={to}>{label}</PageNavLink>)}
       <Menu.Root modal={false} open={open} onOpenChange={setOpen}>
         <Menu.Trigger ref={trigger} className="more-toggle" data-active={!!active}
           aria-label={active ? active.label + ', more pages' : undefined}>
@@ -89,7 +89,6 @@ function MobileMenu() {
         }}>
         <div className="sheet-inner">
           <div className="sheet-top">
-            <Brand />
             <button className="icon-link" aria-label="Close navigation" onClick={() => dialog.current?.close()}>
               <X aria-hidden="true" />
             </button>
@@ -132,7 +131,6 @@ export function Navbar({ dark, onToggle }: NavbarProps) {
       <span ref={start} className="page-start" aria-hidden="true" />
       <header className="masthead" data-scrolled={scrolled}>
         <div className="wrap masthead-inner">
-          <Brand />
           <DesktopMenu />
           <div className="header-actions">
             <button className="icon-link theme-toggle" onClick={onToggle}

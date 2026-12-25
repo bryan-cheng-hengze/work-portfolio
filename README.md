@@ -12,7 +12,7 @@ Run `npm ci` to install the locked dependencies, then `npm run dev` to start Vit
 
 ## Motion
 
-The moving field on the homepage is a canvas drawn by [signal.ts](src/lib/signal.ts). It stops off screen, when a visitor pauses it, and when the system asks for less motion. Everything else uses CSS and the browser’s view transitions, with the helpers in [motion.ts](src/lib/motion.ts). Browsers without a feature show the finished state.
+The homepage opens on a wave of thin fins that moves like water under the mouse. [wave.ts](src/scene/wave.ts) draws it live with WebGL 2, in a worker of its own, and [water.ts](src/scene/water.ts) calculates the water. It starts after the text, stops off screen and lowers its resolution on slower devices. A still image from `src/assets/scene` replaces it when the system asks for less motion or has no graphics chip. The [design guide](DESIGN.md#opening-scene) explains its parts and how to tune the water. Everything else uses CSS and the browser’s view transitions, with the helpers in [motion.ts](src/lib/motion.ts). Browsers without a feature show the finished state.
 
 ## Search and filters
 

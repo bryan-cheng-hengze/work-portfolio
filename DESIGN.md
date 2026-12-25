@@ -1,40 +1,38 @@
 ---
 name: Bryan Cheng Hengze
-description: A personal portfolio of AI, data and payment systems, built around one moving signal and animated line drawings.
+description: A personal portfolio of AI, data and payment systems, built around one cinematic wave that moves like water and animated line drawings.
 colors:
-  deep: '#0a0d11'
-  ground: '#0f1317'
-  surface: '#171c21'
-  raised: '#20272d'
-  line: '#242b32'
-  edge: '#36404a'
-  field-edge: '#66727d'
-  ink: '#f2f4f6'
-  body: '#bac2ca'
-  muted: '#929ca6'
-  signal: '#9db4c9'
-  accent: '#ff9667'
-  on-accent: '#1f0f07'
-  deep-light: '#e6ebef'
-  ground-light: '#f7f8f9'
-  surface-light: '#edf0f3'
+  deep: '#0b0e14'
+  ground: '#0f131b'
+  surface: '#171d28'
+  raised: '#1f2735'
+  line: '#232c3a'
+  edge: '#36425a'
+  field-edge: '#69768f'
+  ink: '#f3f6fb'
+  body: '#b7c0d0'
+  muted: '#919db2'
+  accent: '#8fb4ff'
+  on-accent: '#0a1833'
+  deep-light: '#f3f7fd'
+  ground-light: '#fbfcfe'
+  surface-light: '#edf3fc'
   raised-light: '#ffffff'
-  line-light: '#dde3e8'
-  edge-light: '#c3ccd4'
-  field-edge-light: '#7d8994'
-  ink-light: '#11161b'
-  body-light: '#414b55'
-  muted-light: '#59646f'
-  signal-light: '#54697d'
-  accent-light: '#ab3c0d'
+  line-light: '#dbe4f2'
+  edge-light: '#bccbe3'
+  field-edge-light: '#7383a3'
+  ink-light: '#0a1530'
+  body-light: '#42506e'
+  muted-light: '#566382'
+  accent-light: '#0d49cf'
   on-accent-light: '#ffffff'
 typography:
   name:
     fontFamily: '"Hanken Grotesk Variable", system-ui, sans-serif'
-    fontSize: clamp(3.25rem, 1.35rem + 5.9vw, 7.125rem)
-    fontWeight: 560
+    fontSize: min(var(--frame-width) / 12.3, 16svh)
+    fontWeight: 540
     lineHeight: .94
-    letterSpacing: '-.055em'
+    letterSpacing: '-.045em'
   page:
     fontFamily: '"Hanken Grotesk Variable", system-ui, sans-serif'
     fontSize: clamp(min(2.625rem, 18vw), 1.6rem + 4.6vw, 5.5rem)
@@ -68,7 +66,7 @@ rounded:
   tile: .875rem
   control: 99rem
 spacing:
-  frame: min(80rem, 100% - 2 * clamp(20px, 5vw, 64px))
+  frame: min(max(80rem, 64vw), 100% - 2 * clamp(20px, 5vw, 64px))
   header-height: clamp(64px, 4.5rem, 88px)
   section: clamp(4.5rem, 3rem + 6vw, 8.5rem)
   target: clamp(44px, 2.75rem, 56px)
@@ -111,55 +109,66 @@ components:
 
 **Creative north star**
 
-“The signal”
+“The wave”
 
-Bryan’s work finds the one unusual event in a steady stream of payments. The homepage opens on that idea: rows of calm traffic move beside his name, a peak rises, and it is picked out in orange. The same orange marks every first action, active state and highlight on the site.
+The homepage opens on a wide wave made of thin blue and white fins. It is calm, and it hints at Bryan’s field without drawing it: many separate signals that move as one. The mouse pushes through the wave like a hand through water, and the wave answers with real physics. The same blue marks every first action, active state and highlight on the site.
 
 **Key characteristics**
 
-- The name, role and first actions open the page, with the selected work already in view.
-- Each project is a full panel with its own color and an animated line drawing.
+- The name stands large beside a live scene that fills the first screen.
+- The wave moves with the mouse: a broad swell rolls ahead of it and carries on.
+- Each selected project fills the screen, and the next one slides over it.
+- Every page ends on a closing shot of the same wave.
 - Bryan’s promotions form a staircase that visitors can step through.
 
 ## Colors
 
-Dark mode is the default. It uses cool near-black grounds: `deep` behind the introduction and the footer, `ground` for the page and `surface` for quiet blocks. Light mode uses cool off-white values in the same roles. The choice is saved on the device.
+Dark mode is the default. It uses blue-black values: `deep` behind the introduction and the footer, `ground` for the page and `surface` for quiet blocks. Light mode uses blue-tinted whites in the same roles. The choice is saved on the device. Printed pages always use the light colors. Avoid orange, which reads as another company’s brand.
 
 **Accent**
 
-Orange is the only accent. Use it for the first action on a page, the active state, focus and the flagged peak. It becomes a dark rust in light mode so that text keeps its contrast.
+Blue is the only accent. Use it for the first action on a page, the active state and focus. It is deep in light mode and pale in dark mode, so that text keeps its contrast. Highlights in the scene are sky blue too, because white light on blue looks purple.
 
 **Project panels**
 
-A panel keeps its own colors in both themes: blue for AIOps, umber for streaming, green for reporting and violet for access control. Set them with `data-project` in [App.css](src/App.css). `--panel` is the ground, `--panel-ink` the lines and supporting text, `--panel-mid` the fine lines and `--panel-hot` the highlight.
+A panel keeps its own blue in both themes: royal for AIOps, cobalt for streaming, navy for reporting and petrol for access control. Set them with `data-project` in [App.css](src/App.css). `--panel` is the ground, `--panel-ink` the lines and supporting text, `--panel-mid` the fine lines and `--panel-hot` the highlight, which also lights the panel from behind the drawing.
+
+**The scene**
+
+The scene has its own day and night colors at the top of [wave.ts](src/scene/wave.ts). They run from the lowest fins to the highest. The scene fades to `deep` behind the words, and the menu gets a shade when scrolling brings the wave behind it.
 
 ## Typography
 
 Hanken Grotesk sets everything, from the name to the form labels. Weight, size and spacing carry the hierarchy. Keep headings at 560 and tighten the letter spacing as they grow.
 
-[index.html](index.html) preloads the one font file. Sizes are in rem, so they follow the visitor’s text setting. The largest styles also have a limit in vw, which keeps “Cheng Hengze” and “Experience” whole at 200% on a phone.
+[index.html](index.html) preloads the one font file. Sizes are in rem, so they follow the visitor’s text setting. Page titles also have a limit in vw, which keeps “Experience” whole at 200% on a phone. The name on the homepage takes two lines and is sized from the frame and the height of the screen.
 
 ## Layout
 
-Center an 80rem frame with side margins of at least 20px. Space sections with `--section`. The layout follows the width of `#root` through container queries, so enlarged text moves to a simpler layout too.
+Center an 80rem frame with side margins of at least 20px. On screens wider than 2000px the frame grows to 64% of the width. Space sections with `--section`. The layout follows the width of `#root` through container queries, so enlarged text moves to a simpler layout too.
 
 | Container width | Change |
 | --- | --- |
-| 64rem and below | Section introductions sit above their content. The tool list has two columns. |
-| 48rem and below | Navigation moves into a sheet. The signal field moves below the text. Project panels stack. The career chart keeps its steps and shows its titles below. |
+| 64rem and below | Section introductions sit above their content. The homepage actions sit below the introduction. The tool list has two columns. |
+| 48rem and below | Navigation moves into a sheet. Project panels stack and scroll normally. The career chart keeps its steps and shows its titles below. |
 | 36rem and below | Skill and tool lists use one column. Filters fill the row. |
 | 22rem and below | Skill rows, recognition and filters wrap for enlarged text. |
 
-The introduction stays pinned while the page slides over it. When it is taller than the screen, it scrolls to its end first.
+The introduction fills the screen and stays pinned. The first 45% of a screen of scrolling moves the camera, and then the page slides over it. When the introduction is taller than the screen, it scrolls to its end first.
+
+The selected projects stick below the header and stack. Screens shorter than 38rem show them in a normal column.
 
 ## Motion
 
-Every movement explains something. Most of it is CSS. Scripts only draw the signal field and mark what has entered the screen.
+Every movement explains something. Most of it is CSS. Scripts only draw the scene and mark what has entered the screen.
 
 | Movement | What it tells the visitor | Timing |
 | --- | --- | --- |
-| Signal field | Steady traffic, then one flagged peak. It follows a mouse. | A new peak every 6.5s |
-| Opening sequence | Where to look: name, role, actions. | .9s, staggered by 80–90ms |
+| Opening scene | The wave rises from the left and then sways. The camera leans towards the mouse. | Rises in 3.4s |
+| Water | The wave answers the visitor. It follows the direction and speed of the mouse or a finger. | Settles in about 4s |
+| Camera | Scrolling takes the camera low over the wave and leads to the work. | Follows the scroll |
+| Opening sequence | Where to look: the light crosses the name, then the role and actions arrive. | Name 2.6s, the rest from 1.1s |
+| Project stack | One project ends and the next begins. | Follows the scroll |
 | Scroll entrances | New content has arrived. Plays once. | .8s |
 | Statement | Words brighten as they are read. | Follows the scroll |
 | Career staircase | Each promotion builds on the one before. | 1.5s in total |
@@ -172,8 +181,9 @@ Use `--out` for arrivals and `--in-out` for the theme change. Animate opacity, t
 
 **Rules**
 
-- With reduced motion, everything appears at once and the field shows one settled frame.
-- The field has a pause button, remembers it, and stops when it is off screen.
+- With reduced motion, everything appears at once. A still image takes the place of the scene, and the page scrolls normally.
+- The scene stops when it is off screen. It has no pause button; the system’s reduced motion setting turns it off.
+- Without a graphics chip, or if the scene fails, the same still image appears.
 - Going Back shows the page as it was left. Entrances do not replay.
 - Content stays visible without scripts and in print.
 
@@ -185,9 +195,31 @@ Use three radii. Panels and large blocks use `panel`, fields and icon tiles use 
 
 ## Components
 
+### Opening scene
+
+[wave.ts](src/scene/wave.ts) draws 128 thin fins with WebGL 2 and no library. Their tops follow one shape, which sways around the view that Bryan chose. [gl.ts](src/scene/gl.ts) holds the camera, lamps and color finish. [scene.ts](src/scene/scene.ts) keeps the time, the scroll and the mouse. [worker.ts](src/scene/worker.ts) draws it away from the page’s own thread, so it can’t slow down the text or controls. [OpeningScene.tsx](src/scene/OpeningScene.tsx) tells the worker about scroll, mouse, touch and theme.
+
+It starts after the text and lowers its resolution when frames run late. Screen readers skip it, because it is decoration.
+
+**Water**
+
+[water.ts](src/scene/water.ts) moves the wave under the mouse. It follows the linear theory of water waves, with lengths in meters and the gravity of Earth:
+
+- The mouse pushes a broad paddle that stands across the way it goes. So it raises one long, round swell instead of a peak. The paddle has momentum, as if a spring pulled it along. Water rises where it arrives and falls where it was, so the amount of water stays the same.
+- Long waves travel faster than short ones. The swell rolls on after the mouse stops, and smaller waves follow it.
+- Water that rises has come together from both sides, so the fins also move sideways.
+- A mouse at rest draws the water up a little, as the moon raises the tide. When it leaves, that water falls and ripples out.
+- Friction calms the water, and thick water calms short ripples first.
+
+Change its character with the constants at the top of the file. `lift` sets how high the swell is, `wide` and `thick` how broad it is, and `friction` how long it lasts. A small `thick` makes the crest pointed, which Bryan did not like. Each wave has an exact solution, so any values stay stable at any frame rate. `swell` in [wave.ts](src/scene/wave.ts) exists twice, in the shader and in TypeScript, to find the spot under the mouse. Change both together.
+
+**Still images**
+
+The images in `src/assets/scene` are frames of the same scene. The wide and tall ones replace it when it can’t run. The closing ones sit behind Get in touch: 3840 pixels wide for sharp and 4K screens, 1920 for plain ones and a tall crop for phones. The browser downloads only the one it needs. Export them again after changing the shape, light or colors. Render them at least that large and save them as AVIF, because an enlarged image looks soft beside the text.
+
 ### Navigation and contact
 
-Projects, Experience and About stay in the header. More opens Skills, Tools and Roadmap. A marker slides to the current page. On phones, a sheet lists every page with contact and résumé actions. Escape closes a menu and returns focus to its button.
+Home, Projects, Experience and About stay in the header. There is no logo, so Home is the way back. More opens Skills, Tools and Roadmap. A marker slides to the current page. On phones, a sheet lists every page with contact and résumé actions. Escape closes a menu and returns focus to its button.
 
 Use one label for each action: “Explore work”, “Get in touch” and “Résumé”. The email address, with a copy button, is in the footer of every page. When copying is blocked, the address is selected instead.
 
@@ -236,5 +268,7 @@ Brand icons are vendored from Simple Icons in [brand-icons.ts](src/data/brand-ic
 - Add a second accent color or another typeface.
 - Invent screenshots, metrics, client claims or technical details.
 - Put a photo of Bryan on the homepage or in the link preview image.
+- Let the wave pass at full strength behind text.
+- Use orange, or white highlights that turn the blue purple.
 - Hide dates, actions or results until hover.
 - Add movement that has no meaning, or a scroll listener.

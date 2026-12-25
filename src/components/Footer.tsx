@@ -1,10 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
+import day from '@/assets/scene/day-closing-1920.avif'
+import dayLarge from '@/assets/scene/day-closing-3840.avif'
+import dayTall from '@/assets/scene/day-closing-tall.avif'
+import night from '@/assets/scene/night-closing-1920.avif'
+import nightLarge from '@/assets/scene/night-closing-3840.avif'
+import nightTall from '@/assets/scene/night-closing-tall.avif'
 import { profile } from '@/data/profile'
 import { reveal } from '@/lib/motion'
 import { SectionLink } from './PageLink'
 import { ResumeLink } from './ProfileLinks'
 
+const closings = [
+  { theme: 'night', small: night, large: nightLarge, tall: nightTall },
+  { theme: 'day', small: day, large: dayLarge, tall: dayTall },
+]
 const channels = [
   { name: 'GitHub', href: profile.github },
   { name: 'LinkedIn', href: profile.linkedin },
@@ -46,7 +56,18 @@ function EmailLink() {
 export function Footer() {
   return (
     <footer id="contact" className="site-footer" tabIndex={-1} aria-labelledby="contact-title">
-      <div className="wrap">
+      <div className="closing" aria-hidden="true">
+        {/* The hidden one of the two is never downloaded. */}
+        {closings.map(({ theme, small, large, tall }) => (
+          <picture className={theme} key={theme}>
+            <source media="(max-aspect-ratio: 5/8)" srcSet={tall} />
+            {/* The picture covers the footer, so a high footer needs a wider one. */}
+            <img src={small} srcSet={`${small} 1920w, ${large} 3840w`} sizes="max(100vw, min(178vh, 103rem))"
+              alt="" loading="lazy" decoding="async" />
+          </picture>
+        ))}
+      </div>
+      <div className="wrap closing-text">
         <div className="contact" {...reveal()}>
           <div>
             <h2 id="contact-title">Get in touch</h2>

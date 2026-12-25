@@ -1,0 +1,98 @@
+import { Scene } from './scene'
+
+/** What the page tells the scene. Later messages hold only what changed. */
+export interface View {
+  width: number
+  height: number
+  ratio: number
+  light: boolean
+  /** The scene is on screen. */
+  visible: boolean
+  /** The visitor has seen the opening, or arrived further down the page. */
+  opened: boolean
+  progress: number
+  /** Where the mouse or a finger is over the scene, if it is. */
+  pointer: { x: number, y: number } | null
+}
+export type SceneMessage = Partial<View> & { canvas?: OffscreenCanvas }
+export type SceneReply = 'ready' | 'failed'
+
+const reply = (message: SceneReply) => self.postMessage(message)
+
+const view: View = {
+  width: 1, height: 1, ratio: 1, light: false, visible: true, opened: false,
+  progress: 0, pointer: null,
+}
+let scene: Scene | undefined
+let frame = 0
+let last = 0
+
+// Frame times decide the resolution. A display that is slow for another reason,
+// such as a power-saving mode, keeps the quality it has.
+let count = 0
+let spent = 0
+let before = 0
+function measure(elapsed: number) {
+  if (scene!.time < 1.2 || elapsed > .25) return
+  count++
+  spent += elapsed
+  if (count < 45) return
+  const pace = spent / count
+  count = spent = 0
+  if (pace < .021 || (before && pace > before * .9)) return
+  before = scene!.simplify() ? pace : Infinity
+}
+
+function tick(now: number) {
+  frame = requestAnimationFrame(tick)
+  const elapsed = (now - last) / 1000
+  // Sixty frames each second are enough, also on faster displays.
+  if (elapsed < .01) return
+  last = now
+  // A background tab can return after minutes. Continue from where it was.
+  scene!.advance(Math.min(elapsed, .05))
+  measure(elapsed)
+}
+
+function show() {
+  if (!scene) return
+  scene.light = view.light
+  scene.progress = view.progress
+  scene.pointer = view.pointer
+  if (view.visible && !frame) {
+    last = performance.now()
+    frame = requestAnimationFrame(tick)
+  } else if (!view.visible && frame) {
+    cancelAnimationFrame(frame)
+    frame = 0
+  }
+}
+
+async function start(canvas: OffscreenCanvas) {
+  canvas.addEventListener('webglcontextlost', () => {
+    cancelAnimationFrame(frame)
+    reply('failed')
+  })
+  try {
+    const built = new Scene(canvas)
+    await built.compile()
+    built.light = view.light
+    built.progress = view.progress
+    if (view.opened) built.seek()
+    built.resize(view.width, view.height, view.ratio)
+    scene = built
+    show()
+    reply('ready')
+  } catch (error) {
+    console.debug(error)
+    reply('failed')
+  }
+}
+
+self.onmessage = ({ data: { canvas, ...change } }: MessageEvent<SceneMessage>) => {
+  Object.assign(view, change)
+  if (canvas) return void start(canvas)
+  if (change.width) scene?.resize(view.width, view.height, view.ratio)
+  show()
+  if (change.light !== undefined) scene?.draw()
+}
