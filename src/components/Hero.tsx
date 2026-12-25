@@ -22,7 +22,7 @@ export function Hero() {
   useEffect(() => {
     const node = hero.current!
     // Lets an introduction taller than the screen scroll to its end before it is covered.
-    const size = new ResizeObserver(() => node.style.setProperty('--hero-height', node.offsetHeight + 'px'))
+    const size = new ResizeObserver(([entry]) => node.style.setProperty('--hero-height', entry.contentRect.height + 'px'))
     size.observe(node)
     return () => size.disconnect()
   }, [])
@@ -32,7 +32,7 @@ export function Hero() {
   }
 
   return (
-    <>
+    <div className="opening">
       <div className="hero-space" aria-hidden="true" />
       <section ref={hero} className="hero" data-live={live || undefined} aria-labelledby="name" onFocusCapture={focus}>
         {live
@@ -51,6 +51,6 @@ export function Hero() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }

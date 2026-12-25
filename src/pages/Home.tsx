@@ -15,7 +15,7 @@ export default function HomePage() {
       <Hero />
       <div className="cover-sheet">
         <section className="wrap section" id="work" tabIndex={-1} aria-labelledby="selected-title">
-          <div className="section-head" {...reveal()}>
+          <div className="section-head">
             <h2 id="selected-title">Selected work</h2>
             <div className="section-links">
               <PageLink to="/projects#websites" className="text-link">Public websites <ArrowRight aria-hidden="true" /></PageLink>

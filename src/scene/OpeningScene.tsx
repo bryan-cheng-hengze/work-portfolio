@@ -6,10 +6,23 @@ interface Props {
   onFail: () => void
 }
 
-const clamp = (value: number) => Math.min(1, Math.max(0, value))
+const scrollTimeline = CSS.supports(
+  '(timeline-scope: --intro) and (view-timeline: --intro) and (animation-range: contain 0% exit 50%)',
+)
 
-/** The live scene behind the introduction. A worker draws it, so that it never
-    holds up the page. */
+// About one update per 2–3 pixels on a phone. Extending the bottom of the
+// observer lets it see movement even while the marker fills the screen.
+const thresholds = Array.from({ length: 513 }, (_, index) => index / 512)
+
+function camera(rect: DOMRectReadOnly) {
+  // The top passes the viewport when the introduction fits. The move ends
+  // when the next section, at the bottom of the marker, covers half the view.
+  const distance = rect.height - window.innerHeight / 2
+  const progress = distance > 0 ? Math.max(0, Math.min(1, -rect.top / distance)) : 0
+  return { progress, visible: rect.bottom > 0 }
+}
+
+/** The worker draws the wave. The page sends changes in view and input. */
 export function OpeningScene({ onFail }: Props) {
   const place = useRef<HTMLDivElement>(null)
   const fail = useRef(onFail)
@@ -22,47 +35,34 @@ export function OpeningScene({ onFail }: Props) {
   useEffect(() => {
     const holder = place.current!
     const hero = holder.closest('section')!
-    const sheet = hero.nextElementSibling as HTMLElement
+    const marker = hero.previousElementSibling!
     const root = document.documentElement
     const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
     const tell = (change: SceneMessage) => worker.postMessage(change)
     // A canvas can move to a worker only once, so each start needs a new one.
     const canvas = document.createElement('canvas')
     holder.prepend(canvas)
-    let frame = 0
-    let progress = 0
 
     const isLight = () => root.classList.contains('light')
-    const measure = () => ({
-      width: holder.clientWidth, height: holder.clientHeight, ratio: window.devicePixelRatio || 1,
+    let dimensions = { width: holder.clientWidth, height: holder.clientHeight, ratio: window.devicePixelRatio }
+    const size = new ResizeObserver(([entry]) => {
+      const width = Math.round(entry.contentRect.width)
+      const height = Math.round(entry.contentRect.height)
+      const ratio = window.devicePixelRatio
+      // Resetting the drawing buffer is expensive, even for an identical size.
+      if (dimensions.width === width && dimensions.height === height && dimensions.ratio === ratio) return
+      dimensions = { width, height, ratio }
+      tell(dimensions)
     })
 
-    // The camera moves until the page has covered half of the scene.
-    function follow() {
-      const { innerHeight: height } = window
-      const hold = parseFloat(getComputedStyle(sheet).marginTop)
-      const reached = clamp((height + hold - sheet.getBoundingClientRect().top) / (hold + height * .5))
-      if (reached === progress) return
-      progress = reached
-      hero.style.setProperty('--away', progress.toFixed(4))
-      tell({ progress })
-    }
-    function watch() {
-      frame = requestAnimationFrame(watch)
-      follow()
-    }
-    function rest() {
-      cancelAnimationFrame(frame)
-      frame = 0
-    }
-
-    // The hero stays pinned beneath the page. Watch the space it covers instead.
-    const view = new IntersectionObserver(([{ isIntersecting: visible }]) => {
-      tell({ visible })
-      if (visible && !frame) watch()
-      else if (!visible) rest()
-    })
-    const size = new ResizeObserver(() => tell(measure()))
+    let current = camera(marker.getBoundingClientRect())
+    const view = new IntersectionObserver(entries => {
+      const next = camera(entries[entries.length - 1].boundingClientRect)
+      if (next.progress === current.progress && next.visible === current.visible) return
+      if (!scrollTimeline) hero.style.setProperty('--away', String(next.progress))
+      current = next
+      tell(next)
+    }, { rootMargin: '0px 0px 99999px', threshold: thresholds })
     const theme = new MutationObserver(() => tell({ light: isLight() }))
     // The wave moves under the mouse, and under a finger that scrolls the page.
     const listening = new AbortController()
@@ -79,13 +79,13 @@ export function OpeningScene({ onFail }: Props) {
       else fail.current()
     }
 
-    follow()
+    if (!scrollTimeline) hero.style.setProperty('--away', String(current.progress))
     const opened = root.dataset.arrival === 'back' || window.scrollY > innerHeight * .5
     const surface = canvas.transferControlToOffscreen()
     worker.postMessage({
-      canvas: surface, ...measure(), light: isLight(), opened, progress,
+      canvas: surface, ...dimensions, light: isLight(), opened, ...current,
     } satisfies SceneMessage, [surface])
-    view.observe(hero.previousElementSibling!)
+    view.observe(marker)
     size.observe(holder)
     theme.observe(root, { attributeFilter: ['class'] })
     // Browsers stop pointer events when a finger starts to scroll, but touch events go on.
@@ -97,7 +97,6 @@ export function OpeningScene({ onFail }: Props) {
     hero.addEventListener('touchcancel', leave, listener)
 
     return () => {
-      rest()
       worker.terminate()
       canvas.remove()
       view.disconnect()

@@ -250,12 +250,24 @@ const drawings: Partial<Record<string, () => ReactNode>> = {
   automation: Automation,
 }
 
+// Moving dashes repaint the drawing on every frame. Keep their place when a
+// diagram leaves the screen, including the small versions on the homepage.
+const playback = new IntersectionObserver(entries => {
+  for (const entry of entries) entry.target.toggleAttribute('data-playing', entry.isIntersecting)
+})
+
+function watchPlayback(svg: SVGSVGElement | null) {
+  if (!svg?.querySelector('.event')) return
+  playback.observe(svg)
+  return () => playback.unobserve(svg)
+}
+
 /** A concept drawing, not a screenshot. The text beside it carries the meaning. */
 export function ProjectArt({ slug }: { slug: string }) {
   const Drawing = drawings[slug]
   if (!Drawing) return null
   return (
-    <svg className="art" viewBox="0 0 800 440" aria-hidden="true">
+    <svg ref={watchPlayback} className="art" viewBox="0 0 800 440" aria-hidden="true">
       <Drawing />
     </svg>
   )

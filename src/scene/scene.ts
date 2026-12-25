@@ -65,8 +65,8 @@ export class Scene {
     const ease = 1 - Math.exp(-elapsed * 2.6)
     this.lean.x += ((this.pointer?.x ?? 0) - this.lean.x) * ease
     this.lean.y += ((this.pointer?.y ?? 0) - this.lean.y) * ease
-    // Scrolling moves the camera at once, with a little weight behind it.
-    this.travel += (this.progress - this.travel) * (1 - Math.exp(-elapsed * 9))
+    // Smooth small input steps without letting the camera trail behind a swipe.
+    this.travel += (this.progress - this.travel) * (1 - Math.exp(-elapsed * 30))
     this.wave.advance(elapsed, this.moment, this.pointer)
     this.draw()
   }

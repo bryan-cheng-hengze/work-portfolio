@@ -102,18 +102,36 @@ html:has(.nav-sheet[open]) { overflow: hidden; }
 .nav-sheet .sheet-secondary a:not([aria-current]) { color: var(--body); }
 .sheet-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: auto; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
 
-/* Introduction. A scene fills the screen and stays pinned. Scrolling first moves
-   its camera, for the length of --hold, and then the page slides over it. */
+/* The extra screen lets the introduction stick just until the work covers it.
+   The negative margin puts the work at the start of that screen. */
 #top:has(.hero) .page-start { height: calc(100svh + var(--hold, 0px) - var(--header-height)); }
-#top:has(.hero[data-live]) { --hold: 45svh; }
-.hero-space { position: absolute; top: 0; width: 1px; height: calc(100svh + var(--hold, 0px)); }
+/* Give the text a short head start so the work follows the first swipe. */
+#top:has(.hero[data-live]) { --hold: 12svh; }
+.opening {
+  position: relative;
+  margin-top: calc(var(--header-height) * -1);
+  margin-bottom: -100lvh;
+}
+.opening::after {
+  content: "";
+  display: block;
+  height: calc(100lvh + var(--hold, 0px));
+  pointer-events: none;
+}
+/* A non-sticky marker from the start of the camera move to the top of the work. */
+.hero-space {
+  position: absolute;
+  bottom: 100lvh;
+  width: 1px;
+  height: calc(100dvh + var(--hold, 0px));
+  pointer-events: none;
+}
 .hero {
   position: sticky;
   top: min(0px, 100lvh - var(--hero-height, 100lvh));
   display: grid;
   /* The scene also fills the area behind a phone's browser bars. */
   min-height: 100lvh;
-  margin-top: calc(var(--header-height) * -1);
   overflow: clip;
   background: var(--deep);
 }
@@ -148,6 +166,26 @@ html:has(.nav-sheet[open]) { overflow: hidden; }
   opacity: calc(1 - var(--away, 0) * 2.6);
   translate: 0 calc(var(--away, 0) * -18svh);
 }
+/* The marker fills the viewport once the last line of the introduction fits.
+   Follow it until the work has covered half the screen, even after rotation. */
+@supports (timeline-scope: --intro) and (view-timeline: --intro) and (animation-range: contain 0% exit 50%) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .opening { timeline-scope: --intro; }
+    .hero-space { view-timeline: --intro; view-timeline-inset: 0; }
+    .hero[data-live] .hero-inner, .hero[data-live] .scene::after {
+      animation: leave-intro linear both;
+      animation-timeline: --intro;
+      animation-range: contain 0% exit 50%;
+    }
+    .hero[data-live] .scene::after { animation-name: shade-menu; }
+  }
+}
+@keyframes leave-intro {
+  from { opacity: 1; translate: 0 0; }
+  38.46% { opacity: 0; }
+  to { opacity: 0; translate: 0 -18svh; }
+}
+@keyframes shade-menu { from { opacity: 0; } 25%, to { opacity: 1; } }
 /* A shade as tall as the text keeps it clear of the picture behind it. */
 .closing-text::before {
   content: "";
@@ -189,7 +227,6 @@ html:has(.nav-sheet[open]) { overflow: hidden; }
 .cover-sheet {
   position: relative;
   z-index: 1;
-  margin-top: var(--hold, 0px);
   border-radius: var(--panel-radius) var(--panel-radius) 0 0;
   background: var(--ground);
   box-shadow: 0 -1px 0 var(--line);
@@ -348,7 +385,7 @@ html:has(.nav-sheet[open]) { overflow: hidden; }
       .halo { transform: scale(1.35); }
       .sheet-group { transform: translateY(calc((var(--order) - 1) * 16px)); }
       .panel-group { transform: translate(calc((var(--order) - 2) * 9px), calc((var(--order) - 2) * 2px)); }
-      .event { animation-play-state: running; }
+      .art[data-playing] .event { animation-play-state: running; }
     }
     .panel-arrow svg { transition: translate .4s var(--out); }
     .panel:has(.panel-link:hover) .panel-arrow svg { translate: .1rem -.1rem; }
@@ -356,7 +393,8 @@ html:has(.nav-sheet[open]) { overflow: hidden; }
   }
   /* Without a pointer, let the events run once as the drawing arrives. */
   @media (hover: none) {
-    .event { animation: travel 2.2s 2 both cubic-bezier(.3, .2, .6, 1); }
+    .event { animation: travel 2.2s 2 both cubic-bezier(.3, .2, .6, 1) paused; }
+    .art[data-playing] .event { animation-play-state: running; }
     .card:not([data-shown]) .event { animation: none; }
   }
 }
@@ -957,6 +995,7 @@ a.entry-name svg { width: .95em; height: .95em; stroke-width: 1.8; color: var(--
   .career-path ol > li { break-inside: avoid; }
   .career-path .event-toggle { display: none; }
   .masthead, .scene, .closing, .skip-link { display: none; }
-  .hero { position: static; min-height: 0; margin: 0; }
-  .cover-sheet { margin-top: 0; }
+  .opening { margin: 0; }
+  .opening::after, .hero-space { display: none; }
+  .hero { position: static; min-height: 0; }
 }

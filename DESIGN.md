@@ -154,7 +154,7 @@ Center an 80rem frame with side margins of at least 20px. On screens wider than 
 | 36rem and below | Skill and tool lists use one column. The disciplines become a list with thumbnails. Filters fill the row. |
 | 22rem and below | Facts, steps, recognition and filters wrap for enlarged text. The thumbnails go. |
 
-The introduction fills the screen and stays pinned. The first 45% of a screen of scrolling moves the camera, and then the page slides over it. When the introduction is taller than the screen, it scrolls to its end first.
+The introduction fills the screen and stays pinned until the work covers it. The camera starts moving with the scroll. After 12% of a screen, Selected work slides over the wave with its heading already visible. When the introduction is taller than the screen, it scrolls to its end first.
 
 The selected projects stick below the header and stack. Screens shorter than 38rem show them in a normal column.
 
@@ -198,7 +198,9 @@ Use three radii. Panels and large blocks use `panel`, fields and icon tiles use 
 
 ### Opening scene
 
-[wave.ts](src/scene/wave.ts) draws 128 thin fins with WebGL 2 and no library. Their tops follow one shape, which sways around the view that Bryan chose. [gl.ts](src/scene/gl.ts) holds the camera, lamps and color finish. [scene.ts](src/scene/scene.ts) keeps the time, the scroll and the mouse. [worker.ts](src/scene/worker.ts) draws it away from the page’s own thread, so it can’t slow down the text or controls. [OpeningScene.tsx](src/scene/OpeningScene.tsx) tells the worker about scroll, mouse, touch and theme.
+[wave.ts](src/scene/wave.ts) draws 128 thin fins with WebGL 2 and no library. Their tops follow one shape, which sways around the view that Bryan chose. [gl.ts](src/scene/gl.ts) holds the camera, lamps and color finish. [scene.ts](src/scene/scene.ts) keeps the time, the scroll and the mouse. [worker.ts](src/scene/worker.ts) draws the wave on a separate thread.
+
+The top of `.hero-space` marks the start of the camera move and its bottom lines up with Selected work. A CSS view timeline follows this marker to fade the text and shade the menu. [OpeningScene.tsx](src/scene/OpeningScene.tsx) observes the same marker to update the camera and handles the fade in browsers without view timelines.
 
 It starts after the text and lowers its resolution when frames run late. Screen readers skip it, because it is decoration.
 
