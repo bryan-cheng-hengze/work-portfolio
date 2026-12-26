@@ -66,6 +66,19 @@ export function OpeningScene({ onFail }: Props) {
       current = next
       tell(next)
     }, { rootMargin: '0px 0px 99999px', threshold: thresholds })
+    // The wave rests while nobody can see it, and is ready again one screen before it comes into view.
+    // A short wait keeps quick tab switches free of work.
+    let near = true
+    let wait = 0
+    function rest() {
+      clearTimeout(wait)
+      if (near && !document.hidden) tell({ resting: false })
+      else wait = window.setTimeout(tell, 2000, { resting: true })
+    }
+    const reach = new IntersectionObserver(([entry]) => {
+      near = entry.isIntersecting
+      rest()
+    }, { rootMargin: '100% 0px' })
     const theme = new MutationObserver(() => tell({ light: isLight() }))
     // The wave moves under the mouse, and under a finger that scrolls the page.
     const listening = new AbortController()
@@ -86,11 +99,20 @@ export function OpeningScene({ onFail }: Props) {
     const opened = root.dataset.arrival === 'back' || window.scrollY > innerHeight * .5
     const surface = canvas.transferControlToOffscreen()
     worker.postMessage({
-      canvas: surface, ...dimensions, light: isLight(), opened, ...current,
+      canvas: surface, ...dimensions, light: isLight(), resting: document.hidden, opened, ...current,
     } satisfies SceneMessage, [surface])
     view.observe(marker)
+    reach.observe(marker)
     size.observe(holder)
     theme.observe(root, { attributeFilter: ['class'] })
+    document.addEventListener('visibilitychange', rest, listener)
+    // The browser can keep a page that the visitor left, and the worker would go on drawing there.
+    // It holds the full picture, because the browser can stop the worker before a small one is drawn.
+    window.addEventListener('pagehide', () => tell({ visible: false }), listener)
+    window.addEventListener('pageshow', () => {
+      rest()
+      tell({ visible: current.visible })
+    }, listener)
     // Browsers stop pointer events when a finger starts to scroll, but touch events go on.
     hero.addEventListener('pointermove', event => { if (event.pointerType !== 'touch') point(event) }, listener)
     hero.addEventListener('pointerleave', event => { if (event.pointerType !== 'touch') leave() }, listener)
@@ -103,6 +125,8 @@ export function OpeningScene({ onFail }: Props) {
       worker.terminate()
       canvas.remove()
       view.disconnect()
+      reach.disconnect()
+      clearTimeout(wait)
       size.disconnect()
       theme.disconnect()
       listening.abort()

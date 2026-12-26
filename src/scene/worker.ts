@@ -10,6 +10,8 @@ export interface View {
   visible: boolean
   /** The page covers all of it but the sky, where nothing moves. */
   still: boolean
+  /** Nobody can see it for now: it is far off screen, or in a hidden tab. */
+  resting: boolean
   /** The visitor has seen the opening, or arrived further down the page. */
   opened: boolean
   progress: number
@@ -22,7 +24,7 @@ export type SceneReply = 'ready' | 'failed'
 const reply = (message: SceneReply) => self.postMessage(message)
 
 const view: View = {
-  width: 1, height: 1, ratio: 1, light: false, visible: true, still: false, opened: false,
+  width: 1, height: 1, ratio: 1, light: false, visible: true, still: false, resting: false, opened: false,
   progress: 0, pointer: null,
 }
 let scene: Scene | undefined
@@ -67,10 +69,15 @@ function show() {
   scene.light = view.light
   scene.progress = view.progress
   scene.pointer = view.pointer
-  if (view.visible && !frame) {
+  if (scene.resting !== view.resting) {
+    scene.resting = view.resting
+    scene.resize(view.width, view.height, view.ratio)
+  }
+  const seen = view.visible && !view.resting
+  if (seen && !frame) {
     last = performance.now()
     frame = requestAnimationFrame(tick)
-  } else if (!view.visible) stop()
+  } else if (!seen) stop()
 }
 
 async function start(canvas: OffscreenCanvas) {
@@ -83,6 +90,7 @@ async function start(canvas: OffscreenCanvas) {
     await built.compile()
     built.light = view.light
     built.progress = view.progress
+    built.resting = view.resting
     if (view.opened) built.seek()
     built.resize(view.width, view.height, view.ratio)
     scene = built
