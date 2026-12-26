@@ -151,6 +151,8 @@ out vec3 place;
 void main() {
   place = vec3(mod(number, 2.) < 1. ? -10. : 17.4, number < 2. ? -8. : 15., 0.);
   gl_Position = seen(place);
+  // The fins stand on the floor. A little further back, it never shows through their feet.
+  gl_Position.z += .001 * gl_Position.w;
 }`
 const floorFragment = lightShader + waveShader + `
 in vec3 place;
@@ -254,14 +256,14 @@ export class Wave {
       uWide: smooth((moment.width / moment.height - .85) / .3),
     }
     gl.bindVertexArray(this.rows)
-    gl.disable(gl.DEPTH_TEST)
-    air.use(values)
-    gl.drawArrays(gl.TRIANGLES, 0, 3)
-    floor.use(values)
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
     gl.enable(gl.DEPTH_TEST)
+    // From front to back, so the graphics chip can skip what the fins hide.
     fin.use(values)
     gl.drawElementsInstanced(gl.TRIANGLES, this.count, gl.UNSIGNED_SHORT, 0, fins)
+    floor.use(values)
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+    air.use(values)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
     gl.bindVertexArray(null)
   }
 }
