@@ -31,20 +31,30 @@ let scene: Scene | undefined
 let frame = 0
 let last = 0
 
-// Frame times decide the resolution. A display that is slow for another reason,
-// such as a power-saving mode, keeps the quality it has.
+// Frame times decide the resolution. A slow device has fast frames between its
+// slow ones, and a fast device has hiccups. So it takes four slow stretches of
+// .4 seconds in a row, and the fastest one counts.
+let paces: number[] = []
 let count = 0
-let spent = 0
+// The first stretch is longer, because the page is still loading. It never counts.
+let spent = -.8
+let wait = 5
 let before = 0
 function measure(elapsed: number) {
-  if (scene!.time < 1.2 || elapsed > .25) return
   count++
   spent += elapsed
-  if (count < 45) return
-  const pace = spent / count
+  if (spent < .4) return
+  paces = [spent / count, ...paces.slice(0, 3)]
   count = spent = 0
+  if (--wait > 0) return
+  const [pace, usual] = [...paces].sort((a, b) => a - b)
   if (pace < .021 || (before && pace > before * .9)) return
-  before = scene!.simplify() ? pace : Infinity
+  // A display can be slow for another reason, such as a power-saving mode. It
+  // loses one small step. Only when that has helped, take all that is needed.
+  const step = before ? Math.min(.8, Math.sqrt(.015 / pace)) : .8
+  // One lucky stretch must not hide the help from this step.
+  before = scene!.simplify(step) ? usual : Infinity
+  wait = 2
 }
 
 function tick(now: number) {
