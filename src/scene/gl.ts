@@ -142,9 +142,10 @@ export function numbered(gl: WebGL2RenderingContext, count: number) {
   return array
 }
 
+/** Fills the picture from far behind everything else. */
 export const screenShader = `
 layout(location = 0) in float number;
-void main() { gl_Position = vec4(number == 1. ? 3. : -1., number == 2. ? 3. : -1., 0., 1.); }`
+void main() { gl_Position = vec4(number == 1. ? 3. : -1., number == 2. ? 3. : -1., .999, 1.); }`
 
 /** Bright light fades to white instead of being cut off. The fine grain keeps soft gradients smooth. */
 export const finishShader = `
