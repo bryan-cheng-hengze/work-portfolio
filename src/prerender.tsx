@@ -1,8 +1,9 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { createStaticHandler, createStaticRouter, StaticRouterProvider, type StaticHandlerContext } from 'react-router-dom'
-import { routes } from './App'
+import { keepCopy, routes } from './App'
 import { navigation } from './data/navbar'
 import { projects } from './data/projects'
 import { pageTitle } from './lib/title'
@@ -29,4 +30,13 @@ async function write(path: string) {
     .replace('<div id="root">', start => start + page.replace(/<(input|select) /g, '<$1 inert ')))
 }
 
-navigation.map(link => link.to).concat(projects.map(project => '/projects/' + project.slug)).forEach(write)
+/** Lists what the service worker keeps: the homepage, the scripts and the main font. */
+function writeWorker() {
+  const files = readdirSync('dist/assets').filter(file => /\.js$|-latin-wght-/.test(file)).map(file => '/assets/' + file)
+  const code = `const on = ${keepCopy}\nconst pages = ${JSON.stringify(pages)}\nconst files = ${JSON.stringify(files)}\n${readFileSync('src/sw.js', 'utf8')}`
+  const version = createHash('sha256').update(code + readFileSync('dist/index.html', 'utf8')).digest('hex').slice(0, 12)
+  writeFileSync('dist/sw.js', `const version = '${version}'\n${code}`)
+}
+
+const pages = navigation.map(link => link.to).concat(projects.map(project => '/projects/' + project.slug))
+Promise.all(pages.map(write)).then(writeWorker)
