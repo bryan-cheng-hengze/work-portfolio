@@ -196,6 +196,8 @@ p { text-wrap: pretty; }
   .masthead, .nav-marker { view-transition-name: none !important; }
   &::view-transition-old(root), &::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 }
+/* The page in this file is not the one that was asked for. See index.html. */
+:root[data-waiting] #root { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }

@@ -62,7 +62,8 @@
 .more-menu [aria-current] { color: var(--accent); }
 .more-menu .nav-marker { display: none; }
 .header-actions { gap: .5rem; margin-left: auto; }
-.menu-open, .contact-jump svg { display: none; }
+.menu-open, .contact-jump svg, .theme-toggle .lucide-moon, .light .theme-toggle .lucide-sun { display: none; }
+.light .theme-toggle .lucide-moon { display: block; }
 @media (hover: hover) {
   .primary-nav > a:hover, .more-toggle:hover { color: var(--ink); }
 }

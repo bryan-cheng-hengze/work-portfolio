@@ -1,20 +1,24 @@
 import { useSyncExternalStore, type CSSProperties } from 'react'
 
-const allowed = window.matchMedia('(prefers-reduced-motion: no-preference)')
+// The build renders the pages without a browser. It draws them with motion.
+const server = import.meta.env.SSR
+const allowed = server ? null! : window.matchMedia('(prefers-reduced-motion: no-preference)')
 
 function subscribe(onChange: () => void) {
   allowed.addEventListener('change', onChange)
   return () => allowed.removeEventListener('change', onChange)
 }
 
+export const motionAllowed = () => allowed.matches
+
 /** Follows the visitor's system preference, including changes while the page is open. */
 export function useMotionAllowed() {
-  return useSyncExternalStore(subscribe, () => allowed.matches)
+  return useSyncExternalStore(subscribe, motionAllowed, () => true)
 }
 
 // The area reaches far above the viewport, so a jump down the page also shows
 // what it skipped.
-const entrances = new IntersectionObserver(entries => {
+const entrances = server ? null! : new IntersectionObserver(entries => {
   for (const { isIntersecting, target } of entries) {
     if (!isIntersecting) continue
     target.setAttribute('data-shown', '')

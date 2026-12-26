@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { motionAllowed } from '@/lib/motion'
 import type { SceneMessage, SceneReply } from './worker'
 
 interface Props {
@@ -6,7 +7,7 @@ interface Props {
   onFail: () => void
 }
 
-const scrollTimeline = CSS.supports(
+const scrollTimeline = import.meta.env.SSR || CSS.supports(
   '(timeline-scope: --intro) and (view-timeline: --intro) and (animation-range: contain 0% exit 50%)',
 )
 
@@ -33,6 +34,9 @@ export function OpeningScene({ onFail }: Props) {
   })
 
   useEffect(() => {
+    // A built page always starts with the scene. Leave when it is about to go.
+    if (!motionAllowed()) return
+    if (!('transferControlToOffscreen' in HTMLCanvasElement.prototype)) return fail.current()
     const holder = place.current!
     const hero = holder.closest('section')!
     const marker = hero.previousElementSibling!
