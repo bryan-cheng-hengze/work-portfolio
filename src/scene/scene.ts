@@ -9,6 +9,8 @@ export class Scene {
   pointer: { x: number, y: number } | null = null
   time = 0
   light = false
+  /** Nobody can see it. The full drawing buffers take hundreds of megabytes, so a small picture takes its place. */
+  resting = false
 
   private gl: WebGL2RenderingContext
   private canvas: HTMLCanvasElement | OffscreenCanvas
@@ -45,7 +47,7 @@ export class Scene {
     const wanted = Math.min(2, Math.max(1.5, ratio)) * this.quality
     // A sharp display gets every dot it has, up to 4K.
     const most = Math.max(5.2e6, Math.min(8.3e6, width * height * ratio ** 2))
-    const scale = Math.min(wanted, Math.sqrt(most * this.quality / (width * height)))
+    const scale = this.resting ? 640 / Math.max(width, height) : Math.min(wanted, Math.sqrt(most * this.quality / (width * height)))
     this.canvas.width = Math.max(1, Math.round(width * scale))
     this.canvas.height = Math.max(1, Math.round(height * scale))
     this.draw()

@@ -204,6 +204,8 @@ The top of `.hero-space` marks the start of the camera move and its bottom lines
 
 “Explore work” leaves a strip of still sky open under the menu, so the drawing stops there once the wave has come to rest. The top 18% of the picture is always sky, or 12.5% on a tall screen. Check these limits in OpeningScene.tsx after changing the shape or the camera.
 
+The full picture takes hundreds of megabytes of graphics memory. So a small one takes its place when the tab has been hidden, or the opening more than a screen away, for 2 seconds. The full one returns in about two frames, and one screen early when scrolling. The small one has the same shape, theme and camera, so the change is hard to see.
+
 It starts after the text and lowers its resolution when frames run late. Screen readers skip it, because it is decoration.
 
 **Water**
