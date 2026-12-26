@@ -135,7 +135,8 @@ export function Navbar({ dark, onToggle }: NavbarProps) {
           <div className="header-actions">
             <button className="icon-link theme-toggle" onClick={onToggle}
               aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
-              {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+              {/* The styles show one of them, so a saved theme has its icon before the app loads. */}
+              <Sun aria-hidden="true" /><Moon aria-hidden="true" />
             </button>
             <SectionLink className="button contact-jump" to="#contact" aria-label="Get in touch">
               <span>Get in touch</span>

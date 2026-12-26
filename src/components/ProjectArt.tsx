@@ -261,7 +261,7 @@ const drawings: Partial<Record<string, () => ReactNode>> = {
 
 // Moving dashes repaint the drawing on every frame. Keep their place when a
 // diagram leaves the screen, including the small versions on the homepage.
-const playback = new IntersectionObserver(entries => {
+const playback = import.meta.env.SSR ? null! : new IntersectionObserver(entries => {
   for (const entry of entries) entry.target.toggleAttribute('data-playing', entry.isIntersecting)
 })
 

@@ -7,9 +7,17 @@ The portfolio uses React, TypeScript and Vite. It opens in dark mode and remembe
 Run `npm ci` to install the locked dependencies, then `npm run dev` to start Vite.
 
 - `npm run lint` checks the source.
-- `npm run build` checks TypeScript and creates the production site in `dist/`.
+- `npm run build` checks TypeScript, creates the production site in `dist/` and writes every page to a file of its own.
 - `npm run preview` serves an existing production build locally.
 - `npm run resume` prints the résumé to the PDF that the site offers.
+
+## Built pages
+
+A visitor can read a page before the app has loaded. [prerender.tsx](src/prerender.tsx) draws each page during the build and saves it, for example as `dist/projects/aiops/index.html`. [main.tsx](src/main.tsx) then brings it to life. `npm run dev` skips this, so check a change to the first screen with a build.
+
+The first drawing must be the same in the build and in the browser. Leave out anything that depends on the visitor or the date until an effect has run, as [Footer.tsx](src/components/Footer.tsx) does. Guard code that needs the browser at import with `import.meta.env.SSR`.
+
+Unknown addresses and filtered lists stay empty until the app draws them. The script in [index.html](index.html) names the filters, so add a new one there.
 
 ## Motion
 
@@ -45,7 +53,7 @@ Edit [resume.html](resume/resume.html) and run `npm run resume`. It needs Google
 
 ## Hosting
 
-The app uses browser history, so the host must serve `index.html` for application routes such as `/projects/aiops`, while asset and PDF requests resolve directly. On Vercel, [vercel.json](vercel.json) does this for every address without a dot. Set the same rule on any other host. `npm run preview` always falls back to `index.html`, so it can’t show that the rule is missing: open a page directly on the deployed site.
+The host must serve a built page such as `projects/aiops/index.html` at `/projects/aiops`, and `index.html` at any other address without a dot. Asset and PDF requests resolve directly. Vercel looks for a file first, and [vercel.json](vercel.json) sends the rest to `index.html`. Set the same rule on any other host. `npm run preview` finds a built page only with a slash at the end, as in `/projects/aiops/`, and always falls back to `index.html`. So it can’t show that a rule is missing: open a page directly on the deployed site.
 
 Every file in `/assets` has a hash of its content in its name, so browsers may keep it for a year without asking again. A missing one must not be kept, because a rollback can bring it back. On Vercel, a `headers` rule would also mark the 404, so [vercel.json](vercel.json) uses `routes`, whose order matters. On any other host, send `Cache-Control: public, max-age=31536000, immutable` for files that exist in `/assets` and `no-store` for a 404 there. Files in `public/` have no hash, so never give them the year.
 

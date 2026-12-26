@@ -6,8 +6,6 @@ import { OpeningScene } from '@/scene/OpeningScene'
 import { SectionLink } from './PageLink'
 import { ResumeLink, SocialLinks } from './ProfileLinks'
 
-const canDraw = 'transferControlToOffscreen' in HTMLCanvasElement.prototype
-
 // The scene stays pinned while the page slides over it. A link reached by
 // keyboard could be faded or underneath, so bring the introduction back first.
 function uncover() {
@@ -16,7 +14,7 @@ function uncover() {
 
 export function Hero() {
   const hero = useRef<HTMLElement>(null)
-  const [supported, setSupported] = useState(canDraw)
+  const [supported, setSupported] = useState(true)
   const live = useMotionAllowed() && supported
 
   useEffect(() => {

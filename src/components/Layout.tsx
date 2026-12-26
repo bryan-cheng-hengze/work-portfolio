@@ -1,22 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react-router-dom'
-import { navigation } from '@/data/navbar'
-import { profile } from '@/data/profile'
-import { projects } from '@/data/projects'
 import { useMotionAllowed } from '@/lib/motion'
+import { pageTitle } from '@/lib/title'
 import { Footer } from './Footer'
 import { Navbar } from './Navbar'
 import { SectionLink } from './PageLink'
-
-function pageTitle(pathname: string) {
-  const path = pathname.toLowerCase().replace(/\/+$/, '')
-  if (!path) return profile.name + ' | AIOps, data and AI engineering'
-  const page = navigation.find(link => link.to === path)
-  const work = projects.find(project => '/projects/' + project.slug === path)
-  const title = work?.title ?? page?.label ?? 'Page not found'
-  return title + ' | ' + profile.name
-}
 
 interface ReturnPoint {
   selector: string
@@ -39,7 +28,7 @@ function menuButton() {
 }
 
 export function Layout() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
+  const [dark, setDark] = useState(true)
   const { hash, pathname, key } = useLocation()
   const action = useNavigationType()
   const returnTargets = useRef(new Map<string, ReturnPoint>())
@@ -86,6 +75,9 @@ export function Layout() {
       disclosures: Array.from(document.querySelectorAll<HTMLDetailsElement>('main details'), item => item.open),
     })
   }
+
+  // Every page is built in dark mode. Follow a saved light theme before the first frame.
+  useLayoutEffect(() => setDark(document.documentElement.classList.contains('dark')), [])
 
   useEffect(() => {
     document.title = pageTitle(pathname)

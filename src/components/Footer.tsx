@@ -54,11 +54,16 @@ function EmailLink() {
 }
 
 export function Footer() {
+  // The build leaves out the year, which can change, and the pictures, which
+  // would slow down the app's own download.
+  const [live, setLive] = useState(false)
+  useEffect(() => setLive(true), [])
+
   return (
     <footer id="contact" className="site-footer" tabIndex={-1} aria-labelledby="contact-title">
       <div className="closing" aria-hidden="true">
         {/* The hidden one of the two is never downloaded. */}
-        {closings.map(({ theme, small, large, tall }) => (
+        {live && closings.map(({ theme, small, large, tall }) => (
           <picture className={theme} key={theme}>
             <source media="(max-aspect-ratio: 5/8)" srcSet={tall} />
             {/* The picture covers the footer, so a high footer needs a wider one. */}
@@ -86,7 +91,7 @@ export function Footer() {
           </div>
         </div>
         <div className="signature">
-          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span>© {live && new Date().getFullYear()} {profile.name}</span>
           <SectionLink to="#top" className="text-link">Back to top <ArrowUp aria-hidden="true" /></SectionLink>
         </div>
       </div>
