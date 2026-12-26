@@ -8,6 +8,8 @@ export interface View {
   light: boolean
   /** The scene is on screen. */
   visible: boolean
+  /** The page covers all of it but the sky, where nothing moves. */
+  still: boolean
   /** The visitor has seen the opening, or arrived further down the page. */
   opened: boolean
   progress: number
@@ -20,7 +22,7 @@ export type SceneReply = 'ready' | 'failed'
 const reply = (message: SceneReply) => self.postMessage(message)
 
 const view: View = {
-  width: 1, height: 1, ratio: 1, light: false, visible: true, opened: false,
+  width: 1, height: 1, ratio: 1, light: false, visible: true, still: false, opened: false,
   progress: 0, pointer: null,
 }
 let scene: Scene | undefined
@@ -52,6 +54,12 @@ function tick(now: number) {
   // A background tab can return after minutes. Continue from where it was.
   scene!.advance(Math.min(elapsed, .05))
   measure(elapsed)
+  if (view.still && scene!.settled) stop()
+}
+
+function stop() {
+  cancelAnimationFrame(frame)
+  frame = 0
 }
 
 function show() {
@@ -62,10 +70,7 @@ function show() {
   if (view.visible && !frame) {
     last = performance.now()
     frame = requestAnimationFrame(tick)
-  } else if (!view.visible && frame) {
-    cancelAnimationFrame(frame)
-    frame = 0
-  }
+  } else if (!view.visible) stop()
 }
 
 async function start(canvas: OffscreenCanvas) {

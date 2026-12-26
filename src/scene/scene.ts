@@ -77,6 +77,12 @@ export class Scene {
     this.travel = this.progress
   }
 
+  /** The wave has risen, the camera has arrived, and the water is too low to lift the wave into the sky. */
+  get settled() {
+    const { time, pointer, progress, travel, lean, wave } = this
+    return time > 3.4 && !pointer && Math.max(Math.abs(progress - travel), Math.abs(lean.x), Math.abs(lean.y)) < .01 && wave.stirred < .1
+  }
+
   private get moment(): Moment {
     const { canvas: { width, height }, time, travel, lean, light } = this
     return { time, travel, lean, width, height, light }

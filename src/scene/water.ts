@@ -97,6 +97,8 @@ export class Water {
   readonly surface = new Float32Array(area * 4)
   /** Nothing moves, so there is nothing to calculate. */
   calm = true
+  /** The most that any of it is above or below its level, or is about to be. */
+  most = 0
 
   private cell: number
   private height = new Float64Array(area)
@@ -263,6 +265,7 @@ export class Water {
       flow[at] *= left
       most = Math.max(most, Math.abs(height[at]), Math.abs(flow[at]) * .3)
     }
+    this.most = most
     this.calm = most < .002
   }
 

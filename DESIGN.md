@@ -183,7 +183,7 @@ Use `--out` for arrivals and `--in-out` for the theme change. Animate opacity, t
 **Rules**
 
 - With reduced motion, everything appears at once. A still image takes the place of the scene, and the page scrolls normally.
-- The scene stops when it is off screen. It has no pause button; the system’s reduced motion setting turns it off.
+- The scene stops when it is off screen, or when the page covers all of it but the still sky. It has no pause button; the system’s reduced motion setting turns it off.
 - Without a graphics chip, or if the scene fails, the same still image appears.
 - Going Back shows the page as it was left. Entrances do not replay.
 - Content stays visible without scripts and in print.
@@ -201,6 +201,8 @@ Use three radii. Panels and large blocks use `panel`, fields and icon tiles use 
 [wave.ts](src/scene/wave.ts) draws 128 thin fins with WebGL 2 and no library. Their tops follow one shape, which sways around the view that Bryan chose. [gl.ts](src/scene/gl.ts) holds the camera, lamps and color finish. [scene.ts](src/scene/scene.ts) keeps the time, the scroll and the mouse. [worker.ts](src/scene/worker.ts) draws the wave on a separate thread.
 
 The top of `.hero-space` marks the start of the camera move and its bottom lines up with Selected work. A CSS view timeline follows this marker to fade the text and shade the menu. [OpeningScene.tsx](src/scene/OpeningScene.tsx) observes the same marker to update the camera and handles the fade in browsers without view timelines.
+
+“Explore work” leaves a strip of still sky open under the menu, so the drawing stops there once the wave has come to rest. The top 18% of the picture is always sky, or 12.5% on a tall screen. Check these limits in OpeningScene.tsx after changing the shape or the camera.
 
 It starts after the text and lowers its resolution when frames run late. Screen readers skip it, because it is decoration.
 
