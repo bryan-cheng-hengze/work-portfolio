@@ -47,6 +47,8 @@ Edit [resume.html](resume/resume.html) and run `npm run resume`. It needs Google
 
 The app uses browser history, so the host must serve `index.html` for application routes such as `/projects/aiops`, while asset and PDF requests resolve directly. On Vercel, [vercel.json](vercel.json) does this for every address without a dot. Set the same rule on any other host. `npm run preview` always falls back to `index.html`, so it can’t show that the rule is missing: open a page directly on the deployed site.
 
+Every file in `/assets` has a hash of its content in its name, so browsers may keep it for a year without asking again. A missing one must not be kept, because a rollback can bring it back. On Vercel, a `headers` rule would also mark the 404, so [vercel.json](vercel.json) uses `routes`, whose order matters. On any other host, send `Cache-Control: public, max-age=31536000, immutable` for files that exist in `/assets` and `no-store` for a 404 there. Files in `public/` have no hash, so never give them the year.
+
 If the site moves to another address, change it in [resume.html](resume/resume.html) and run `npm run resume`.
 
 Link previews use [social-card.jpg](public/social-card.jpg), which needs a full address. Vercel, Netlify and Cloudflare Pages supply it during the build. On any other host, build with `SITE_URL=https://your-domain npm run build`.
