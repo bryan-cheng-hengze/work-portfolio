@@ -199,6 +199,9 @@ export class Wave {
     this.pour()
   }
 
+  /** How far the mouse has moved the water from its level, in meters. */
+  get stirred() { return this.water.most }
+
   /** Hands the water to the shaders. */
   private pour() {
     const { gl, water: { surface } } = this

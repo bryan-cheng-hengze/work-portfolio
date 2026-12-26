@@ -14,12 +14,15 @@ const scrollTimeline = CSS.supports(
 // observer lets it see movement even while the marker fills the screen.
 const thresholds = Array.from({ length: 513 }, (_, index) => index / 512)
 
-function camera(rect: DOMRectReadOnly) {
+function camera(rect: DOMRectReadOnly, scene: DOMRectReadOnly) {
   // The top passes the viewport when the introduction fits. The move ends
   // when the next section, at the bottom of the marker, covers half the view.
   const distance = rect.height - window.innerHeight / 2
   const progress = distance > 0 ? Math.max(0, Math.min(1, -rect.top / distance)) : 0
-  return { progress, visible: rect.bottom > 0 }
+  // At rest the wave never comes closer to the top of the picture than 19% of its
+  // height, or 14% on a tall screen. Above that is only sky, with some room to spare.
+  const sky = scene.height * (scene.width > scene.height * 1.15 ? .18 : .125)
+  return { progress, visible: rect.bottom > 0, still: rect.bottom <= scene.top + sky }
 }
 
 /** The worker draws the wave. The page sends changes in view and input. */
@@ -55,10 +58,10 @@ export function OpeningScene({ onFail }: Props) {
       tell(dimensions)
     })
 
-    let current = camera(marker.getBoundingClientRect())
+    let current = camera(marker.getBoundingClientRect(), holder.getBoundingClientRect())
     const view = new IntersectionObserver(entries => {
-      const next = camera(entries[entries.length - 1].boundingClientRect)
-      if (next.progress === current.progress && next.visible === current.visible) return
+      const next = camera(entries[entries.length - 1].boundingClientRect, holder.getBoundingClientRect())
+      if (next.progress === current.progress && next.visible === current.visible && next.still === current.still) return
       if (!scrollTimeline) hero.style.setProperty('--away', String(next.progress))
       current = next
       tell(next)

@@ -552,7 +552,7 @@
       {
         "name": "Motion",
         "section": "components",
-        "body": "The wave moves with the mouse by the laws of water waves. With reduced motion, or without a graphics chip, a still image of the scene takes its place and the page scrolls normally. The scene stops when it is off screen. It has no pause button; the system’s reduced motion setting turns it off. Going Back shows the page as it was left. Entrances do not replay. Content stays visible without scripts and in print."
+        "body": "The wave moves with the mouse by the laws of water waves. With reduced motion, or without a graphics chip, a still image of the scene takes its place and the page scrolls normally. The scene stops when it is off screen, or when the page covers all of it but the still sky. It has no pause button; the system’s reduced motion setting turns it off. Going Back shows the page as it was left. Entrances do not replay. Content stays visible without scripts and in print."
       }
     ],
     "dos": [
