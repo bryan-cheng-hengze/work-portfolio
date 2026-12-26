@@ -44,8 +44,17 @@ export const routes: RouteObject[] = [{
   ],
 }]
 
+// Keep a copy of the site in the visitor's browser (sw.js). Set this to false to
+// remove it from every browser. Deleting sw.js would leave it there.
+export const keepCopy = true
+
 // Fetch them once the first page is quiet, so opening either one is instant.
 // A failure here is harmless. The link requests the page again.
 if (!import.meta.env.SSR) window.addEventListener('load', () => {
-  window.setTimeout(() => Promise.allSettled([skills(), tools()]), 1500)
+  window.setTimeout(async () => {
+    await Promise.allSettled([skills(), tools()])
+    // A local build has no https, so it leaves nothing behind for other projects on localhost.
+    if (!keepCopy || location.protocol !== 'https:') return
+    navigator.serviceWorker?.register('/sw.js').catch(() => { /* The site works without it. */ })
+  }, 1500)
 }, { once: true })

@@ -19,6 +19,12 @@ The first drawing must be the same in the build and in the browser. Leave out an
 
 Unknown addresses and filtered lists stay empty until the app draws them. The script in [index.html](index.html) names the filters, so add a new one there.
 
+## Return visits
+
+[sw.js](src/sw.js) is a service worker. It keeps one copy of the site in the visitor’s browser, so a return visit works without a connection. The copy leaves out pictures and the résumé. Pages still come from the network first, so a new version shows at once. The copy only steps in when there is no answer within half a second. After a deploy, a visitor on such a slow connection sees the old version once more. The build adds the list of files to `dist/sw.js`. It only runs on the deployed site, never on localhost.
+
+To remove it, set `keepCopy` to `false` in [App.tsx](src/App.tsx) and deploy. The worker then deletes its copy and itself on each visitor’s next visit. Don’t delete `sw.js` instead, because that leaves the worker in place.
+
 ## Motion
 
 The homepage opens on a wave of thin fins that moves like water under the mouse. [wave.ts](src/scene/wave.ts) draws it live with WebGL 2, in a worker of its own, and [water.ts](src/scene/water.ts) calculates the water. It starts after the text, stops off screen and lowers its resolution on slower devices. A still image from `src/assets/scene` replaces it when the system asks for less motion or has no graphics chip. The [design guide](DESIGN.md#opening-scene) explains its parts and how to tune the water. Everything else uses CSS and the browser’s view transitions, with the helpers in [motion.ts](src/lib/motion.ts). Browsers without a feature show the finished state.
