@@ -214,7 +214,7 @@ It starts after the text and lowers its resolution when frames run late. Screen 
 - A mouse at rest draws the water up a little, as the moon raises the tide. When it leaves, that water falls and ripples out.
 - Friction calms the water, and thick water calms short ripples first.
 
-Change its character with the constants at the top of the file. `lift` sets how high the swell is, `wide` and `thick` how broad it is, and `friction` how long it lasts. A small `thick` makes the crest pointed, which Bryan did not like. Each wave has an exact solution, so any values stay stable at any frame rate. `swell` in [wave.ts](src/scene/wave.ts) exists twice, in the shader and in TypeScript, to find the spot under the mouse. Change both together.
+Change its character with the constants at the top of the file. `lift` sets how high the swell is, `wide` and `thick` how broad it is, and `friction` how long it lasts. A small `thick` makes the crest pointed, which Bryan did not like. Keep it at .8 or more, because the water is calculated every 42 cm and filled in between. Each wave has an exact solution, so any values stay stable at any frame rate. `swell` in [wave.ts](src/scene/wave.ts) exists twice, in the shader and in TypeScript, to find the spot under the mouse. Change both together.
 
 **Still images**
 
