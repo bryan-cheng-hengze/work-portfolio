@@ -52,9 +52,9 @@ export class Scene {
   }
 
   /** Draws fewer dots. Returns false when there is nothing left to save. */
-  simplify() {
-    if (this.quality < .5) return false
-    this.quality *= .8
+  simplify(step: number) {
+    if (this.quality <= .41) return false
+    this.quality = Math.max(.41, this.quality * step)
     this.resize(this.size[0], this.size[1], this.size[2])
     return true
   }
